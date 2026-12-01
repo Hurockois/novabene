@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+</style>
+
+<style>
+/* Édition du soir : Cote à six valeurs, bulletin météo, retenir, agenda */
+.cote{grid-template-columns:auto repeat(6,1fr)}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote div.v{border-bottom:1px solid var(--hair)}.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-last-child(-n+2){border-bottom:0}}
+.meteo{border:1px solid var(--rule);padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(var(--fold),var(--fold))}
+.meteo h2{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.meteo p{margin:0;font-size:15px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.meteo p b{font-family:var(--head);font-variant:small-caps;letter-spacing:.04em;font-size:16px}
+.meteo .src{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center}
+.agenda ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.agenda li{display:block;font-size:15.5px;text-align:justify;padding-left:0;border-bottom:1px dotted var(--hair);padding-bottom:6px}
+.agenda li b{font-family:var(--head);font-variant:small-caps;letter-spacing:.05em;font-size:16px;color:var(--red)}
+.corbeille .text{columns:auto}
+</style>
+
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 21</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Mardi 1<sup>er</sup> décembre 2026</span><span>Saint Éloi</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 217,69</span><span class="d up">▲ 0,83 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">190,42 €</span><span class="d dn">▼ 1,61 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">n. c.</span><span class="d">—</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">≈ 94,6 $</span><span class="d up">▲ 4,6 %</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">≈ 60 200 $</span><span class="d up">▲ 1,6 %</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">≈ 1,09</span><span class="d">var. n. c.</span></div>
+  </div>
+  <p class="cote-note">CAC 40 : clôture de 17 h 35, selon BFM Bourse, Zonebourse et Idéal Investisseur, qui concordent. Airbus : clôture selon Idéal Investisseur, cohérente avec celle de lundi (193,54 €), non recoupée sur Euronext. Or : faute de règlement du Comex connu ce soir, nous n'en donnons pas ; l'once se traitait vers 3 595 $ au contrat à terme dans la matinée asiatique, contre 3 637,70 $ au règlement de lundi. Brent : contrat de février en fin de journée européenne, selon Interfax ; Reuters, cité par Boursorama, le situait « autour de 94 dollars » en début d'après-midi new-yorkais. Bitcoin : BTC Echo à 15 h 38, variation sur 24 heures ; Boursorama donnait 61 219 $ à 13 h 31. Euro/dollar : 1,092 à 13 h 31 et 1,0866 à 13 h 56 selon deux dépêches de Boursorama ; la variation n'a pu être établie. Relevés faits entre 18 h 50 et 19 h 15.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <h2 id="met">Le temps de demain à Grenade</h2>
+  <p><b>Mercredi 2 décembre.</b> Après la grisaille de mardi, des éclaircies et un radoucissement sensible : le thermomètre partira de 3 degrés environ au petit matin pour atteindre 13 degrés au meilleur de l'après-midi. Ciel partiellement voilé, sans une goutte de pluie attendue ; vent de sud-est un peu plus vif que la veille. Le soleil se lèvera vers 8 h 09 et se couchera vers 17 h 18.</p>
+  <p class="src">Prévisions de Cartes France (3 à 13 °C, 0 mm, probabilité de pluie nulle) et de notre édition du matin. L'API Open-Meteo n'était pas joignable ce soir depuis la rédaction ; heures du soleil estimées d'après celles relevées ce matin. Le bulletin de vigilance de Météo-France n'a pu être consulté ; aucun des bulletins lus ne signale de phénomène dangereux.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>La journée de grève de la fonction publique a réuni 48 000 manifestants selon le ministère de l'Intérieur, dont 6 000 à Paris, une mobilisation en net reflux.</li>
+    <li>En Israël, M. Gadi Eisenkot a conclu un accord avec M. Naftali Bennett, qui ouvre la voie à un gouvernement minoritaire, sous réserve d'un compromis sur la conscription des ultraorthodoxes.</li>
+    <li>Les Gardiens de la révolution affirment que trois pétroliers ont heurté des mines près d'Ormuz ; le Brent a bondi de plus de 4 %.</li>
+    <li>À Pékin, M. Xi Jinping a reçu M. Kim Jong-un au Palais du peuple pour la première visite d'État du dirigeant nord-coréen.</li>
+    <li>La Corbeille a gagné 0,83 %, portée par les semi-conducteurs et une inflation de la zone euro en repli, à 3,7 %.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">La question sociale · La fonction publique</div>
+  <h2>Les agents publics défilent en rangs clairsemés</h2>
+  <p class="decks"><span>48 000 manifestants selon l'Intérieur</span><span>Moins de 2 % de grévistes à l'État à la mi-journée</span><span>Les syndicats attendus le 11 décembre</span></p>
+  <div class="text">
+    <p>Notre édition du matin annonçait une journée d'action unitaire ; elle aura été moins suivie que les précédentes. Le cabinet du ministre de l'Intérieur, M. Laurent Nuñez, a dénombré 48 000 manifestants en France, dont 6 000 à Paris, rapportent Ouest-France et Franceinfo, qui parlent d'une mobilisation orientée à la baisse. Le ministère de l'Action et des Comptes publics comptait 1,85 % de grévistes dans la fonction publique de l'État à la mi-journée. En région, les décomptes divergent à l'accoutumée : à Lille, 1 100 manifestants selon la préfecture, 3 000 selon la CGT ; quelque 4 400 à Nantes et environ 500 à Nice, dans le calme, selon Ouest-France et France 3. Aucun chiffre consolidé pour Toulouse n'était disponible à l'heure de notre bouclage.</p>
+    <p>C'était, selon Ouest-France, la quatrième journée de l'intersyndicale depuis la rentrée. Les huit organisations, de la CGT à la CFE-CGC, réclament le dégel du point d'indice, figé depuis juillet 2023, et l'abandon du jour de carence, alors que le Luxembourg examine au même moment trois jours de carence et le non-remplacement d'un départ sur deux. Les centrales n'avaient pas, à l'heure où ces lignes sont écrites, annoncé de nouvelle date ; le gouvernement doit les recevoir le 11 décembre. D'aucuns, dans les cortèges, mettaient en regard la hausse de 1,6 % du SMIC entrée en vigueur ce même jour, que les syndicats jugent insuffisante pour les bas de grille.</p>
+  </div>
+  <div class="chiffres"><span>Intérieur : <b>48 000</b></span><span>Dont Paris : <b>6 000</b></span><span>Grévistes (État, mi-journée) : <b>1,85 %</b></span></div>
+  <div class="suites">
+    <span class="label">Les suites</span>
+    <details><summary>Pourquoi la mobilisation reflue-t-elle ?</summary><div class="ans">
+      <p>Les sources consultées n'avancent pas d'explication établie. Les syndicats invoquent d'ordinaire le coût d'une journée de grève pour des agents dont ils dénoncent précisément la perte de pouvoir d'achat ; le gouvernement, lui, met en avant les mesures déjà annoncées le 13 novembre pour les bas salaires. Fait notable, l'appel adressé aussi aux salariés du privé par la CGT, l'UNSA et la CFDT ne semble pas, au vu des chiffres officiels, avoir grossi les rangs.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">Matignon · Le budget de l'État</div>
+  <h2>Après les socialistes, M. Lecornu reçoit communistes et RN</h2>
+  <p class="decks"><span>La censure toujours en suspens</span><span>Le Sénat poursuit l'examen des dépenses</span></p>
+  <div class="text">
+    <p>Le Premier ministre a poursuivi ce mardi ses consultations sur les budgets de l'État et de la Sécurité sociale pour 2027. Il devait recevoir les communistes, MM. Fabien Roussel et Stéphane Peu et Mme Cécile Cukierman, puis une délégation du Rassemblement national conduite par MM. Jean-Philippe Tanguy et Sébastien Chenu et Mme Edwige Diaz, selon le programme publié par LCP. Rien n'avait filtré, dans les sources consultées, de l'entretien de lundi soir avec M. Olivier Faure, venu défendre un impôt plancher de 2 % sur les patrimoines de plus de cent millions d'euros, que l'Assemblée avait repoussé le 16 octobre par 70 voix contre 35.</p>
+    <p>Le RN a, dimanche, exclu de voter le budget en raison de la désindexation partielle des pensions et de la réforme de l'abattement de 10 % des retraités, tout en laissant ouverte l'option d'une censure, rapporte Quartz ; partant, son attitude en cas de recours à l'article 49, alinéa 3, demeure la grande inconnue. M. Lecornu a borné le champ du compromis : cinq terrains d'entente, de l'agriculture au logement, et un déficit public tenu à 5 % du produit intérieur brut. Les écologistes sont attendus mercredi, La France insoumise jeudi.</p>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">Jérusalem · La Knesset</div>
+  <h2>M. Eisenkot scelle son accord avec M. Bennett</h2>
+  <p class="decks"><span>Un gouvernement minoritaire possible d'ici la fin de la semaine</span><span>La conscription des ultraorthodoxes, dernier écueil</span><span>La Liste unifiée prête à un soutien extérieur</span></p>
+  <div class="text">
+    <p>Au lendemain de l'impasse constatée avec M. Benyamin Nétanyahou, que relatait notre édition du matin, M. Gadi Eisenkot a levé les derniers désaccords avec la formation de M. Naftali Bennett, forte de douze sièges, rapportent la JTA et Jewish Insider ; il avait déjà conclu avec Israël Beytenou de M. Avigdor Liberman (sept sièges) et les Démocrates (huit). Des pourparlers nocturnes ont réglé tous les points, sauf un : la conscription des ultraorthodoxes. Selon la chaîne 12, l'accord avec M. Bennett est conditionné au soutien des partis harédim à un cadre sur cette question. Al Jazeera présente l'alliance comme dirigée par MM. Bennett et Yaïr Lapid, ce que les médias israéliens consultés ne précisent pas.</p>
+    <p>L'arithmétique demeure étroite. Les négociateurs de M. Eisenkot discutent avec Judaïsme unifié de la Torah, dont la direction rabbinique, selon la presse hébraïque, n'a pas encore donné son aval ; la Liste unifiée, alliance de partis arabes, a fait savoir qu'elle soutiendrait de l'extérieur un gouvernement Eisenkot. Ce soutien permettrait l'investiture d'un cabinet minoritaire dès la fin de la semaine, avant l'échéance du mandat, le 6 décembre. Le Likoud n'avait pas réagi publiquement à l'accord dans les sources consultées.</p>
+  </div>
+  <div class="suites">
+    <span class="label">Les suites</span>
+    <details><summary>Qu'est-ce qu'un gouvernement minoritaire en Israël ?</summary><div class="ans">
+      <p>Pour être investi, un gouvernement n'a besoin que d'une majorité simple des votants à la Knesset, et non de 61 voix sur 120 : des abstentions ou un soutien extérieur peuvent donc suffire. Un tel cabinet reste toutefois vulnérable à chaque vote, en particulier sur le budget, dont le rejet entraîne la dissolution. En 2021, le gouvernement de MM. Bennett et Lapid comptait déjà, pour la première fois, un parti arabe, la Liste arabe unie, au sein de la coalition.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Le Golfe Persique · L'or noir</div>
+  <h2>Des pétroliers touchés près d'Ormuz, selon Téhéran</h2>
+  <p class="decks"><span>Deux, puis trois navires, selon les Gardiens de la révolution</span><span>Aucune confirmation indépendante</span><span>Le Brent s'envole</span></p>
+  <div class="text">
+    <p>La marine des Gardiens de la révolution a affirmé que deux, puis trois pétroliers avaient heurté des mines et pris feu en tentant de quitter le détroit par une « route méridionale non autorisée », au large de la péninsule omanaise de Musandam, rapportent Insurance Journal, d'après Bloomberg, et l'agence allemande DPA. Aucun des navires n'a été nommé, et rien ne permettait ce soir d'établir de source indépendante ce qui leur est advenu. Le commandement central américain avait assuré samedi avoir détruit une embarcation sans équipage qui tentait de mouiller des mines et que les principaux chenaux demeuraient libres ; il n'avait pas, dans les sources consultées, commenté les affirmations du jour.</p>
+    <p>Les Gardiens présentent ce couloir comme une voie « américano-israélienne », et ont redit que leurs plans pour contrer le blocus américain seraient appliqués « bientôt », selon Türkiye Today. Le marché n'a pas attendu les vérifications : le Brent de février, qui gagnait 1,4 % à 91,67 dollars en fin de matinée selon Reuters, a fini la journée européenne vers 94,6 dollars, en hausse de 4,6 %, d'après l'agence russe Interfax. Un analyste cité par Financefeeds y voit le prix d'un risque plutôt que celui d'une perte d'approvisionnement mesurée.</p>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Dépêches d'Extrême-Orient</div>
+  <h2>M. Xi accueille M. Kim avec faste</h2>
+  <p class="decks"><span>Deux heures d'entretiens au Palais du peuple</span><span>Une première visite d'État</span><span>L'ombre d'un sommet avec M. Trump</span></p>
+  <div class="text">
+    <p>Arrivé à Pékin ce mardi après avoir franchi la frontière dans la nuit, M. Kim Jong-un a été accueilli par M. Xi Jinping au Palais de l'Assemblée du peuple, où les deux dirigeants se sont entretenus environ deux heures, selon la télévision d'État chinoise CCTV citée par la chaîne australienne ABC. D'après les médias d'État chinois, M. Xi a appelé les deux pays à préserver leurs intérêts stratégiques et à favoriser des relations économiques et commerciales stables. La visite, la première d'État du dirigeant nord-coréen en Chine, doit durer deux jours ; ABC la dit sans précédent pour un dirigeant de Pyongyang depuis celle de Kim Il-sung en 1982.</p>
+    <p>Selon les analystes cités par ABC et Al Jazeera, Pékin entend consolider son ascendant sur son voisin doté de l'arme nucléaire, et se poser en intermédiaire d'une éventuelle nouvelle rencontre entre M. Kim et M. Donald Trump ; un universitaire y voit l'occasion pour M. Xi de faire passer des messages. NPR évoque un accueil fastueux et la promesse de liens plus étroits. Aucun compte rendu de l'agence nord-coréenne KCNA n'avait été relevé ce soir dans les sources consultées.</p>
+  </div>
+</article>
+
+<!-- 6 -->
+<article>
+  <div class="rubric">Washington · Le Capitole</div>
+  <h2>M. Jensen Huang se défend à huis clos</h2>
+  <p class="decks"><span>Deux commissions de la Chambre au lieu de trois</span><span>Les démocrates dénoncent une procédure opaque</span></p>
+  <div class="text">
+    <p>Le patron de Nvidia a été entendu ce mardi à huis clos par les commissions des Affaires étrangères et de la Chine de la Chambre des représentants, la commission du Renseignement, prévue à l'origine, ayant été écartée, rapportent NBC et Roll Call. Dans sa déclaration liminaire, citée par CNBC, il assure n'avoir jamais transmis d'informations sensibles ou confidentielles à Mme Alice Huang, dirigeante de la société Megaspeed avec laquelle il a eu une liaison, et ne pas l'avoir crue espionne au service de la Chine. Le président républicain de la commission des Affaires étrangères, M. Brian Mast, attend de l'audition une « évaluation des dégâts ».</p>
+    <p>Les démocrates contestent la forme : leur chef à la Chambre, M. Hakeem Jeffries, parle d'un entretien à huis clos, apparemment hors serment, quand M. Mast affirme que M. Huang répondrait sous serment ; les sources ne tranchent pas. Le directeur juridique de Nvidia, M. Tim Teter, sera entendu mercredi, et M. Huang comparaîtra publiquement jeudi devant la commission bancaire du Sénat. Le même jour, les sénateurs démocrates ont désigné M. Chuck Schumer comme chef de la majorité, selon NBC et CBS.</p>
+  </div>
+</article>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Paris ouvre décembre d'un bon pas</h2>
+  <div class="text">
+    <p>Le CAC 40 a gagné 0,83 %, à 8 217,69 points, repassant au-dessus de 8 200 pour la première fois depuis le 17 novembre, avec trente-quatre valeurs en hausse contre six en baisse, selon Idéal Investisseur et BFM Bourse ; les places européennes ont, elles aussi, entamé le mois avec optimisme, note Option Finance. Les commentateurs mettent en avant le regain des valeurs des semi-conducteurs et de l'intelligence artificielle, et la bonne surprise de l'inflation : l'estimation rapide d'Eurostat la ramène à 3,7 % sur un an en novembre dans la zone euro, contre 4 % en octobre. STMicroelectronics a mené la cote (+ 3,17 %, à 39,65 euros) pour une quatrième séance de gain. À rebours, Renault a cédé 3,04 %, à 28,39 euros, et Airbus 1,61 %, à 190,42 euros, après que Rothschild &amp; Co Redburn eut abaissé son objectif à 195 euros et ramené sa recommandation à neutre. Wall Street a ouvert en hausse, le Dow Jones gagnant 0,21 % et le S&amp;P 500 0,49 % selon Reuters, avant de se tasser en milieu de séance, le renchérissement du pétrole pesant sur l'humeur ; l'indice ISM de l'industrie américaine est ressorti à 55,4, au-dessus des 55 attendus, ce qui a poussé les rendements obligataires à la hausse et conforté les paris sur un relèvement des taux de la Fed le 9 décembre. Le dollar, au plus haut depuis vingt mois lundi, a reculé ; l'or a fléchi sous l'effet de ces anticipations.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain</h2>
+  <ul>
+    <li><b>Mercredi 2 · Matignon.</b> M. Lecornu reçoit les écologistes, avant La France insoumise jeudi, dans le cadre de ses consultations budgétaires.</li>
+    <li><b>Mercredi 2 · Luxembourg.</b> Les sénateurs poursuivent l'examen des crédits du budget de l'État, dont le vote solennel est fixé au 9 décembre.</li>
+    <li><b>Mercredi 2 · 11 h.</b> Eurostat publie le taux de chômage de la zone euro pour octobre.</li>
+    <li><b>Mercredi 2 · 14 h 15.</b> Rapport ADP sur l'emploi privé américain de novembre ; à 16 h 30, stocks de brut de l'EIA.</li>
+    <li><b>Mercredi 2 · Résultats.</b> Inditex (Zara) et Wavestone ; Salesforce après la clôture de Wall Street.</li>
+    <li><b>Mercredi 2 · Washington.</b> M. Tim Teter, directeur juridique de Nvidia, devant les deux commissions de la Chambre ; M. Huang au Sénat jeudi.</li>
+    <li><b>Mercredi 2 · Pékin.</b> Seconde journée de la visite d'État de M. Kim Jong-un.</li>
+    <li><b>Mercredi 2 · Jérusalem.</b> M. Eisenkot poursuit ses tractations avec les partis ultraorthodoxes, à quatre jours de l'échéance de son mandat.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>Grève : <a href="https://www.ouest-france.fr/economie/greve/direct-greve-du-1er-decembre-les-premieres-manifestations-se-sont-elancees-la-mobilisation-orientee-a-la-baisse-3f613496-d23a-45e2-9e4f-443b6324d348">Ouest-France</a> (centre), <a href="https://www.ouest-france.fr/economie/greve/direct-greve-du-1er-decembre-des-manifestations-organisees-par-lintersyndicale-a-nantes-saint-nazaire-chateaubriant-clisson-et-pornic-217571d0-8e21-4e89-a07e-0b2f70319944">Ouest-France, Loire-Atlantique</a>, <a href="https://www.franceinfo.fr/economie/greve/direct-greve-du-1er-decembre-des-mobilisations-prevues-dans-plus-de-150-villes-de-france-a-l-appel-notamment-de-la-cgt-et-de-la-cfdt_8308092.html">Franceinfo</a> (service public), <a href="https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/alpes-maritimes/nice/en-images-greve-du-1er-decembre-plusieurs-centaines-de-manifestants-defilent-dans-le-calme-a-nice-ou-on-doit-faire-des-choix-pour-pouvoir-vivre-dignement-3458981.html">France 3 Régions</a> (service public).</li>
+    <li>Budget : <a href="https://lcp.fr/actualites/budget-2027-sebastien-lecornu-entame-une-semaine-de-consultations-politiques-pour-tenter">LCP</a> (chaîne parlementaire), <a href="https://fr.qz.com/rn-option-censure-gouvernement-lecornu-budget-2027-112926">Quartz</a>, <a href="https://fr.qz.com/olivier-faure-evoque-censure-reunion-matignon-budget-2027-113026">Quartz</a>, <a href="https://nosparlementaires.fr/actualites/impot-plancher-2-ultrariches-taxe-zucman-parlement">NosParlementaires</a>.</li>
+    <li>Israël : <a href="https://www.jta.org/2026/12/01/israel/eisenkot-and-bennett-reach-coalition-agreement-paving-way-for-minority-government">JTA</a> (États-Unis), <a href="https://jewishinsider.com/2026/12/eisenkot-deal-naftali-bennett-closer-forming-government/">Jewish Insider</a> (États-Unis), <a href="https://www.aljazeera.com/news/liveblog/2026/12/1/israel-coalition-talks-live-eisenkot-bennett-unite-to-oust-netanyahu">Al Jazeera</a> (Qatar), <a href="https://www.israel.com/news/bennett-and-eisenkot-settle-coalition-terms-leaving-only-the-draft-open">Israel.com</a> (Israël).</li>
+    <li>Ormuz et pétrole : <a href="https://www.insurancejournal.com/news/international/2026/12/01/894064.htm">Insurance Journal</a> (États-Unis, d'après Bloomberg), <a href="https://www.ibtimes.co.uk/iran-claims-tankers-hit-sea-mines-near-hormuz-1836039">IBTimes</a> (Royaume-Uni, d'après DPA), <a href="https://www.yahoo.com/news/us/articles/iran-live-updates-centcom-claims-094954861.html">Yahoo News</a> (États-Unis), <a href="https://www.turkiyetoday.com/region/irans-irgc-say-plans-to-counter-us-blockade-will-be-implemented-soon-3233627">Türkiye Today</a> (Turquie, proche du pouvoir), <a href="https://giport.ru/news/economic-news/interfaks-brent-podorozhala-do-9461-na-ugrozah-irana">Interfax</a> (Russie), <a href="https://financefeeds.com/brent-crude-oil-price-91-67-tuesday-iran-hormuz-mine-claims-february-contract-bull-92-44-bear-90-44/">Financefeeds</a>, <a href="https://prixdubaril.com/news-petrole/75264-le-petrole-rebondit-avec-les-attaques-a-ormuz-l-irak-dement-quitter-l-opep.html">Prixdubaril</a>.</li>
+    <li>Chine et Corée du Nord : <a href="https://www.abc.net.au/news/2026-12-01/kim-jong-un-visits-china-for-first-state-visit/107449288">ABC</a> (Australie, service public, d'après CCTV, média d'État chinois), <a href="https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit">Al Jazeera</a> (Qatar), <a href="https://www.npr.org/2026/11/30/g-s1-156285/north-koreas-kim-jong-un-heads-to-china-for-first-state-visit">NPR</a> (États-Unis, service public), <a href="https://www.nbcnews.com/world/asia/kim-jong-un-north-korea-state-visit-china-xi-jinping-trump-rcna611927">NBC News</a> (États-Unis).</li>
+    <li>Washington : <a href="https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061">NBC News</a>, <a href="https://www.rollcall.com/2026/11/30/huang-to-testify-tuesday-before-just-two-house-panels">Roll Call</a> (États-Unis), <a href="https://www.cnbc.com/amp/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html">CNBC</a> (États-Unis), <a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-congress-senate-leadership-elections/">CBS News</a> (États-Unis).</li>
+    <li>Corbeille et Cote : <a href="https://www.ideal-investisseur.fr/bourse-cryptos/le-cac-40-commence-decembre-en-force-a-8-217-points-porte-par-la-vague-ia-et-les-puces-34135.html">Idéal Investisseur</a>, <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-alors-que-jensen-huang-passe-sous-les-fourches-caudines-du-congres-americain-le-cac-40-termine-en-hausse-1174757.html">BFM Bourse</a>, <a href="https://www.zonebourse.com/actualite-bourse/cac-40-la-bourse-de-paris-se-reprend-malgre-un-petrole-en-nette-hausse-ce7851dfd189f423">Zonebourse</a>, <a href="https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-01-leurope-entame-decembre-avec-optimisme.html">Option Finance</a>, <a href="https://www.boursorama.com/bourse/actualites/wall-street-ouvre-en-hausse-nvidia-devant-la-chambre-48ff1f0deaf23fd5a60098747279a810">Boursorama</a> (d'après Reuters), <a href="https://boursorama.com/bourse/actualites/le-dollar-recule-apres-avoir-atteint-son-plus-haut-niveau-depuis-20-mois-dans-l-attente-des-chiffres-de-l-emploi-aux-etats-unis-c4c7563f9cc7cf0cc6b33f9576b9fba1">Boursorama</a> (change), <a href="https://www.business-standard.com/markets/commodities/gold-falls-on-stronger-dollar-us-fed-rate-hike-fears-silver-mixed-126120100276_1.html">Business Standard</a> (Inde, or), <a href="https://www.btc-echo.de/kurs/bitcoin/">BTC Echo</a> (Allemagne, bitcoin).</li>
+    <li>Agenda : <a href="https://www.boursedirect.fr/fr/actualites/categorie/analyse-de-la-tendance-des-marches/agenda-macro-zonebourse-le-2-decembre-2026-zone-bourse-b5a1dca04f57ebd1728a70e7b08c390c4d967b12">Agenda macro Zonebourse</a> (via Bourse Direct), <a href="https://www.zonebourse.com/actualite-bourse/agenda-zonebourse-des-resultats-de-societes-semaine-du-30-au-4-decembre-2026-ce7851d9de8df12c">Zonebourse</a> (résultats), LCP, et notre édition du matin.</li>
+    <li>Météo : <a href="https://www.cartesfrance.fr/carte-france-ville/31232_Grenade.html">Cartes France</a>, et le bulletin de notre édition du matin.</li>
+  </ul>
+  <p>Notre édition du matin ayant traité l'arrêt Sarkozy, le vote du Sénat, la droite et les écologistes, la grève, l'Espagne, Israël et le voyage de M. Kim, seules leurs suites sont ici rapportées. Les pages des sites n'ont pu être lues directement ce soir ; les faits ont été établis à partir des extraits des moteurs de recherche, recoupés autant que possible. Aucune newsletter n'était parvenue dans la boîte depuis vingt-quatre heures ; Ground News et les éditoriaux des quotidiens du panel n'ont pu être consultés. Rédigé le mardi 1<sup>er</sup> décembre 2026, entre 18 h 45 et 19 h 20, heure de Paris.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
