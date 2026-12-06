@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+</style>
+
+<style>
+/* Édition du soir : Cote à six valeurs, bulletin météo, retenir, agenda */
+.cote{grid-template-columns:auto repeat(6,1fr)}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote div.v{border-bottom:1px solid var(--hair)}.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-last-child(-n+2){border-bottom:0}}
+.meteo{border:1px solid var(--rule);padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(var(--fold),var(--fold))}
+.meteo h2{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.meteo p{margin:0;font-size:15px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.meteo p b{font-family:var(--head);font-variant:small-caps;letter-spacing:.04em;font-size:16px}
+.meteo .src{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center}
+.agenda ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.agenda li{display:block;font-size:15.5px;text-align:justify;padding-left:0;border-bottom:1px dotted var(--hair);padding-bottom:6px}
+.agenda li b{font-family:var(--head);font-variant:small-caps;letter-spacing:.05em;font-size:16px;color:var(--red)}
+.corbeille .text{columns:auto}
+</style>
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 26</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Dimanche 6 décembre 2026</span><span>Saint Nicolas</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 347,40</span><span class="d dn">▼ 0,22 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">200,85 €</span><span class="d dn">▼ 0,99 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 809,67 $</span><span class="d up">▲ 1,03 %</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">91,63 $</span><span class="d dn">▼ 1,41 %</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">≈ 46 400 $</span><span class="d up">▲ ≈ 10 %</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">1,0835</span><span class="d up">▲ 0,17 %</span></div>
+  </div>
+  <p class="cote-note">Dimanche, jour sans séance : CAC 40, Airbus et euro, clôtures de vendredi (ABC Bourse, BFM Bourse, Reuters reprise par Boursorama) ; or au Comex et Brent à Londres, contrats de février, cours de vendredi relevés par notre édition du matin. Bitcoin, seul marché ouvert : environ 46 400 $ selon KuCoin et The Crypto Times dans l'après-midi, après un pic à 47 246 $ ; un relevé divergent le plaçait vers 43 200 $ au milieu de l'après-midi. Variation estimée par rapport à notre relevé de samedi soir (42 325 $). Relevés faits entre 18 h 45 et 19 h 15.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <h2 id="met">Le temps de demain à Grenade</h2>
+  <p><b>Lundi 7 décembre.</b> Brouillards au lever du jour, lents à se dissiper dans la vallée de la Garonne, puis ciel couvert, à peine éclairci par endroits ; 2 à 3 degrés au petit matin, 7 à 8 l'après-midi, voire 10 selon un modèle plus optimiste. Temps sec, sans pluie annoncée. Vent faible de nord-est. Le soleil se lèvera vers 8 h 15 et se couchera vers 17 h 18.</p>
+  <p class="src">L'API Open-Meteo n'étant pas joignable depuis la rédaction, prévision établie d'après Franceinfo Météo (d'après Météo-France), Tameteo, Neometeo et Infoclimat pour Toulouse, à une vingtaine de kilomètres de Grenade, recoupés avec notre édition du matin ; heures du soleil estimées d'après celles de dimanche. La carte de vigilance n'a pu être lue ; aucun bulletin consulté ne signale de phénomène dangereux en Haute-Garonne.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>Le bitcoin s'est redressé ce dimanche vers 46 000 dollars, après une déclaration commune d'Anthropic et d'OpenAI jugeant sans menace immédiate les failles cryptographiques découvertes par leurs modèles.</li>
+    <li>M. Raphaël Glucksmann a réuni près de 12 000 personnes à Paris, selon ses organisateurs, et promis la proportionnelle et la suppression du 49.3 ; M. Fabien Roussel, à Avion, a dit qu'il ne se retirerait pas.</li>
+    <li>Mme Marine Le Pen, reçue à Rome par Mme Giorgia Meloni, a appelé à une alliance de la France, de l'Italie et de l'Espagne pour réformer l'Union européenne.</li>
+    <li>En Israël, M. Gadi Eisenkot a repoussé à ce soir l'annonce de son gouvernement, son mandat expirant à minuit, sans réponse des rabbins ultraorthodoxes.</li>
+    <li>M. Volodymyr Zelensky a pressé Washington de renoncer aux demi-mesures et de durcir les sanctions contre Moscou.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">La Corbeille des monnaies nouvelles</div>
+  <h2>Le bitcoin se reprend, rassuré par deux laboratoires</h2>
+  <p class="decks"><span>Une déclaration commune d'Anthropic et d'OpenAI</span><span>Un rebond qui touche 47 246 dollars</span><span>Les retraits des fonds pèsent toujours</span></p>
+  <div class="text">
+    <p>Après quatre jours de déroute, le bitcoin a connu dimanche sa première embellie. Le déclencheur en est une déclaration publiée samedi par Anthropic et OpenAI, deux des principaux concepteurs de modèles d'intelligence artificielle : les faiblesses cryptographiques mises au jour par leurs systèmes, qui tiennent selon eux aux mathématiques sous-jacentes et existaient de tout temps, ne présentent pas de menace immédiate pour le public, rapporte Bitcoin Magazine. Les deux entreprises disent avoir restreint l'accès à leurs travaux, ne pas en publier les méthodes et vouloir achever la migration de leurs propres systèmes vers les normes post-quantiques d'ici la fin du premier semestre 2027 ; elles ne précisent pas si les signatures qui protègent le bitcoin sont concernées, note le site Forklog.</p>
+    <p>La réaction fut prompte : la cryptomonnaie a gagné jusqu'à 8,3 %, à 47 246 dollars, avant de refluer vers 46 400 dollars, selon KuCoin ; The Crypto Times la situait au-dessus de 46 000 dollars, l'éther, le solana et le XRP s'étant repris d'environ 10 %. D'aucuns restent sur la réserve : les fonds indiciels cotés adossés au bitcoin ont subi 1,8 milliard de dollars de retraits sur la semaine close le 4 décembre, rappelle Tokenpost, et la hausse de taux attendue mercredi à la Réserve fédérale n'est guère propice aux actifs spéculatifs, souligne BigGo Finance. Un autre relevé la situait vers 43 200 dollars au milieu de l'après-midi, signe d'une volatilité qui n'a pas désarmé.</p>
+  </div>
+  <div class="suites">
+    <span class="label">Les suites</span>
+    <details><summary>Le doute sur le chiffrement est-il levé ?</summary><div class="ans">
+      <p>Pas entièrement. La déclaration rassure sur l'imminence d'un danger, non sur son principe : elle confirme que des faiblesses existent et que les deux laboratoires préfèrent ne pas en dévoiler les ressorts. Les normes post-quantiques du NIST, l'institut américain des normes, ne sont pas visées, selon Bitcoin Magazine. Pour le réseau du bitcoin, la réponse dépend des propositions de signatures nouvelles que plusieurs développeurs se sont engagés à publier d'ici la fin de janvier, puis de leur adoption, qui exige un large consentement faute d'autorité centrale.</p>
+    </div></details>
+    <details><summary>Que surveiller lundi ?</summary><div class="ans">
+      <p>La réouverture de Wall Street dira si les fonds indiciels, dont les retraits avaient nourri la chute de la semaine, reprennent des positions. Les valeurs liées au bitcoin, Strategy et Coinbase en tête, qui avaient fini vendredi à leur plus bas niveau sur un an, serviront de thermomètre.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">La campagne présidentielle · Les tréteaux de 2027</div>
+  <h2>M. Glucksmann à la Villette, M. Roussel à Avion</h2>
+  <p class="decks"><span>Près de 12 000 personnes selon les organisateurs</span><span>La proportionnelle et la fin du 49.3</span><span>Le candidat communiste ne se retirera pas</span></p>
+  <div class="text">
+    <p>Pour son premier grand meeting, au Paris Event Center de la porte de la Villette, M. Raphaël Glucksmann a rassemblé près de 12 000 personnes selon ses organisateurs, rapportent Ouest-France et Euronews ; aucun comptage indépendant n'a été publié. Pendant un peu plus d'une heure, le candidat issu de la primaire de la gauche sociale-démocrate a promis d'instaurer la proportionnelle avant toute élection législative et de proposer la suppression de l'article 49.3, selon Ouest-France. Il s'en est pris aux géants de la technologie et à une « vieille gauche » qui aurait toujours séduit et toujours trahi, et a visé La France insoumise en évoquant une gauche qui « capitule devant la haine », selon CNews. La réunion était présentée comme une réplique à M. Jean-Luc Mélenchon, qui avait réuni la veille au Havre 10 000 personnes selon son mouvement, d'après Euronews ; les intentions de vote créditent M. Glucksmann de 10 à 12 %, M. Mélenchon de 17 à 22 %.</p>
+    <p>À Avion, dans le Pas-de-Calais, M. Fabien Roussel tenait lui aussi son premier grand rassemblement. Le candidat communiste a plaidé pour une gauche « qui sache rassembler » et affirmé qu'il maintiendrait sa candidature, alors que la plupart des députés communistes soutiennent M. Mélenchon, selon franceinfo ; il a fait de la vie chère sa priorité et propose de porter le salaire minimum à 2 200 euros bruts. Ouest-France relève qu'il a répondu aux propos tenus le 1<sup>er</sup> décembre à Besançon par Mme Mathilde Panot, présidente du groupe insoumis, qui invitait les enfants à convaincre leurs parents et grands-parents de voter pour M. Mélenchon, en recommandant aux familles de ne pas se disputer à Noël.</p>
+  </div>
+  <div class="chiffres"><span>Glucksmann (organisateurs) : <b>≈ 12 000</b></span><span>Mélenchon au Havre (LFI) : <b>10 000</b></span><span>Smic proposé par M. Roussel : <b>2 200 € bruts</b></span></div>
+  <div class="suites">
+    <span class="label">Les suites</span>
+    <details><summary>Que vaut un chiffre d'affluence ?</summary><div class="ans">
+      <p>Les chiffres avancés ce week-end émanent tous des équipes de campagne, qui ont intérêt à les arrondir à leur avantage ; ni la police ni un cabinet indépendant n'ont publié de décompte. Ils renseignent surtout sur la capacité des salles retenues : le Paris Event Center est plus vaste que le Carré des Docks du Havre, où La France insoumise attendait quelque 5 000 personnes selon l'AFP, citée par notre édition du matin.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">La campagne à l'étranger · Rome</div>
+  <h2>Mme Le Pen chez Mme Meloni</h2>
+  <p class="decks"><span>Un déjeuner, puis un discours au festival Atreju</span><span>Une alliance avec l'Italie et l'Espagne</span><span>Des divergences sur l'Ukraine et l'OTAN</span></p>
+  <div class="text">
+    <p>Mme Marine Le Pen, candidate du Rassemblement national, a été reçue ce dimanche à Rome par la présidente du Conseil italien, Mme Giorgia Meloni, à l'invitation de son parti, Fratelli d'Italia ; les deux femmes ont déjeuné ensemble, leur première rencontre depuis une dizaine d'années, rapporte France 24. Mme Le Pen avait vu dans la matinée M. Matteo Salvini, chef de la Ligue. Devant le festival Atreju, rendez-vous annuel du parti de Mme Meloni, elle a appelé à une alliance de la France, de l'Italie et de l'Espagne pour conduire une « grande réforme politique » de l'Union européenne, qu'elle juge trop technocratique, selon franceinfo ; il s'agirait de constituer, en cas de victoire en 2027, une minorité de blocage au sein des Vingt-Sept.</p>
+    <p>Le rapprochement n'efface pas les dissonances, souligne franceinfo : Mme Meloni est attachée à l'OTAN et au soutien à l'Ukraine, quand Mme Le Pen a fait valoir que la France n'avait plus les moyens d'aider financièrement les Ukrainiens. CNews retient de son discours la critique de Bruxelles et l'appel à une « renaissance » européenne. Pour le Rassemblement national, la visite vise à se doter d'alliés de gouvernement ; pour Mme Meloni, qui siège dans un autre groupe au Parlement européen, à ménager une candidate que les sondages placent en tête du premier tour.</p>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Dépêches d'Orient · La Knesset</div>
+  <h2>M. Eisenkot joue contre la montre</h2>
+  <p class="decks"><span>L'annonce repoussée à ce soir</span><span>Les rabbins du Judaïsme unifié de la Torah n'ont pas tranché</span><span>Pas de demande de prolongation, disent ses proches</span></p>
+  <div class="text">
+    <p>Le dernier jour de son mandat n'a pas apporté la clarté espérée. M. Gadi Eisenkot, chef du parti Yashar, devait informer cet après-midi le président Isaac Herzog qu'il avait formé un gouvernement ; il a différé l'annonce à ce soir, selon plusieurs relevés de la presse israélienne, sur fond d'inquiétude quant au soutien de certains des 21 députés initiaux de sa propre formation. Son mandat expire à minuit, heure d'Israël, et ses proches assurent qu'il ne sollicitera pas la prolongation de quatorze jours que permet la loi, rapporte le Times of Israel, qui jugeait en fin de journée l'issue incertaine. Les rabbins Dov Landau et Moshe Hillel Hirsch, guides de Degel HaTorah, ont délibéré dans la nuit sans rendre de décision : ils craignent, selon le Jerusalem Post, que les conseillers juridiques du gouvernement ou la Cour suprême n'entravent l'application des engagements pris sur la conscription.</p>
+    <p>Faute d'accord avec les ultraorthodoxes, M. Eisenkot formerait un gouvernement minoritaire « d'urgence », adossé à l'abstention de la Liste commune et au soutien extérieur du parti islamiste Raam, avant de chercher à l'élargir. Son bloc compte 47 sièges, quand il en faut 61 pour la majorité et que celui de M. Benyamin Netanyahou en réunit 53, rappelle Al Jazeera. Une fois le président informé, le président de la Knesset doit l'annoncer, et un délai de sept jours s'ouvre pour le vote d'investiture, précise Ynet. À l'heure où nous bouclons, aucune annonce n'avait été confirmée.</p>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Le front de l'Est · Ukraine</div>
+  <h2>M. Zelensky demande à Washington de changer de méthode</h2>
+  <p class="decks"><span>Des sanctions plus dures et davantage de défense aérienne</span><span>Pas d'invitation au G20 de Floride</span><span>Mme Kallas évoque de possibles crimes de guerre</span></p>
+  <div class="text">
+    <p>Après la vaste attaque de la nuit de vendredi à samedi, M. Volodymyr Zelensky a invité les États-Unis, dans un entretien diffusé dimanche par la chaîne américaine Newsmax, à renoncer aux demi-mesures et à user de leur poids économique et militaire pour amener Moscou à négocier, rapporte Reuters. Selon lui, la Russie, faute de progresser sur le terrain, s'en prend aux infrastructures civiles ; il réclame derechef des systèmes de défense aérienne pour l'hiver. Le président ukrainien a indiqué ne pas avoir été invité au sommet du G20 organisé la semaine prochaine en Floride ; aucune date n'est fixée pour de nouvelles discussions tripartites depuis la réunion de novembre à Abou Dhabi.</p>
+    <p>La cheffe de la diplomatie européenne, Mme Kaja Kallas, a jugé les frappes sur des cibles civiles « aveugles et délibérées », susceptibles de constituer des crimes de guerre, selon TRT World. Moscou dément viser délibérément des civils et affirme frapper des installations utiles à l'industrie militaire ukrainienne, rappelle Reuters. M. Zelensky a mis en garde contre de nouvelles frappes russes sur l'énergie et la logistique avant Noël, selon la même chaîne turque ; le bilan des attaques de ces dernières vingt-quatre heures diverge selon les sources et n'a pu être établi avec certitude.</p>
+  </div>
+</article>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Un dimanche de répit avant la semaine des banques centrales</h2>
+  <div class="text">
+    <p>La Corbeille n'a pas siégé ce dimanche ; la Bourse de Paris demeure sur la clôture de vendredi, le CAC 40 ayant cédé 0,22 %, à 8 347,40 points, tout en gagnant 2,35 % sur la semaine, selon BFM Bourse. Les places européennes avaient fini sans direction, et une nouvelle vague de ventes s'était abattue sur New York dans la soirée, les valeurs de l'intelligence artificielle en tête, selon Reuters reprise par Boursorama ; l'euro avait terminé à 1,0835 dollar, et le taux américain à dix ans demeurait au-dessus de 5 %. L'or avait progressé de 1 %, le Brent reculé de 1,4 %. Seules les cryptomonnaies ont échangé ce week-end, et leur rebond de dimanche offre aux opérateurs une entrée en semaine moins fébrile. Partant, l'attention se portera sur la Réserve fédérale, dont la décision, mercredi soir, devrait se traduire par une hausse d'un quart de point selon les anticipations du marché, puis sur la Banque centrale européenne, le 17 décembre ; à Paris, les annonces budgétaires de M. Lecornu, lundi, et la perspective d'un 49.3 seront scrutées sur le marché obligataire.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain et au-delà</h2>
+  <ul>
+    <li><b>Dimanche 6 · Minuit, heure d'Israël (23 h à Paris).</b> Expiration du mandat de M. Eisenkot, qui doit avoir annoncé son gouvernement au président Herzog.</li>
+    <li><b>Lundi 7 · 8 h.</b> Allemagne : commandes industrielles d'octobre ; à 11 h, estimation finale du produit intérieur brut de la zone euro au troisième trimestre.</li>
+    <li><b>Lundi 7.</b> Conférence de presse de M. Sébastien Lecornu : annonces pour les lycéens et les étudiants, intégrées au projet de loi de finances pour 2027.</li>
+    <li><b>Lundi 7.</b> Réouverture des Bourses ; premier test pour les fonds indiciels en bitcoin après le rebond du week-end.</li>
+    <li><b>Mardi 8.</b> Commerce extérieur français d'octobre ; Airbus publie ses livraisons de novembre ; ouverture de la réunion de la Réserve fédérale.</li>
+    <li><b>Mercredi 9 · 20 h.</b> Décision de la Réserve fédérale ; le Luxembourg se prononce sur le projet de loi de finances.</li>
+    <li><b>14 et 15 décembre.</b> Sommet du G20 en Floride, où M. Sergueï Lavrov conduira la délégation russe.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>Bitcoin : <a href="https://bitcoinmagazine.com/news/anthropic-openai-encryption-no-threat">Bitcoin Magazine</a> (États-Unis, presse spécialisée), <a href="https://forklog.com/en/bitcoin-pares-losses-after-anthropic-openai-cryptography-statement/">Forklog</a> (Ukraine, presse spécialisée), <a href="https://www.kucoin.com/news/flash/bitcoin-rebounds-past-47-000-before-slipping-to-about-46-400">KuCoin</a> (Seychelles, plate-forme d'échange), <a href="https://www.cryptotimes.io/2026/12/06/crypto-markets-live-bitcoin-price-surges-above-46k-eth-sol-xrp-jumps/">The Crypto Times</a> (Inde), <a href="https://www.tokenpost.com/news/investing/69833">Tokenpost</a> (Corée du Sud), <a href="https://finance.biggo.com/news/7fee4dc6-e633-4299-ad8a-5189578cc2ef">BigGo Finance</a> (Taïwan), <a href="https://cryptobriefing.com/bitcoin-reclaims-46000-quantum-scare/">Crypto Briefing</a> (États-Unis).</li>
+    <li>Campagne : <a href="https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-en-meeting-a-paris-raphael-glucksmann-annonce-plusieurs-chantiers-et-lache-ses-coups-pour-relancer-sa-campagne-4edc9ce4-f173-11f1-bc2f-c3f38f7e51a5">Ouest-France</a> (centre), <a href="https://fr.euronews.com/2026/12/06/presidentielle-2027-raphael-glucksmann-joue-gros-pour-son-premier-grand-meeting">Euronews</a> (Europe), <a href="https://www.cnews.fr/france/2026-12-06/presidentielle-2027-marine-le-pen-prend-la-parole-rome-devant-les-soutiens-de">CNews</a> (droite), <a href="https://www.franceinfo.fr/elections/il-nous-faut-une-gauche-qui-sache-rassembler-plaide-le-communiste-fabien-roussel-pour-son-premier-grand-meeting-de-campagne_8317218.html">franceinfo</a> (service public), <a href="https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-ne-vous-disputez-pas-a-noel-lance-fabien-roussel-en-reaction-aux-propos-polemiques-de-mathilde-panot-73e199aa-f186-11f1-bc2f-c3f38f7e51a5">Ouest-France</a> (centre), <a href="https://lcp.fr/actualites/malgre-la-polemique-mathilde-panot-appelle-vraiment-les-enfants-a-convaincre-leurs">LCP</a> (chaîne parlementaire).</li>
+    <li>Rome : <a href="https://www.france24.com/fr/europe/20261206-en-qu%C3%AAte-de-nouveaux-alli%C3%A9s-europ%C3%A9ens-marine-le-pen-%C3%A0-rome-pour-rencontrer-giorgia-meloni">France 24</a> (service public), <a href="https://www.franceinfo.fr/politique/marine-le-pen/marine-le-pen-veut-realiser-une-grande-reforme-politique-de-l-union-europeenne-et-appelle-depuis-rome-a-une-alliance-entre-la-france-l-italie-et-espagne_8317323.html">franceinfo</a> (service public), <a href="https://www.cnews.fr/monde/2026-12-06/critique-de-bruxelles-renaissance-europeenne-alliance-avec-lespagne-et-italie-ce">CNews</a> (droite).</li>
+    <li>Israël : <a href="https://www.timesofisrael.com/liveblog-december-06-2026/">Times of Israel</a> (Israël, centre), <a href="https://www.jpost.com/israel-news/politics-and-diplomacy/article-917230">Jerusalem Post</a> (Israël, centre droit), <a href="https://www.ynetnews.com/article/sk85epfgqg">Ynet</a> (Israël, centre), <a href="https://www.aljazeera.com/news/2026/12/5/december-6-deadline-looms-for-israels-government-where-do-things-stand">Al Jazeera</a> (Qatar), <a href="https://tafs.uz/en/2026/12/06/gadi-eisenkot-postponed-the-announcement-of-forming-israels-government-until-sunday-evening">Tafs</a> (Ouzbékistan), <a href="https://www.irishtimes.com/world/middle-east/2026/12/06/israeli-ultra-orthodox-leaders-discuss-joining-eisenkot-coalition-as-deadline-looms/">Irish Times</a> (Irlande, centre).</li>
+    <li>Ukraine : <a href="https://www.freemalaysiatoday.com/category/world/2026/12/06/ukraine-s-zelensky-urges-us-to-change-tactics-on-russia">Reuters via Free Malaysia Today</a> (Malaisie), <a href="https://www.yahoo.com/news/articles/ukraines-zelenskiy-urges-us-change-143515177.html">Reuters via Yahoo</a>, <a href="https://www.trtworld.com/article/4fe5d2473437">TRT World</a> (Turquie, média d'État), <a href="https://www.rte.ie/news/world/2026/1205/1601776-ukraine-russia-talks/">RTÉ</a> (Irlande, service public).</li>
+    <li>Corbeille, Cote et agenda : clôtures de vendredi selon <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-vendredi-sans-relief-pour-le-cac-40-qui-s-adjuge-neanmoins-235-sur-l-ensemble-de-la-semaine-1175021.html">BFM Bourse</a>, <a href="https://www.boursorama.com/bourse/actualites/l-europe-finit-sans-direction-nouvelle-vague-de-ventes-a-new-york-bfa910455f4965f0dcd1664f5a10e4e1">Reuters via Boursorama</a> et notre édition du matin ; <a href="https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-04-agenda-macro-zonebourse-semaine-du-7-au-11-decembre-2026.html">Agenda Zonebourse</a> (via Option Finance) ; <a href="https://lexpress-education.com/actualites/sebastien-lecornu-annonces-lundi-7-decembre-etudiants/">L'Express Éducation</a> (Lecornu).</li>
+    <li>Météo : <a href="https://meteo.franceinfo.fr/previsions-meteo-france/toulouse/31000">Franceinfo Météo</a> (d'après Météo-France), <a href="https://www.tameteo.com/meteo_Toulouse-Europe-France-Haute+Garonne-LFBO-1-26128.html">Tameteo</a>, <a href="https://www.neometeo.com/meteo-france/toulouse-31/aujourd-hui">Neometeo</a>, <a href="https://www.infoclimat.fr/previsions-meteo/details/2972315/toulouse.html">Infoclimat</a> ; Open-Meteo inaccessible ce soir.</li>
+  </ul>
+  <p>Notre édition du matin ayant traité le bitcoin, la campagne, le budget, les visas russes, l'Ukraine, la Knesset et Ormuz, seules leurs suites sont ici rapportées. Les pages des sites n'ont pu être lues directement ; les faits ont été établis à partir des extraits des moteurs de recherche, recoupés autant que possible. Aucune newsletter n'était parvenue dans la boîte depuis vingt-quatre heures ; Ground News, Le Figaro, Le Monde, Libération, La Croix et L'Opinion n'ont pu être consultés, ce qui limite l'équilibre des points de vue rapportés. Rédigé le dimanche 6 décembre 2026, entre 18 h 45 et 19 h 20, heure de Paris.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
