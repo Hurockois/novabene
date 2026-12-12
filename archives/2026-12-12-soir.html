@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+</style>
+
+<style>
+/* Édition du soir : Cote à six valeurs, bulletin météo, retenir, agenda */
+.cote{grid-template-columns:auto repeat(6,1fr)}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote div.v{border-bottom:1px solid var(--hair)}.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-last-child(-n+2){border-bottom:0}}
+.meteo{border:1px solid var(--rule);padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(var(--fold),var(--fold))}
+.meteo h2{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.meteo p{margin:0;font-size:15px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.meteo p b{font-family:var(--head);font-variant:small-caps;letter-spacing:.04em;font-size:16px}
+.meteo .src{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center}
+.agenda ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.agenda li{display:block;font-size:15.5px;text-align:justify;padding-left:0;border-bottom:1px dotted var(--hair);padding-bottom:6px}
+.agenda li b{font-family:var(--head);font-variant:small-caps;letter-spacing:.05em;font-size:16px;color:var(--red)}
+.corbeille .text{columns:auto}
+</style>
+
+
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 32</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Samedi 12 décembre 2026</span><span>Sainte Jeanne-Françoise de Chantal</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 230,29</span><span class="d dn">▼ 0,37 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">202,60 €</span><span class="d up">▲ 0,72 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 729,54 $</span><span class="d up">▲ 1,3 %</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">84,77 $</span><span class="d dn">▼ 6,0 %</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">≈ 48 100 $</span><span class="d up">▲ ≈ 1,8 %</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">≈ 1,080</span><span class="d">n. c.</span></div>
+  </div>
+  <p class="cote-note">Samedi : les places sont fermées ; les valeurs sont celles de la clôture de vendredi. CAC 40 selon Boursorama et Zonebourse ; Airbus selon Zonebourse ; or au comptant et Brent selon Reuters, un autre relevé donnant le baril à 82,74 $. Bitcoin : 48 096 $ à 17 h 45, heure de Paris, selon Cryptoticker ; la variation sur vingt-quatre heures est celle de CoinGecko relevée dans la matinée. Euro : fin de semaine « autour de 1,08 » selon FXStreet, les relevés de clôture divergeant ; fixing de la BCE vendredi : 1,0820. Relevés consultés entre 18 h 45 et 19 h 15.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <h2 id="met">Le temps de demain à Grenade</h2>
+  <p><b>Dimanche 13 décembre.</b> Ciel chargé, quelques averses éparses en fin de matinée, puis des éclaircies l'après-midi ; la pluie, faible, reviendra plus franchement à la nuit. Petit matin frais, 4 à 5 degrés, puis 12 à 14 au plus chaud. Cumul attendu d'environ un millimètre. Le soleil se lèvera vers 8 h 19 et se couchera vers 17 h 17.</p>
+  <p class="src">L'API Open-Meteo n'étant pas joignable depuis la rédaction, prévision établie d'après Ouest-France Météo, MétéoMédia et Cartesfrance pour Toulouse, à une vingtaine de kilomètres ; heures du soleil d'après notre édition du matin. La carte de vigilance de Météo-France n'a pu être lue ; aucune alerte n'a été relevée dans les sources consultées.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>Plusieurs milliers de personnes ont défilé à Paris et dans une quinzaine de villes pour demander que CNews perde sa fréquence sur la TNT.</li>
+    <li>M. Emmanuel Macron a inauguré en Guadeloupe le nouveau CHU de Belle-Plaine, chantier de plus de 700 millions d'euros, avant de gagner Marie-Galante.</li>
+    <li>Zaporijjia a porté le deuil de ses morts, dont le nombre atteindrait vingt-sept, tandis que Kiev et Moscou ne s'accordent pas encore sur les dates des trêves.</li>
+    <li>Les Gardiens de la révolution affirment qu'un supertanker a heurté une mine dans le détroit d'Ormuz ; aucune source indépendante ne l'a confirmé.</li>
+    <li>Le Stade Toulousain s'est imposé 28 à 7 à Johannesburg face aux Lions, avec le bonus offensif.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">La question des ondes · Paris et province</div>
+  <h2>Contre CNews, des milliers dans la rue</h2>
+  <p class="decks"><span>Des Invalides au quartier de Javel</span><span>Une quinzaine de cortèges en France</span><span>L'Arcom pressée de retirer la fréquence</span></p>
+  <div class="text">
+    <p>Annoncées ce matin, les marches pour « débrancher » CNews ont bien eu lieu. À Paris, le cortège s'est élancé des Invalides à 14 heures pour gagner le quartier de Javel, où la chaîne a ses locaux ; il réunissait de trois à quatre mille personnes selon les organisateurs, rapportent Boursorama, d'après l'AFP, et franceinfo. Aucun comptage de la préfecture n'avait été publié au bouclage ; une source policière citée par l'AFP en attendait de deux à quatre mille. Une quinzaine de rassemblements étaient annoncés en province, notamment à Marseille, Besançon et Nancy. « Pas de fréquence pour la haine », scandaient les manifestants, selon la dépêche.</p>
+    <p>La coalition organisatrice, qui revendique quatre-vingt-dix organisations, syndicats et associations, demande à l'Arcom de ne pas reconduire l'autorisation d'émettre de la chaîne du groupe de M. Vincent Bolloré. Elle s'appuie sur le palmarès disciplinaire de CNews : douze mises en demeure et onze sanctions pécuniaires, pour 830 000 euros au total, depuis 2017, selon l'AFP. La chaîne, qui récuse toute incitation à la haine, n'avait pas réagi au défilé dans les sources consultées ; le régulateur ne s'est pas davantage exprimé ce samedi. Nonobstant l'affluence, la décision demeure entre les seules mains de l'Arcom.</p>
+  </div>
+  <div class="suites">
+    <span class="label">Les suites</span>
+    <details><summary>L'Arcom peut-elle retirer une fréquence ?</summary><div class="ans"><p>Le régulateur peut, au terme d'une procédure de sanction, aller jusqu'au retrait de l'autorisation, ou décider de ne pas la reconduire à son échéance, comme il l'a fait en 2024 pour C8, chaîne du même groupe. Une telle décision suppose un appel à candidatures ou une procédure contradictoire, et elle est susceptible de recours devant le Conseil d'État ; une manifestation, par elle-même, n'y oblige en rien.</p></div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">Outre-mer · Guadeloupe</div>
+  <h2>À Belle-Plaine, un hôpital neuf et des attentes anciennes</h2>
+  <p class="decks"><span>Plus de 700 millions d'euros d'investissement</span><span>Un premier président à Marie-Galante depuis 1974</span><span>Saint-Martin dimanche, Miami ensuite</span></p>
+  <div class="text">
+    <p>Deuxième étape de sa tournée antillaise, M. Emmanuel Macron a atterri à Pointe-à-Pitre peu après 10 h 30, heure locale, et s'est rendu aussitôt aux Abymes, où il a coupé le ruban du nouveau centre hospitalier universitaire de Belle-Plaine, rapporte Guadeloupe La 1ère. Le chantier, dont il avait posé la première pierre en 2018, représente plus de 700 millions d'euros. L'ouverture se fait cependant à pas comptés : un syndicat déplore l'absence de certains équipements, dont la chaîne de biologie, qui ne fonctionnera pas d'emblée, et l'établissement porte encore les séquelles d'une cyberattaque subie fin novembre, selon le service public ultramarin et CNews.</p>
+    <p>Le chef de l'État a ensuite pris la direction de Marie-Galante, pour y rencontrer les élus et présider à Grand-Bourg une cérémonie d'hommage aux morts : aucun président ne s'y était rendu depuis M. Valéry Giscard d'Estaing, en 1974. Les élus de l'archipel lui ont soumis leurs doléances, au premier rang desquelles un emprunt d'un milliard d'euros pour les réseaux d'eau, ainsi que des plans d'urgence sur la sécurité, les sargasses et la santé, selon RCI. M. Macron a lui-même concédé que son bilan outre-mer n'était « pas à la hauteur », d'après La 1ère.</p>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">La course à l'Élysée · Paris</div>
+  <h2>Mme Polony entre en campagne</h2>
+  <p class="decks"><span>Premier meeting à l'Espace Charenton</span><span>1 500 participants revendiqués</span><span>Le budget, lui, attend lundi</span></p>
+  <div class="text">
+    <p>Tandis que l'Assemblée observe la trêve du week-end, la campagne présidentielle a connu son premier meeting d'importance du mois. Mme Natacha Polony, candidate du mouvement Nous sommes la France, a réuni ses partisans à l'Espace Charenton, dans le XII<sup>e</sup> arrondissement de Paris ; son équipe revendique 1 500 participants, chiffre qu'aucun décompte indépendant n'est venu étayer. L'ancienne directrice de <i>Marianne</i> s'y est présentée comme la « candidate de cette civilisation à la française », rapporte franceinfo ; elle devait y détailler une dizaine de mesures phares, selon la presse francilienne, les comptes variant d'un média à l'autre.</p>
+    <p>Deux mois après l'annonce de sa candidature, elle fait état de trois cents promesses de parrainages, encore loin des cinq cents requises. Au Palais-Bourbon, rien n'a bougé depuis ce matin : les quatre motions de censure de la gauche seront débattues lundi, et le Rassemblement national n'a pas varié dans sa position, qui conditionne l'issue à la rédaction finale de l'amendement sur l'abattement des retraités.</p>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Le front de l'Est · Zaporijjia, Kiev, Minsk</div>
+  <h2>Jour de deuil, et des trêves encore à fixer</h2>
+  <p class="decks"><span>Le bilan porté à vingt-sept morts</span><span>Kiev évoque trois trêves, Moscou deux</span><span>L'échange de prisonniers se ferait en Biélorussie</span></p>
+  <div class="text">
+    <p>Zaporijjia a observé samedi la journée de deuil décrétée par l'administration militaire régionale. Le bilan des frappes de vendredi sur un taxi collectif puis un autobus municipal a été porté à vingt-sept morts, selon plusieurs médias ukrainiens et baltes, quand Reuters et l'AFP en comptaient vingt-cinq et le Kyiv Post vingt-six ; les autorités ukrainiennes accusent l'armée russe d'avoir visé délibérément le car avec un drone. Moscou n'avait pas livré sa version au bouclage, selon les sources consultées.</p>
+    <p>Sur les trêves, les versions ne coïncident pas encore. M. Volodymyr Zelensky retient trois fenêtres, du 24 au 26 décembre, du 31 décembre au 2 janvier et du 6 au 8 janvier ; le conseiller du Kremlin Iouri Ouchakov, cité par l'agence d'État russe TASS, n'en mentionne que deux, les dernières. Le grand échange de 3 404 prisonniers, que Moscou propose pour les 15 et 16 décembre, aurait lieu en Biélorussie, selon Minsk. Le chef de l'État ukrainien a par ailleurs renouvelé son invitation à M. Donald Trump de venir constater les destructions sur place, rapporte l'agence indienne ANI.</p>
+  </div>
+  <div class="suites">
+    <span class="label">Les suites</span>
+    <details><summary>Qui sera au G20 de Miami ?</summary><div class="ans"><p>Le sommet s'ouvre lundi en Floride. Ni M. Vladimir Poutine ni M. Zelensky n'y assisteront : la Russie y sera représentée par son ministre des Affaires étrangères, M. Sergueï Lavrov, et l'Ukraine n'a pas reçu d'invitation, selon la presse ukrainienne. M. Macron doit s'y rendre au sortir de sa tournée antillaise.</p></div></details>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Dépêches d'Orient · Le détroit d'Ormuz</div>
+  <h2>Une mine, selon Téhéran ; un démenti, jusqu'ici, pour les précédentes</h2>
+  <p class="decks"><span>Un supertanker de deux millions de barils touché, disent les Gardiens</span><span>Aucune confirmation indépendante</span><span>Le blocus américain maintenu</span></p>
+  <div class="text">
+    <p>La marine des Gardiens de la révolution a affirmé samedi, par l'agence iranienne Fars, qu'un supertanker chargé de plus de deux millions de barils avait heurté une mine sur la route sud du détroit, explosé et été abandonné, la salle des machines gravement endommagée, rapporte Middle East Eye, site basé à Londres. Aucune confirmation n'en était venue au bouclage, ni du commandement américain pour la région (Centcom), ni des organismes de sûreté maritime. Les précédentes allégations du même ordre, début décembre, avaient été démenties par Centcom, qui y voyait de la désinformation destinée à intimider les armateurs et assure que les routes principales sont exemptes de mines.</p>
+    <p>Le bras de fer n'en est pas moins tendu. Centcom dit avoir dérouté 170 navires de commerce et appliquer strictement le blocus des ports iraniens ; le trafic dans le détroit demeure inférieur de 80 % environ à son niveau d'avant le conflit, selon l'organisme britannique UKMTO, cité par Gulf News. L'autorité iranienne du détroit a, de son côté, annoncé qu'à compter du 1<sup>er</sup> janvier les navires ayant fait escale dans un port israélien en seraient bannis vingt-quatre mois, et dressé une liste de 273 bâtiments, selon The Maritime Executive. Les médiations du Pakistan et du Qatar se poursuivent, sans percée annoncée.</p>
+  </div>
+</article>
+
+<!-- 6 -->
+<article>
+  <div class="rubric">Le stade · Johannesburg</div>
+  <h2>Toulouse sans éclat, mais avec le bonus</h2>
+  <p class="decks"><span>28 à 7 face aux Lions</span><span>Quatre essais, dont un de M. Dupont</span></p>
+  <div class="text">
+    <p>Pour la deuxième journée de la Champions Cup, le Stade Toulousain a battu les Lions 28 à 7 à l'Ellis Park de Johannesburg, rapportent Ouest-France et beIN Sports. Menant 21 à 0 à la pause grâce aux trois transformations de Thomas Ramos, les Rouge et Noir ont laissé les Sud-Africains revenir au score après le repos, avant qu'Antoine Dupont n'aille chercher, à huit minutes du terme, le quatrième essai synonyme de bonus offensif.</p>
+    <p>La victoire fut moins brillante que l'écart ne le laisse croire : la presse spécialisée relève un jeu parfois brouillon et une fin de match à quatorze, après un carton jaune infligé à un Toulousain. Le club haut-garonnais prend néanmoins seul, provisoirement, la tête de sa poule.</p>
+  </div>
+</article>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Relâche le samedi, bilan d'une semaine rude</h2>
+  <div class="text">
+    <p>Les places étant fermées le samedi, le bilan reste celui de vendredi : le CAC 40 a fini à 8 230,29 points, en repli de 0,37 %, et abandonne 1,40 % sur la semaine, selon Moneyvox et Zonebourse, après une chute de 1,37 % jeudi dans le sillage de Wall Street. Les commentateurs imputent ce recul au ton résolu de la Réserve fédérale, qui a relevé ses taux et en laisse prévoir d'autres, et à une inflation américaine tenace. TotalEnergies, plombé par l'effondrement du Brent à son plus bas depuis août, a perdu 5,49 % sur la semaine, selon Upside24. Le dollar s'achemine vers une huitième semaine de hausse face à l'euro, selon un relevé de marché ; la monnaie unique a touché jeudi son plus bas de l'année, 1,0754, avant de se reprendre vers 1,08, relève FXStreet, à quelques jours d'une décision de la BCE où l'on attend une hausse de taux. Seul marché ouvert, le bitcoin a repassé les 48 000 dollars en fin d'après-midi, en hausse d'environ 11 % sur la semaine selon The Company Chronicle, dans un climat que l'indice « peur et avidité », à 7 sur 100, dit toujours empreint d'une peur extrême.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain, et le début de semaine</h2>
+  <ul>
+    <li><b>Ce soir · 21 h 10.</b> Élection de Miss France 2027 en direct de l'Arena Futuroscope, dans la Vienne, sur TF1 : trente et une candidates.</li>
+    <li><b>Dimanche 13.</b> M. Emmanuel Macron achève sa tournée à Saint-Martin, où il inaugure un collège ravagé par l'ouragan Irma, avant de s'envoler pour Miami.</li>
+    <li><b>Dimanche 13.</b> En Haïti, premier tour prévu de la présidentielle, des législatives et d'un référendum, dont la tenue reste suspendue à la sécurité et au financement.</li>
+    <li><b>Dimanche 13.</b> À Nîmes, marche en hommage à Valentin Rey, employé municipal tué dans la nuit du 5 au 6 décembre.</li>
+    <li><b>Dimanche 13.</b> Champions Cup : l'Union Bordeaux-Bègles, tenante du titre, reçoit les Stormers ; à 20 h 45, Lyon reçoit Marseille en clôture de la journée de Ligue 1.</li>
+    <li><b>Lundi 14.</b> À l'Assemblée nationale, débat et vote sur les quatre motions de censure déposées contre les 49.3 sur les recettes des deux budgets.</li>
+    <li><b>Lundi 14 et mardi 15.</b> Sommet du G20 à Miami, où M. Sergueï Lavrov représentera la Russie.</li>
+    <li><b>Mardi 15 et mercredi 16.</b> Dates proposées par Moscou pour l'échange de 3 404 prisonniers, qui se tiendrait en Biélorussie.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>CNews : <a href="https://www.boursorama.com/bourse/actualites/pas-de-frequence-pour-la-haine-plusieurs-milliers-de-manifestants-contre-cnews-f9dfb7e6dde48722844c19c9ed2daec2">Boursorama, d'après l'AFP</a>, <a href="https://www.franceinfo.fr/economie/medias/des-manifestations-organisees-pour-debrancher-cnews-dans-plusieurs-villes-de-france-samedi_8326710.html">franceinfo</a> (service public), <a href="https://france3-regions.franceinfo.fr/paris-ile-de-france/debranchons-cnews-plus-de-90-organisations-appellent-a-manifester-ce-samedi-contre-la-chaine-rattachee-a-la-galaxie-de-vincent-bollore-3464783.html">France 3 Paris Île-de-France</a> (service public) ; notre édition du matin.</li>
+    <li>Guadeloupe : <a href="https://la1ere.franceinfo.fr/guadeloupe/direct-emmanuel-macron-en-guadeloupe-suivez-les-etapes-de-sa-visite-et-les-annonces-du-president-a-partir-de-10-heures-1766768.html">Guadeloupe La 1ère</a> (service public), <a href="https://la1ere.franceinfo.fr/guadeloupe/visite-d-emmanuel-macron-en-guadeloupe-entre-attentes-inquietudes-et-defiance-les-revendications-sont-nombreuses-1766591.html">La 1ère</a>, <a href="https://rci.fm/guadeloupe/infos/Politique/Visite-dEmmanuel-Macron-en-Guadeloupe-les-elus-reclament-un-emprunt-dun-milliard">RCI</a> (radio antillaise), <a href="https://www.cnews.fr/france/2026-12-09/narcotrafic-vie-chere-sargasses-emmanuel-macron-en-deplacement-dans-les-antilles">CNews</a> (droite), <a href="https://www.outremernews.fr/macron-antilles-programme-11-13-decembre-2026/">Outremer News</a>.</li>
+    <li>Présidentielle : <a href="https://www.franceinfo.fr/elections/direct-emmanuel-macron-attendu-samedi-en-guadeloupe-pour-inaugurer-un-centre-hospitalier-universitaire_8326398.html">franceinfo</a> (service public), <a href="https://mesinfos.fr/75000-paris/presidentielle-2027-natacha-polony-tient-son-premier-meeting-a-paris-345015.html">Affiches Parisiennes</a>, <a href="https://presseagence.fr/paris-presidentielle-2027-natacha-polony-organise-son-premier-meeting-ce-samedi-a-lespace-charenton/">Presse Agence</a>.</li>
+    <li>Ukraine : <a href="https://www.kyivpost.com/post/92766">Kyiv Post</a> (Ukraine), <a href="https://en.reflect.ee/article/27-killed-in-zaporizhzhia-attacks-region-declares-12-december-a-day-of-mourning-4ae426">Reflect</a> (Estonie), <a href="https://www.malaymail.com/news/world/2026/12/12/russia-kills-25-in-ukraine-bus-strikes-as-putin-agrees-to-holiday-truce/246892">Malay Mail, d'après l'AFP</a> (Malaisie), <a href="https://www.yahoo.com/news/world/articles/ukraine-says-russia-behind-car-140528157.html">Yahoo News, d'après Reuters</a>, <a href="https://tass.com/world/2233943">TASS</a> (Russie, agence d'État), <a href="https://kyivindependent.com/trump-zelensky-announce-largest-prisoner-exchange-of-russias-war">Kyiv Independent</a> (Ukraine), <a href="https://www.aninews.in/news/world/europe/see-for-himself-zelenskyy-renews-invite-to-trump-amid-deadly-zaporizhzhia-strikes-holiday-truce-push20261212045939/">ANI</a> (Inde, agence).</li>
+    <li>Ormuz : <a href="https://www.middleeasteye.net/live-blog/live-blog-update/irgc-navy-says-supertanker-exploded-after-hitting-hormuz-mine">Middle East Eye</a> (Royaume-Uni, proche du Qatar), <a href="https://breakingthenews.net/Article/CENTCOM-denies-IRGC-tanker-mine-claim/67014314">Breaking The News</a>, <a href="https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4660734/us-forces-destroy-irgc-sea-drone-to-disrupt-mine-laying-attempt-in-strait-of-ho/">Centcom</a> (États-Unis, officiel), <a href="https://gulfnews.com/world/mena/strait-of-hormuz-crisis-us-redirects-170-ships-as-blockade-of-iran-continues-1.500780736">Gulf News</a> (Émirats), <a href="https://maritime-executive.com/article/iran-escalates-hormuz-threat-to-include-ships-calling-at-israeli-ports">The Maritime Executive</a> (États-Unis, spécialisé), <a href="https://www.arabnews.com/node/2653214/amp">Arab News</a> (Arabie saoudite).</li>
+    <li>Rugby : <a href="https://www.ouest-france.fr/sport/rugby/coupe-d-europe/direct-lions-stade-toulousain-suivez-le-match-de-champions-cup-en-live-08be1f1b-3c0a-4e7c-ace3-12b8a91cb399">Ouest-France</a> (centre), <a href="https://www.beinsports.com/fr-fr/rugby/champions-cup/articles-video/champions-cup-sans-%C3%A9clat-toulouse-s-impose-avec-le-bonus-face-aux-lions-2026-12-12">beIN Sports</a>, <a href="https://www.rugbyscope.fr/champions-cup-toulouse-assure-lessentiel-et-repart-de-johannesburg-avec-le-bonus-offensif/">Rugbyscope</a>.</li>
+    <li>Corbeille et Cote : <a href="https://www.moneyvox.fr/bourse/actualites/111693/sale-fin-de-semaine-pour-le-cac-40-le-journal-de-la-bourse-du-vendredi-11-decembre-2026">Moneyvox</a>, <a href="https://www.zonebourse.com/cours/indice/CAC-40-4941/">Zonebourse</a>, <a href="https://www.upside24.com/articles/semaine-cac-40-totalenergies-perd-avec-brent">Upside24</a>, <a href="https://www.fxstreet.com/analysis/eur-usd-weekly-forecast-bears-seized-control-as-us-fed-hinted-at-more-hikes-202612111501">FXStreet</a>, <a href="https://www.iux24.com/news/us-dollar-set-for-eighth-weekly-gain-against-euro-on-rate-hikes-20261211/">IUX</a>, <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html">BCE</a>, <a href="https://cryptoticker.io/en/bitcoin-rebound-crypto-news-48000-dollars/">Cryptoticker</a>, <a href="https://thecompanychronicle.com/story/crypto-prices-today-december-12-2026">The Company Chronicle</a> ; Airbus, or et Brent d'après notre édition du matin (Zonebourse, Reuters).</li>
+    <li>Agenda : <a href="https://www.sortiraparis.com/en/what-to-do-in-paris/cinema-series/articles/286879-miss-france-2027-on-tf1-fashion-takes-center-stage-at-the-pageant">Sortir à Paris</a> (Miss France), <a href="https://www.juno7.ht/cep-calendrier-electoral-2026-2027-premier-tour-13-decembre/">Juno7</a> (Haïti), <a href="https://www.jean-jaures.org/publication/le-calendrier-de-la-fin-dannee-2026-2/">Fondation Jean-Jaurès</a> (G20, centre gauche), <a href="https://la1ere.franceinfo.fr/guadeloupe/emmanuel-macron-aux-antilles-quel-programme-en-guadeloupe-et-a-saint-martin-ce-week-end-1765793.html">La 1ère</a> (Saint-Martin) ; notre édition d'hier soir pour la Champions Cup et la Ligue 1, celle de ce matin pour Nîmes.</li>
+    <li>Météo : <a href="https://www.ouest-france.fr/meteo/region-occitanie/toulouse-31000/la-meteo-du-jour-a-toulouse-2e7ee267-7c29-4dd7-ad7f-75d143a43351">Ouest-France Météo</a>, <a href="https://www.meteomedia.com/fr/ville/fr/occitanie/toulouse/14-jours">MétéoMédia</a> et <a href="https://www.cartesfrance.fr/carte-france-ville/meteo_31555_Toulouse.html">Cartesfrance</a> (Toulouse) ; Open-Meteo inaccessible ce soir.</li>
+  </ul>
+  <p>Notre édition du matin ayant traité la censure, Zaporijjia et les trêves, le budget américain, le pétrole, le jugement de M. Delogu et l'annonce des marches contre CNews, seules leurs suites sont ici rapportées. Les pages n'ont pu être lues directement : les faits ont été établis d'après les extraits des moteurs de recherche, recoupés autant que possible. Aucune newsletter n'était parvenue dans la boîte depuis vingt-quatre heures ; Ground News, Le Figaro, Le Monde, Libération, La Croix, Les Échos et L'Opinion n'ont pu être consultés, ce qui limite l'équilibre des points de vue. Rédigé le samedi 12 décembre 2026, entre 18 h 45 et 19 h 30, heure de Paris.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
