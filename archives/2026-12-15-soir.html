@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+</style>
+
+<style>
+/* Édition du soir : Cote à six valeurs, bulletin météo, retenir, agenda */
+.cote{grid-template-columns:auto repeat(6,1fr)}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote div.v{border-bottom:1px solid var(--hair)}.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-last-child(-n+2){border-bottom:0}}
+.meteo{border:1px solid var(--rule);padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(var(--fold),var(--fold))}
+.meteo h2{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.meteo p{margin:0;font-size:15px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.meteo p b{font-family:var(--head);font-variant:small-caps;letter-spacing:.04em;font-size:16px}
+.meteo .src{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center}
+.agenda ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.agenda li{display:block;font-size:15.5px;text-align:justify;padding-left:0;border-bottom:1px dotted var(--hair);padding-bottom:6px}
+.agenda li b{font-family:var(--head);font-variant:small-caps;letter-spacing:.05em;font-size:16px;color:var(--red)}
+.corbeille .text{columns:auto}
+</style>
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 35</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Mardi 15 décembre 2026</span><span>Sainte Ninon</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 124,02</span><span class="d dn">▼ 1,12 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">n. c.</span><span class="d">n. c.</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">≈ 3 690 $</span><span class="d">stable</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">≈ 85 $</span><span class="d">n. c.</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">&lt; 45 000 $</span><span class="d">n. c.</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">n. c.</span><span class="d dn">▼ 0,07 %</span></div>
+  </div>
+  <p class="cote-note">CAC 40 : clôture de Paris, d'après Zonebourse, Option Finance et BFM Bourse, qui concordent. Airbus : aucune clôture vérifiable ; le titre cédait environ 0,5 % en cours de séance selon une fiche de Zonebourse dont la datation est incertaine. Or au comptant : entre 3 682 et 3 697 $ selon les relevés de Reuters dans la matinée européenne, quasi inchangé. Brent : ordre de grandeur cité en séance, près de ses plus bas de quatre mois ; aucun règlement relevé. Bitcoin : passé sous 45 000 $ dans la journée selon CryptoTicker, après 44 785 $ à l'aube (notre édition du matin). Euro : variation à 15 h 14 de Paris selon Euronext, sans cours publié. Relevés consultés vers 18 h 50.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <h2 id="met">Le temps de demain à Grenade</h2>
+  <p><b>Mercredi 16 décembre.</b> Temps sec, ciel partagé entre éclaircies et passages nuageux, plus chargé l'après-midi selon certains modèles. Quatre degrés au petit matin, treize à quatorze au mieux. Vent de sud-est modéré, de 16 à 35 kilomètres à l'heure, avec des rafales que d'aucuns modèles portent jusqu'à 50. Le soleil se lèvera peu après 8 h 20. Pour la fin de semaine, Meteored annonce le retour d'un temps très pluvieux.</p>
+  <p class="src">L'API Open-Meteo n'étant pas joignable depuis la rédaction, bulletin établi d'après les prévisions pour Toulouse, voisine, de franceinfo Météo, Meteored (Tameteo), MétéoMédia et Infoclimat, qui concordent sur l'absence de pluie et l'amplitude des températures ; heure du lever d'après notre édition du matin (8 h 21 ce mardi). Aucune vigilance pour la Haute-Garonne n'a été relevée dans les sources consultées.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>La Bourse de Paris a reculé de 1,12 %, sa quatrième baisse d'affilée, sous le poids du luxe et des doutes sur l'intelligence artificielle ravivés par Nvidia.</li>
+    <li>Cinq cents prisonniers de chaque camp ont été échangés à la frontière biélorusse, première phase du plus vaste échange de la guerre entre la Russie et l'Ukraine.</li>
+    <li>Le Rassemblement national assistera jeudi à l'hommage national à Ginette Kolinka, malgré l'opposition de la famille de la rescapée d'Auschwitz.</li>
+    <li>Le G20 de Doral s'achève sans certitude sur une déclaration commune, avant un dîner entre MM. Donald Trump et Xi Jinping.</li>
+    <li>Le chef kayapo Raoni Metuktire, figure de la défense de l'Amazonie, est mort au Brésil à l'âge d'environ 94 ans.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">La République en deuil</div>
+  <h2>Hommage à Ginette Kolinka : le RN sera aux Invalides</h2>
+  <p class="decks"><span>La famille ne souhaitait pas sa présence</span><span>M. Sébastien Chenu invoque l'invitation de la République</span><span>Cérémonie jeudi matin, présidée par M. Macron</span></p>
+  <div class="text">
+    <p>Morte le 9 décembre à l'âge de 101 ans, Ginette Kolinka, l'une des dernières rescapées d'Auschwitz-Birkenau, recevra jeudi matin un hommage national aux Invalides, sous la présidence de M. Emmanuel Macron. La cérémonie suscite une controverse : la famille a fait savoir qu'elle ne souhaitait pas la présence du Rassemblement national, mais le parti y sera bien représenté, a confirmé mardi le député RN M. Sébastien Chenu, rapportent franceinfo et Yahoo Actualités. « À chaque fois que la République nous convoque, nous répondons présent », a-t-il fait valoir, soulignant que le RN n'était pas l'invité de la famille. Mme Marine Le Pen avait jugé, elle aussi, que des représentants du mouvement devaient s'y rendre.</p>
+    <p>L'argument repose sur un usage : l'Élysée convie traditionnellement aux hommages nationaux les présidents des groupes parlementaires des deux chambres. Les adversaires du RN y voient un passage en force contre la volonté des proches ; ses dirigeants, une marque de respect envers les institutions, qui organisent seules la cérémonie. Nul texte, du reste, ne définit l'« hommage national », pratique décidée et réglée par l'État, comme le rappellent des juristes cités dans la presse.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Ce que l'histoire en dit</summary><div class="ans">
+      <p>Les Invalides ont déjà accueilli, le 5 juillet 2017, l'hommage national rendu à Simone Veil, elle aussi déportée à Auschwitz, avant son entrée au Panthéon l'année suivante, ainsi que le rappellent les archives de l'Élysée. Ginette Kolinka, déportée en 1944, avait consacré les dernières décennies de sa vie à témoigner devant les élèves ; avec sa disparition se pose, soulignent plusieurs articles parus cette semaine, la question de la transmission de la mémoire de la Shoah sans la voix des derniers témoins.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">Les ondes et la loi</div>
+  <h2>CNews frappée de deux amendes record par l'Arcom</h2>
+  <p class="decks"><span>650 000 euros au total</span><span>Des séquences sur l'Ukraine et sur Gaza en cause</span><span>Un communiqué à lire à l'antenne</span></p>
+  <div class="text">
+    <p>Le régulateur de l'audiovisuel a infligé à CNews, propriété du groupe de M. Vincent Bolloré, deux amendes d'un montant cumulé de 650 000 euros, annoncées lundi soir et commentées tout au long de la journée. La plus lourde, 400 000 euros, la plus forte jamais prononcée contre la chaîne, vise sept émissions consacrées à la guerre en Ukraine, diffusées entre septembre 2025 et mai 2026 avec la chroniqueuse Xenia Fedorova, visée depuis juillet par un arrêté d'expulsion ; l'Arcom y relève un manquement à l'honnêteté de l'information, selon franceinfo. La seconde, 250 000 euros, sanctionne deux séquences sur la population de Gaza et la reconnaissance de la Palestine, diffusées en août et septembre 2025, où le régulateur voit une incitation à la haine et un défaut de maîtrise de l'antenne.</p>
+    <p>L'Arcom impose en outre la lecture d'un communiqué à l'antenne, sanction rarissime. Depuis 2017, la chaîne a fait l'objet de douze mises en demeure et de treize amendes, pour un total de 1,48 million d'euros. Ses défenseurs dénoncent de longue date un régulateur qui ciblerait une ligne éditoriale ; ses critiques, une récidive. La réaction de CNews n'apparaissait pas dans les sources consultées ce soir, ni l'annonce d'un éventuel recours devant le Conseil d'État.</p>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">Lettres de l'Est · Frontière biélorusse</div>
+  <h2>Cinq cents contre cinq cents : le grand échange a commencé</h2>
+  <p class="decks"><span>Première phase d'un échange de 3 404 prisonniers</span><span>Des blessés graves et des captifs de 2022 rentrent à Kiev</span><span>Fin attendue mercredi</span></p>
+  <div class="text">
+    <p>Annoncé dans notre édition du matin, l'échange a bien eu lieu. Le ministère russe de la Défense a fait état de 500 prisonniers de guerre rendus de chaque côté mardi, à la frontière de la Biélorussie, l'opération devant s'achever mercredi, rapportent l'AP et CBS News. Kiev, d'abord silencieux, a confirmé en fin de journée : M. Volodymyr Zelensky a salué la « première étape » d'un échange qui doit concerner 1 702 personnes de part et d'autre, et le quartier général ukrainien de coordination parle du soixante-dix-huitième échange, le plus nombreux retour de soldats en une fois, selon Euronews, Interfax-Ukraine et le Kyiv Post.</p>
+    <p>Parmi les libérés figurent, selon Kiev, des malades et des blessés graves ainsi que des hommes détenus depuis 2022. M. Zelensky a remercié les États-Unis de leur médiation et annoncé de prochaines étapes à bref délai ; le quartier général a également salué le rôle des Émirats arabes unis. L'échange avait été arrêté lors des pourparlers tripartites d'Abou Dhabi, en novembre. Reuters, cité par Al Jazeera, y voit l'unique résultat tangible de ces discussions, les efforts de paix demeurant à l'étiage.</p>
+  </div>
+  <div class="chiffres"><span>Échangés mardi : <b>500 + 500</b></span><span>Total prévu : <b>3 404</b></span><span>Échange n° <b>78</b> selon Kiev</span></div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Dépêches d'Amérique · Doral</div>
+  <h2>Le G20 se clôt dans l'incertitude, M. Xi attendu à table</h2>
+  <p class="decks"><span>Le projet de déclaration amputé du volet commercial américain</span><span>Le Brésil et la Chine à la manœuvre</span><span>Dîner Trump-Xi dans la nuit, heure de Paris</span></p>
+  <div class="text">
+    <p>Au second et dernier jour du sommet, la déclaration finale restait suspendue. Selon le <i>South China Morning Post</i> de Hong Kong, le projet remis aux délégations mardi matin a abandonné la formulation, voulue par Washington, assouplissant une règle cardinale du commerce international, que la Chine et le Brésil combattaient. La version définitive était attendue à 15 heures, heure de Miami, soit 21 heures à Paris, sans certitude d'adoption ; plusieurs comptes rendus, dont celui du site grec ProtoThema, évoquent la possibilité d'un sommet clos par une simple déclaration de la présidence américaine.</p>
+    <p>M. Donald Trump a multiplié les signatures en marge : accords commerciaux avec le Vietnam et, selon Fox News, un accord intérimaire avec l'Inde de M. Narendra Modi. Lundi soir à Mar-a-Lago, il avait accueilli en personne M. Xi Jinping, seul invité salué sur le tapis rouge, aux côtés des patrons de Google et d'OpenAI, relève le <i>SCMP</i>. Le tête-à-tête de ce mardi soir, quatrième de l'année, doit faire le point sur la trêve commerciale qui expire en janvier ; M. Trump a dit vouloir y aborder des garde-fous pour l'intelligence artificielle, selon NBC News. Le même jour, Reuters révélait que Nvidia suspendait la livraison à la Chine de plusieurs puces pourtant conformes aux règles américaines d'exportation.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Un G20 sans déclaration, est-ce inédit ?</summary><div class="ans">
+      <p>Le forum des chefs d'État et de gouvernement s'est réuni pour la première fois à Washington en novembre 2008, au plus fort de la crise financière. Plusieurs médias présentent un échec à Doral comme une première au niveau des dirigeants ; l'an dernier, à Johannesburg, une déclaration avait été adoptée malgré le boycott américain. Faute de texte commun, l'usage veut que l'hôte publie une déclaration de la présidence, qui n'engage que lui.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Lettres du Golfe · Ormuz</div>
+  <h2>Téhéran revendique huit pétroliers touchés, un méthanier qatarien endommagé</h2>
+  <p class="decks"><span>Washington maintient son démenti</span><span>Nakilat confirme un navire atteint par un projectile</span></p>
+  <div class="text">
+    <p>Le récit iranien s'est derechef enrichi. Les forces armées de la République islamique affirment désormais que huit navires ont heurté des mines en vingt-quatre heures, dont deux pétroliers à l'est du détroit au petit matin de mardi, rapportent le <i>Jerusalem Post</i> et Iran International, chaîne d'opposition basée à Londres ; l'agence russe TASS relaie les communiqués de la marine iranienne. Le commandement central américain maintient qu'aucun navire n'a été touché et que les grandes routes de transit, déminées plus tôt dans l'année, demeurent libres. Aucune de ces affirmations n'a pu être vérifiée de source indépendante.</p>
+    <p>Un incident, en revanche, est avéré. L'organisme britannique UKMTO a signalé lundi qu'un méthanier sortant du détroit avait été frappé par un projectile non identifié, provoquant un incendie dans la salle des machines ; l'armateur qatarien Nakilat a confirmé qu'un de ses navires avait été atteint et endommagé, sans blessé parmi l'équipage, selon le quotidien saoudien <i>Asharq Al-Awsat</i>. Téhéran exhorte les navires à coordonner leur passage avec ses forces.</p>
+  </div>
+</article>
+
+<!-- 6 -->
+<article>
+  <div class="rubric">Lettres du Brésil · Mato Grosso</div>
+  <h2>Raoni, la voix de l'Amazonie, s'est tue</h2>
+  <p class="decks"><span>Le chef kayapo est mort à l'âge d'environ 94 ans</span><span>Un cancer révélé en septembre</span></p>
+  <div class="text">
+    <p>Le cacique Raoni Metuktire est mort lundi dans un hôpital du Mato Grosso, a annoncé à l'AFP son petit-fils, M. Roiti Metuktire, nouvelle relayée mardi par franceinfo, <i>Ouest-France</i> et le site suisse Watson. Un cancer du système digestif lui avait été diagnostiqué en septembre ; soigné depuis à domicile en soins palliatifs, il avait été hospitalisé de nouveau samedi, victime d'un choc septique, selon l'institut qui porte son nom. Sa date de naissance demeure incertaine, au début des années 1930.</p>
+    <p>Reconnaissable entre tous à son plateau labial, il avait porté hors du Brésil, dès la fin des années 1980, aux côtés du chanteur Sting notamment, le combat pour la démarcation des terres indigènes et contre la déforestation. L'institut Raoni salue une vie consacrée à la paix entre les peuples et à la défense de ce qui rend possible l'existence de tous les êtres sur Terre. Selon l'AP, sa dépouille devait être conduite mardi vers son village natal, pour des rites funéraires traditionnels.</p>
+  </div>
+</article>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Quatrième repli d'affilée, l'intelligence artificielle en accusation</h2>
+  <div class="text">
+    <p>La Bourse de Paris a lâché 1,12 %, à 8 124,02 points, après avoir cédé 0,17 % lundi : c'est sa quatrième séance de baisse consécutive, dans les plus forts volumes de la semaine, près de 80 millions de titres selon Zonebourse. Les commentateurs avancent trois causes : des indicateurs chinois décevants, les doutes renouvelés sur la rentabilité des investissements dans l'intelligence artificielle, et la suspension par Nvidia de certaines livraisons de puces à ses clients chinois, révélée par Reuters. Le luxe a fait les frais de cette humeur : LVMH a perdu 2,7 %, Kering 2,4 % et Hermès 2,1 %, selon BFM Bourse ; TotalEnergies a suivi le pétrole, qui stagne près de ses plus bas de quatre mois sur fond de prévisions d'excédent de brut. Ailleurs en Europe, le Stoxx 600 cédait 0,4 % en fin de matinée, plombé par la technologie et les banques, selon Reuters ; les clôtures de Francfort et de Londres n'ont pu être relevées de source sûre. À New York, l'ouverture a été soutenue par Oracle, dont les résultats ont enthousiasmé, mais l'indice des prix à la production de novembre a jeté un froid : en recul de 0,1 % sur un mois, comme prévu, il recèle une hausse de 0,4 % hors éléments volatils, double de l'attendu ; en cours d'après-midi, le Dow Jones reculait d'environ 0,6 % quand le Nasdaq progressait de 0,4 %, selon un relevé. Partant, tous les regards se tournent vers jeudi : le marché a déjà intégré, rapporte Zonebourse, une hausse d'un quart de point du taux de dépôt de la BCE, à 2,75 %.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain, mercredi 16 décembre</h2>
+  <ul>
+    <li><b>Paris · 9 h.</b> L'Assemblée nationale examine quatre motions de censure, deux sur le budget de la Sécurité sociale et deux sur celui de l'État, déposées par M. Stéphane Peu et Mme Mathilde Panot d'une part, M. Boris Vallaud de l'autre ; 288 voix sont requises.</li>
+    <li><b>Biélorussie.</b> Seconde journée de l'échange de prisonniers entre la Russie et l'Ukraine, selon Moscou et l'agence biélorusse BelTA.</li>
+    <li><b>Marchés · matinée.</b> Indices PMI des directeurs d'achat pour décembre en zone euro, d'après l'agenda de notre édition du matin.</li>
+    <li><b>Washington · après-midi.</b> Ventes au détail américaines de novembre, que guettent les marchés avant les banques centrales.</li>
+    <li><b>Doral.</b> Au lendemain du dîner Trump-Xi, on saura si la trêve commerciale, qui expire le 10 janvier, est prolongée.</li>
+    <li><b>Jeudi 17.</b> Hommage national à Ginette Kolinka aux Invalides le matin ; à 14 h 15, décision de la BCE ; Banque d'Angleterre le même jour.</li>
+    <li><b>Vendredi 18.</b> Adoption définitive des deux budgets visée par le gouvernement, au terme d'ultimes 49.3.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>Kolinka : <a href="https://www.franceinfo.fr/politique/front-national/hommage-a-ginette-kolinka-a-chaque-fois-que-la-republique-nous-convoque-nous-repondons-present-affirme-le-depute-rn-sebastien-chenu_8329887.html">franceinfo</a> (service public), <a href="https://fr.news.yahoo.com/sport/hommage-national-%C3%A0-ginette-kolinka-223534069.html">Yahoo Actualités</a>, <a href="https://www.sudradio.fr/societe/lhommage-national-a-ginette-kolinka-aura-lieu-jeudi-matin">Sud Radio</a> (droite), <a href="https://www.elysee.fr/emmanuel-macron/2026/12/09/disparition-de-ginette-kolinka">Élysée</a> (officiel), <a href="https://fr.timesofisrael.com/merci-pour-votre-combat-a-paris-proches-et-anonymes-rendent-hommage-a-ginette-kolinka/amp/">Times of Israel</a> (Israël, centre), <a href="https://kohenavocats.com/hommage-national-ginette-kolinka-invalides-qui-decide-enterrement/">Kohen Avocats</a>.</li>
+    <li>Arcom : <a href="https://www.franceinfo.fr/economie/medias/la-chaine-cnews-ecope-de-deux-amendes-d-un-total-de-650-000-euros-pour-des-sequences-sur-la-guerre-en-ukraine-et-sur-gaza_8328966.html">franceinfo</a> (service public), <a href="https://fr.news.yahoo.com/deux-amendes-record-cnews-dont-171343202.html">Yahoo Actualités</a>.</li>
+    <li>Prisonniers : <a href="https://www.euronews.com/2026/12/15/ukraine-and-russia-swap-500-pows-each-in-large-scale-exchange-zelenskyy-says">Euronews</a> (Europe), <a href="https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war">Al Jazeera</a> (Qatar), <a href="https://www.kyivpost.com/post/93015">Kyiv Post</a> (Ukraine), <a href="https://en.interfax.com.ua/news/general/1252602.html">Interfax-Ukraine</a> (Ukraine), <a href="https://abcnews.com/International/wireStory/biggest-prisoner-swap-russia-ukraine-war-expected-place-138933195">ABC News, d'après l'AP</a> (États-Unis), <a href="https://www.cbsnews.com/news/russia-ukraine-prisoner-exchange-belarus-border-us-mediated/">CBS News</a> (États-Unis), <a href="https://www.arabnews.com/world/russia-ukraine-swap-500-pows-in-first-part-of-largest-exchange-3016486">Arab News</a> (Arabie saoudite).</li>
+    <li>G20 : <a href="https://www.scmp.com/news/us/article/3378219/draft-g20-declaration-drops-us-trade-push-resisted-china-brazil-developing-countries">South China Morning Post</a> (Hong Kong), <a href="https://www.scmp.com/news/china/diplomacy/article/3378156/xi-mingles-witkoff-altman-and-pichai-trumps-mar-lago-g20-banquet">SCMP, banquet</a>, <a href="https://en.protothema.gr/2026/12/14/g20-leaders-joint-declaration-in-miami-hangs-in-the-balance-amid-historic-deadlock-over-international-trade-with-talks-continuing-until-the-last-minute/">ProtoThema</a> (Grèce, centre droit), <a href="https://www.foxnews.com/live-news/trump-g20-india-miami-china-december-15">Fox News</a> (États-Unis, droite), <a href="https://www.nbcnews.com/politics/trump-administration/live-blog/trump-g20-xi-china-ai-russia-ukraine-congress-live-updates-rcna614621">NBC News</a> (États-Unis, centre gauche), <a href="https://thehill.com/homenews/administration/6276864-trump-xi-g20-bilateral-meeting-dinner/">The Hill</a> (États-Unis), <a href="https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-halts-china-shipments-050918960.html">Reuters via Yahoo Finance</a> (Nvidia).</li>
+    <li>Ormuz : <a href="https://www.jpost.com/middle-east/iran-news/article-918096">Jerusalem Post</a> (Israël, centre droit), <a href="https://www.iranintl.com/en/202612140003">Iran International</a> (Royaume-Uni, opposition iranienne), <a href="https://tass.com/world/2234977">TASS</a> (Russie, média d'État), <a href="https://english.aawsat.com/world/5352934-lng-tanker-hit-strait-hormuz-iran-says-2-tankers-struck-naval-mines">Asharq Al-Awsat</a> (Arabie saoudite), <a href="https://www.timesofisrael.com/liveblog_entry/iran-claims-mines-hit-five-tankers-in-strait-of-hormuz-us-denies-any-ships-hit">Times of Israel</a> (Israël, centre).</li>
+    <li>Raoni : <a href="https://www.franceinfo.fr/monde/bresil/raoni-metuktire-defenseur-de-l-amazonie-et-des-peuples-autochtones-est-mort-a-94-ans_8329296.html">franceinfo</a> (service public), <a href="https://www.ouest-france.fr/necrologie/le-chef-raoni-metuktire-grand-defenseur-de-lamazonie-et-des-peuples-indigenes-est-mort-6e7af1ca-695d-11f1-a957-8132d97a74be">Ouest-France</a> (centre), <a href="https://www.watson.ch/fr/international/climat/743740584-deces-du-chef-indigene-raoni-defenseur-de-l-amazonie">Watson</a> (Suisse), <a href="https://yahoo.com/news/world/articles/indigenous-leader-raoni-metuktire-dies-010323894.html">AP via Yahoo News</a> (États-Unis).</li>
+    <li>Corbeille et Cote : <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-plombe-par-le-recul-des-valeurs-du-luxe-et-de-totalenergies-le-cac-40-termine-en-repli-de-11-1175685.html">BFM Bourse</a>, <a href="https://www.boursedirect.fr/fr/actualites/categorie/analyse-de-la-tendance-des-marches/le-cac-40-aligne-quatre-baisses-la-bce-concentre-les-regards-zone-bourse-36bf39a3b8d8660c610e79c640449ab77265cf2c">Zonebourse via Bourse Direct</a>, <a href="https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-15-le-cac-40-aligne-quatre-baisses-la-bce-concentre-les-regards.html">Option Finance</a>, <a href="https://live.euronext.com/fr/product/indices/FR0003500008-XPAR">Euronext</a>, <a href="https://live.euronext.com/en/financial-news/asia-stocks-hit-three-week-low-nvidia-oracle-add-ai-worries">Reuters via Euronext</a>, <a href="https://finance.yahoo.com/markets/world-indices/articles/european-shares-open-lower-tech-082326480.html">Reuters via Yahoo Finance</a>, <a href="https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-15-dow-sp-500-nasdaq-093033322.html">Yahoo Finance</a> (États-Unis), <a href="https://aroundprague.cz/en/news/us/stock-market-today-dow-slips-287-points-nasdaq-edges-up-as-oracle-jumps-9-6-on">Around Prague</a>, <a href="https://cryptoticker.io/en/crypto-market-december-15-2026/">CryptoTicker</a>.</li>
+    <li>Agenda : <a href="https://www.assemblee-nationale.fr/dyn/static/seance/feuille-verte.pdf">Assemblée nationale, feuille verte</a> (officiel), <a href="https://www.politiquematin.fr/budget-etat-2027-49-3-motions-censure-16-decembre">Politique Matin</a>, <a href="https://kalshi.com/markets/kxgoldevent/gold-at-9-30am-et-us-retail-sales/kxgoldevent-16dec260930">Kalshi</a> (calendrier des ventes au détail américaines) ; marchés européens d'après l'agenda de notre édition du matin (Zonebourse, ABC Bourse).</li>
+    <li>Météo : <a href="https://meteo.franceinfo.fr/previsions-meteo-france/toulouse/31000">franceinfo Météo</a>, <a href="https://www.tameteo.com/meteo_Toulouse-Europe-France-Haute+Garonne-LFBO-1-26128.html">Meteored</a>, <a href="https://www.meteomedia.com/fr/ville/fr/occitanie/toulouse/14-jours">MétéoMédia</a> (Canada), <a href="https://www.infoclimat.fr/previsions-meteo/details/2972315/toulouse.html">Infoclimat</a> ; Open-Meteo inaccessible ce soir.</li>
+  </ul>
+  <p>Notre édition du matin ayant traité des motions de censure, de la majorité numérique à quinze ans, du G20, d'Ormuz, de l'échange de prisonniers et de la commission d'enquête israélienne, seules leurs suites sont ici rapportées. Les pages n'ont pu être lues directement depuis la rédaction : les faits ont été établis d'après les extraits des moteurs de recherche, recoupés autant que possible. Aucune newsletter n'était parvenue dans la boîte depuis vingt-quatre heures, et Le Figaro, Le Monde, Libération, La Croix, Les Échos, L'Opinion et Ground News n'ont pu être consultés, ce qui limite l'équilibre des points de vue. Rédigé le mardi 15 décembre 2026, entre 18 h 45 et 19 h 20, heure de Paris.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
