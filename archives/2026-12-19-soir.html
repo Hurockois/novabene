@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+</style>
+
+<style>
+/* Édition du soir : Cote à six valeurs, bulletin météo, retenir, agenda */
+.cote{grid-template-columns:auto repeat(6,1fr)}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote div.v{border-bottom:1px solid var(--hair)}.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-last-child(-n+2){border-bottom:0}}
+.meteo{border:1px solid var(--rule);padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(var(--fold),var(--fold))}
+.meteo h2{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.meteo p{margin:0;font-size:15px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.meteo p b{font-family:var(--head);font-variant:small-caps;letter-spacing:.04em;font-size:16px}
+.meteo .src{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center}
+.agenda ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.agenda li{display:block;font-size:15.5px;text-align:justify;padding-left:0;border-bottom:1px dotted var(--hair);padding-bottom:6px}
+.agenda li b{font-family:var(--head);font-variant:small-caps;letter-spacing:.05em;font-size:16px;color:var(--red)}
+.corbeille .text{columns:auto}
+</style>
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 37</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Samedi 19 décembre 2026</span><span>Saint Urbain</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 154,31</span><span class="d up">▲ 0,99 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">199,48 €</span><span class="d up">▲ 1,35 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 644 $</span><span class="d dn">▼ 0,55 %</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">90,02 $</span><span class="d up">▲ 0,4 %</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">≈ 47 250 $</span><span class="d up">▲ ≈ 6,9 % (24 h)</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">≈ 1,067 $</span><span class="d dn">▼ ≈ 0,5 %</span></div>
+  </div>
+  <p class="cote-note">Samedi : les marchés sont clos, seuls les cours de clôture de vendredi 18 décembre font foi. CAC 40 : clôture selon BFM Bourse et Reuters (via Boursorama), qui concordent. Airbus : clôture de vendredi selon ABC Bourse, relevée dans notre édition du matin. Or : fixing de l'après-midi à Londres vendredi, selon Gold.fr. Brent : règlement de vendredi selon Reuters. Euro : 1,0665 $ en clôture selon Trading Economics (− 0,54 %), 1,069 $ selon Yahoo Finance ; cours de référence de la BCE : 1,0704 $. Bitcoin : 47 255 $ sur CoinGecko à 14&nbsp;h&nbsp;10, heure de Paris, en hausse de 6,9 % sur vingt-quatre heures, selon FinanceFeeds. Relevés consultés entre 18&nbsp;h&nbsp;50 et 19&nbsp;h&nbsp;05.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <h2 id="met">Le temps de demain à Grenade</h2>
+  <p><b>Dimanche 20 décembre.</b> La dépression Diane achève de passer : ciel bas et pluie une bonne partie du jour, huit chances sur dix, pour un cumul d'une quinzaine de millimètres. Six degrés au matin, dix à onze au meilleur de l'après-midi. Vent de nord-ouest soutenu en matinée, avec des rafales que Météo-France annonce de quarante à soixante-dix kilomètres à l'heure dans la moitié sud du pays, avant une accalmie progressive. Le soleil se lèvera peu après 8&nbsp;h&nbsp;20, derrière les nuages.</p>
+  <p><b>Vigilance.</b> La Haute-Garonne est placée en vigilance jaune aux vents violents de 6 heures à 13 heures, et, pour la montagne, en jaune neige-verglas de 9 heures à minuit et avalanches toute la journée.</p>
+  <p class="src">L'API Open-Meteo n'étant pas joignable depuis la rédaction, bulletin établi d'après The Weather Channel (Grenade, Haute-Garonne), la prévision My-Météo reprise dans notre édition du matin, le bulletin national de Météo-France sur la dépression Diane et La Semaine des Pyrénées pour la vigilance départementale ; on vérifiera la carte officielle avant tout déplacement.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>La journée contre la vie chère a peu mobilisé — 3 600 manifestants à 14 heures selon la police — mais 370 personnes avaient été interpellées à 17 heures, dont 44 à Paris.</li>
+    <li>La dépression Diane balaie le pays : 65 départements en vigilance jaune samedi matin, rafales de plus de 100 km/h annoncées ce soir sur la côte atlantique.</li>
+    <li>Téhéran annonce deux nouveaux pétroliers en feu dans le détroit d'Ormuz ; les armateurs, cités par l'AFP, mettent en doute la thèse des mines.</li>
+    <li>L'Ukraine revendique une frappe contre la raffinerie d'Ilski, dans le sud de la Russie, et attend toujours la réponse de Moscou à sa proposition de trêve prolongée.</li>
+    <li>La Syrie et le Népal réclament une enquête de l'ONU sur la mort de quatre Casques bleus népalais, tués par un obus israélien sur le Golan.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">La question sociale</div>
+  <h2>Peu de monde dans la rue, beaucoup d'interpellations</h2>
+  <p class="decks"><span>3 600 manifestants à la mi-journée, selon la police</span><span>370 interpellations à 17 heures</span><span>Tensions à Lyon, Marseille, Bordeaux et Nantes</span></p>
+  <div class="text">
+    <p>La « dixième journée » annoncée dans notre édition du matin n'a pas pris l'ampleur redoutée par le ministère de l'Intérieur. À 14 heures, la police dénombrait 3 600 manifestants dans le pays, dont 600 à Paris, rapportent <i>Ouest-France</i> et franceinfo ; Reuters a noté une affluence faible sous une présence policière massive. Le bilan, en revanche, est lourd : à 17 heures, le ministère faisait état de 370 interpellations, dont 44 dans la capitale, selon <i>Ouest-France</i> et CNews. À Paris, la préfecture de police jugeait la situation « maîtrisée » et ne relevait aucune dégradation ; des cortèges non autorisés ont toutefois circulé, et la CGT n'avait pas appelé à rejoindre le rassemblement du cours de Vincennes.</p>
+    <p>La tension s'est concentrée en province. À Lyon, les autorités comptaient 6 500 manifestants vers 15&nbsp;h&nbsp;40 ; des barricades ont été incendiées et des tirs de mortiers d'artifice ont visé les forces de l'ordre, selon France 3 Auvergne-Rhône-Alpes. À Marseille, la préfecture a recensé 2 500 personnes et dispersé deux cortèges sauvages à coups de gaz lacrymogène ; Bordeaux a connu des heurts semblables malgré l'interdiction préfectorale. À Nantes, où le rassemblement était proscrit, quelque 2 000 personnes ont été encadrées par un dispositif très dense, et la préfecture comptait 27 interpellations à 15&nbsp;h&nbsp;45. Les organisateurs dénoncent des entraves à la liberté de manifester ; le gouvernement fait valoir que la fermeté a protégé les commerces à la veille des fêtes.</p>
+  </div>
+  <div class="chiffres"><span>Manifestants (14 h, police) : <b>3 600</b></span><span>Interpellations (17 h) : <b>370</b></span><span>Forces mobilisées : <b>70 000</b></span></div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Les chiffres de la journée sont-ils définitifs ?</summary><div class="ans">
+      <p>Non. Tous les bilans cités datent de l'après-midi et proviennent des autorités ; ni le décompte final des interpellations, ni celui des gardes à vue, ni une estimation des organisateurs n'étaient publiés à l'heure où nous mettons sous presse. Un direct de CNews évoquait par ailleurs un policier blessé par des projectiles, sans précision de lieu. Le dispositif de 70 000 policiers et gendarmes est maintenu dimanche.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">Le ciel de France</div>
+  <h2>Diane souffle sur l'Atlantique avant de s'adosser aux Pyrénées</h2>
+  <p class="decks"><span>Soixante-cinq départements en vigilance jaune</span><span>Des creux de huit à dix mètres au large</span><span>Neige en montagne dimanche</span></p>
+  <div class="text">
+    <p>Samedi à 6 heures, Météo-France plaçait 65 départements en vigilance jaune, sans aucun en orange, au passage de la dépression Diane, rapporte le site Libnanews ; des rafales supérieures à 100 km/h étaient attendues entre l'après-midi et la soirée sur plusieurs villes du Finistère, du Morbihan, de Loire-Atlantique et de Vendée, selon Selectra, tandis que Paris et Lille devaient rester sous 70 km/h. Les vagues pourraient atteindre huit à dix mètres sur la façade atlantique, ont averti <i>Ouest-France</i> et les prévisionnistes. Dans l'Yonne, des chutes d'arbres sur les lignes ont privé d'électricité plus de 1 700 foyers dans la journée, rapporte ICI ; 660 l'étaient encore à 15 heures.</p>
+    <p>Dimanche, le vent faiblira peu à peu, mais la pluie persistera, notamment du littoral aquitain aux Pyrénées, indique Météo-France, qui prévoit encore des rafales de 40 à 70 km/h, localement 80, dans la moitié sud. La neige tombera au-dessus de 1 300 mètres, avec sept à quinze centimètres de plus en moyenne montagne. D'où la vigilance jaune de la Haute-Garonne, au vent le matin et, sur les hauteurs, à la neige et aux avalanches.</p>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">La question d'Orient</div>
+  <h2>Deux pétroliers en feu, et la thèse des mines contestée</h2>
+  <p class="decks"><span>Les Gardiens de la révolution annoncent de nouvelles explosions</span><span>Les armateurs n'en ont pas connaissance</span><span>Vingt-deux attaques depuis le début du mois</span></p>
+  <div class="text">
+    <p>Au lendemain de la vague d'attaques décrite ce matin, les Gardiens de la révolution ont annoncé que deux pétroliers avaient explosé tôt samedi après avoir heurté des mines dans le détroit d'Ormuz, l'un au nord de l'île omanaise d'Umm al-Ghanam, l'autre à l'est d'Ormuz, et qu'ils brûlaient toujours, selon des propos relayés par Al Jazeera et repris par l'agence italienne LaPresse. Aucune source indépendante n'avait confirmé ces deux cas en fin de journée.</p>
+    <p>La version iranienne se heurte au scepticisme des professionnels. Interrogée par l'AFP, l'association d'armateurs Intertanko dit n'avoir connaissance d'aucune attaque de ce type, et aucun membre de la Bimco n'a signalé de navire ayant touché une mine ; l'agence a néanmoins établi deux cas récents de mines ventouses, et des experts jugent que des mines sont très probablement présentes au milieu du détroit, rapporte <i>La Libre Belgique</i>. Le commandement américain répète que les voies reconnues ont été déminées. L'organisme britannique UKMTO compte 22 attaques dans la région depuis le début de décembre ; pour les analystes cités par l'AFP, Téhéran entend montrer que sa capacité de nuisance reste intacte malgré les escortes américaines.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Pourquoi la question des mines importe-t-elle tant ?</summary><div class="ans">
+      <p>Elle engage les responsabilités et les assurances. Si des navires sautent sur des mines dans des chenaux « non autorisés », comme l'affirme Téhéran, l'Iran présente ces pertes comme la conséquence d'un manquement à ses règles de passage ; si les navires sont frappés par des drones ou des engins posés sur la coque, il s'agit d'attaques délibérées, que Washington et les armateurs entendent faire reconnaître comme telles. Dans les deux cas, les primes d'assurance des traversées du Golfe s'en ressentent, et partant le prix du baril.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Les marches de l'Est</div>
+  <h2>Ilski en flammes, la trêve prolongée sans réponse</h2>
+  <p class="decks"><span>Kiev revendique une frappe sur une raffinerie du Kouban</span><span>Moscou évoque 180 drones abattus</span><span>Un mort à Zaporijia</span></p>
+  <div class="text">
+    <p>L'état-major ukrainien affirme avoir frappé dans la nuit de vendredi à samedi la raffinerie d'Ilski, dans la région russe de Krasnodar, ainsi qu'une base de drones à Primorsko-Akhtarsk ; il fait état d'explosions et d'incendies sur le site, l'un des plus grands du sud de la Russie avec une capacité de 6,6 millions de tonnes de brut par an, selon le <i>Kyiv Post</i> et l'agence Ukrinform. Les autorités régionales russes, plus laconiques, ont seulement signalé une ligne à haute tension endommagée par des débris, et le ministère russe de la Défense a dit avoir détruit 180 drones ukrainiens dans la nuit. Côté ukrainien, une attaque russe sur Zaporijia a fait un mort et trois blessés, dont un enfant de cinq ans, rapporte le <i>Kyiv Independent</i>.</p>
+    <p>Sur le front diplomatique, rien de neuf depuis ce matin : Kiev plaide toujours pour que les trois trêves de quarante-huit heures convenues pour les fêtes soient fondues en un cessez-le-feu continu, puis prolongées, et attend la réponse de Moscou, rapporte RBC-Ukraine. Le Kremlin s'en tient pour l'heure aux pauses du 24 au 26 décembre, du 31 décembre au 2 janvier et du 6 au 8 janvier, selon <i>Ouest-France</i> et le quotidien suisse <i>Blick</i>.</p>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Aux Nations unies</div>
+  <h2>Des Casques bleus tués sur le Golan, un secrétariat général sans titulaire</h2>
+  <p class="decks"><span>Damas et Katmandou réclament une enquête onusienne</span><span>Israël invoque une erreur</span><span>Le Conseil de sécurité cherche un intérimaire</span></p>
+  <div class="text">
+    <p>Réunis à Damas samedi, les ministres des Affaires étrangères syrien, M. Assaad al-Chaibani, et népalais, M. Shisir Khanal, ont demandé une enquête indépendante, conduite par les Nations unies, sur la mort de quatre Casques bleus népalais de la force d'observation du désengagement (FNUOD), tués le 16 décembre par un tir d'artillerie israélien dans la zone tampon du Golan, rapportent Reuters et <i>Haaretz</i>. C'est l'incident le plus meurtrier pour cette force depuis des décennies. L'armée israélienne affirme qu'un obus a « par inadvertance » atteint la position et dit avoir suspendu ses tirs d'artillerie et de mortier dans le secteur le temps de sa propre enquête ; M. Khanal, tout en saluant cet engagement, juge qu'une investigation onusienne s'impose.</p>
+    <p>Au siège de l'organisation, la succession de M. António Guterres, dont le mandat expire le 31 décembre, demeure bloquée : les Quinze ont échoué pour la onzième fois à départager les deux favorites, Mmes Rebeca Grynspan et Lana Nusseibeh, chacune se heurtant à l'opposition d'un membre permanent, selon Al Jazeera et <i>Foreign Policy</i>. Le Conseil se réunira lundi pour désigner un intérimaire, pour deux mois environ ; le nom de Mme Catherine Pollard, secrétaire générale adjointe guyanienne, circule selon des sources diplomatiques citées par l'agence dpa.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Un intérim est-il prévu par la Charte ?</summary><div class="ans">
+      <p>Non : la Charte dispose que le secrétaire général est nommé par l'Assemblée générale sur recommandation du Conseil de sécurité, mais elle reste muette sur la vacance. Faute de précédent, d'aucuns soutiennent que l'Assemblée pourrait agir seule, thèse jamais éprouvée, relève <i>Foreign Policy</i>. Un intérim ne trancherait d'ailleurs pas le différend de fond entre membres permanents.</p>
+    </div></details>
+  </div>
+</article>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Une semaine pour rien, un week-end pour réfléchir</h2>
+  <div class="text">
+    <p>Point de séance ce samedi : la Bourse de Paris reste sur sa clôture de vendredi, en hausse de 0,99 % à 8 154,31 points, après 0,77 % la veille, selon BFM Bourse. Le rebond n'a pas suffi à effacer la semaine, perdue de 0,92 %, et l'indice se retrouve au niveau où il avait commencé l'année. Vendredi, la technologie et les banques ont mené la reprise : Capgemini a pris 3,81 %, à 127,90 euros, et Société Générale 2,34 %, à 67,37 euros, dans le sillage du secteur bancaire européen ; Stellantis, dégradé par un analyste, a fini la semaine en repli de 13 %, quand STMicroelectronics en gagnait 14 %, relève Upside. L'Europe a fini en hausse, selon Reuters, en assimilant les dernières statistiques de l'année. Le dollar, soutenu par l'écart entre une Réserve fédérale résolue à durcir et une BCE jugée plus prudente, a ramené l'euro vers 1,067 dollar, en route vers une huitième semaine de baisse d'affilée selon FinScans. Le Brent, à 90,02 dollars, a gagné plus de 6 % sur la semaine au rythme des attaques dans le Golfe. Seul le bitcoin cotait aujourd'hui : il a repris quelque 7 % en vingt-quatre heures, vers 47 250 dollars, à la faveur d'un rachat massif de positions vendeuses, mais l'indice de « peur et d'avidité » demeure à l'étiage, à 12, en zone de peur extrême.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain, dimanche 20 décembre</h2>
+  <ul>
+    <li><b>Haute-Garonne · 6 h à 13 h.</b> Vigilance jaune aux vents violents ; jaune neige-verglas de 9 heures à minuit et avalanches toute la journée sur les Pyrénées.</li>
+    <li><b>France · toute la journée.</b> Le dispositif de 70 000 policiers et gendarmes est maintenu pour un second jour de mobilisation contre la vie chère.</li>
+    <li><b>Katowice · 18 h.</b> Finale de l'Euro féminin de handball, France–Allemagne, au Spodek, retransmise sur France 2 et beIN Sports 3 ; l'Allemagne avait battu les Bleues 23-22 au tour principal le 13 décembre.</li>
+    <li><b>Football · après-midi et soirée.</b> Coupe de France : plusieurs rencontres au programme, dont Lyon–Nancy.</li>
+    <li><b>New York · lundi 21.</b> Le Conseil de sécurité se réunit pour désigner un secrétaire général par intérim.</li>
+    <li><b>Marchés · lundi 21.</b> Réouverture des Bourses ; à 16 heures, estimation rapide de la confiance des consommateurs de la zone euro.</li>
+    <li><b>Jeudi 24.</b> Début de la première trêve de quarante-huit heures entre la Russie et l'Ukraine, jusqu'au 26 décembre.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>Manifestations : <a href="https://www.ouest-france.fr/societe/manifestation/direct-manifestations-du-19-decembre-deja-370-interpellations-en-france-a-17-h-dont-44-a-paris-90c87ac9-c15e-43d5-9335-ebc98875a123">Ouest-France</a> (centre), <a href="https://www.ouest-france.fr/societe/manifestation/direct-manifestations-du-19-decembre-les-forces-de-lordre-deployees-en-nombre-a-nantes-tentent-de-bloquer-tout-rassemblement-0b1b200e-70aa-4cb6-b8e8-151d2c77a3b7">Ouest-France, Nantes</a> (centre), <a href="https://www.cnews.fr/france/2026-12-19/mobilisation-du-19-decembre-des-appels-manifester-dans-de-nombreuses-villes-70000">CNews</a> (droite), <a href="https://www.franceinfo.fr/societe/manifestations/le-point-sur-les-rassemblements-a-paris-et-en-regions-pour-la-mobilisation-du-19-decembre_8336592.html">franceinfo</a> (service public), <a href="https://france3-regions.franceinfo.fr/auvergne-rhone-alpes/rhone/lyon/manifestation-du-19-decembre-a-lyon-appels-a-un-noel-gratuit-15-000-personnes-attendues-et-un-dispositif-policier-massif-deploye-3468929.html">France 3 Lyon</a> et <a href="https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/bouches-du-rhone/marseille/manifestation-du-19-decembre-premiers-rassemblements-important-dispositif-policier-suivez-cette-journee-de-haut-risque-a-marseille-3469058.html">France 3 Marseille</a> (service public), <a href="https://actu.orange.fr/france/lyon-bordeaux-toulouse-les-villes-ou-le-renseignement-craint-des-debordements-le-19-decembre-l-express-via-6medias-CNT000002uhR1s.html">L'Express via Orange Actu</a> (centre droit), <a href="https://sg.news.yahoo.com/latest-news-bulletin-december-19th-170026842.html">Euronews</a> (Europe).</li>
+    <li>Tempête Diane : <a href="https://meteofrance.com/actualites/week-end-agite-pluie-vent-et-neige-en-montagne-avec-la-depression-diane">Météo-France</a> (officiel), <a href="https://www.ouest-france.fr/meteo/tempete/tempete-diane-pluie-vent-neige-fortes-vagues-a-quoi-faut-il-sattendre-en-france-ce-week-end-3f22e85c-faf2-11f1-ac39-07ca3283b1bc">Ouest-France</a> (centre), <a href="https://france.libnanews.com/depression-diane-vigilance-jaune-19-decembre-2026/">Libnanews</a>, <a href="https://selectra.info/energie/actualites/marche/tempete-diane-vigilance-samedi-19-decembre">Selectra</a>, <a href="https://www.ici.fr/bourgogne-franche-comte/yonne-89/plus-de-1-700-foyers-ont-ete-prives-d-electricite-en-raison-de-chutes-d-arbres-causes-par-le-vent-dans-l-yonne-3019305">ICI Yonne</a> (service public), <a href="https://www.lasemainedespyrenees.fr/alerte-meteo-vigilance-jaune-vent-neige-verglas-avalanche-pluie-inondation-et-orages-dimanche-20-decembre-dans-les-hautes-pyrenees-le-gers-les-pyrenees-atlantiques-les-landes-la-gironde-la-h">La Semaine des Pyrénées</a> (régional).</li>
+    <li>Ormuz : <a href="https://www.lalibre.be/dernieres-depeches/2026/12/19/ormuz-la-version-iranienne-sur-les-mines-contestee-par-des-experts-POYOVP74HFHERLKZH2TOBZP4RI/">AFP via La Libre Belgique</a> (Belgique, centre), <a href="https://www.boursorama.com/actualite-economique/actualites/ormuz-la-version-iranienne-sur-les-mines-contestee-par-des-experts-776315b6f0c59bd9aea007d6eda4c6b8">AFP via Boursorama</a>, <a href="https://fr.lapresse.it/etranger-fr/2026/12/19/iran-deux-petroliers-en-feu-dans-le-detroit-dormuz/">LaPresse</a> (Italie, d'après Al Jazeera, Qatar), <a href="https://prixdubaril.com/news-petrole/75327-attaques-de-petroliers-le-brent-reprend-5-77-sur-la-semaine.html">Prix du baril</a>, <a href="https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html">CNBC</a> (États-Unis, position du CENTCOM).</li>
+    <li>Ukraine : <a href="https://www.kyivpost.com/post/93419">Kyiv Post</a> (Ukraine), <a href="https://ukrinform.net/rubric-ato/4197078-ukrainian-forces-strike-drone-base-in-russias-kuban-region.html">Ukrinform</a> (Ukraine, agence d'État), <a href="https://political.org/2026/12/19/ukraine-says-it-struck-ilsky-oil-refinery-in-southern-russia-drone-attacks-injure-three-in-rostov-region/">Political.org</a> (version des autorités russes), <a href="https://kyivindependent.com/">Kyiv Independent</a> (Ukraine), <a href="https://newsukraine.rbc.ua/news/russia-s-losses-in-ukraine-as-of-december-1797604117.html">RBC-Ukraine</a> (Ukraine), <a href="https://www.ouest-france.fr/europe/ukraine/guerre-en-ukraine-zelensky-espere-un-cessez-le-feu-grace-aux-treves-poutine-accroit-les-effectifs-de-larmee-russe-le-point-sur-la-nuit-21e5f616-fb61-11f1-ac39-07ca3283b1bc">Ouest-France</a> (centre), <a href="https://www.blick.ch/fr/monde/guerre-en-ukraine-poutine-accepte-une-treve-selon-trump/tyqf7q0">Blick</a> (Suisse).</li>
+    <li>Nations unies : <a href="https://www.usnews.com/news/world/articles/2026-12-19/syria-nepal-push-for-independent-un-probe-of-israeli-fire-that-killed-four-peacekeepers">Reuters via US News</a>, <a href="https://www.haaretz.com/middle-east-news/syria/2026-12-19/ty-article/syria-and-nepal-urge-un-led-probe-into-idf-killing-of-peacekeepers/000001a2-8e89-deb3-adbe-cecdc9d50000">Haaretz</a> (Israël, centre gauche), <a href="https://newarab.com/news/syria-nepal-push-ind-un-probe-after-4-peacekeepers-killed">The New Arab</a> (Royaume-Uni, capitaux qatariens), <a href="https://www.aljazeera.com/news/2026/12/17/security-council-fails-to-break-deadlock-over-next-un-secretary-general">Al Jazeera</a> (Qatar), <a href="https://foreignpolicy.com/2026/12/18/un-secretary-general-race-deadlock-vote-guterres-successor/">Foreign Policy</a> (États-Unis), <a href="https://www.yahoo.com/news/world/articles/un-security-council-pick-caretaker-030325427.html">dpa via Yahoo</a> (Allemagne).</li>
+    <li>Corbeille et Cote : <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-fin-de-semaine-positive-pour-le-cac-40-qui-repasse-au-dessus-des-8100-points-1175974.html">BFM Bourse</a>, <a href="https://www.boursorama.com/bourse/actualites/l-europe-finit-en-hausse-assimilant-les-dernieres-donnees-de-l-annee-83656051a25f639b5bcc2216b1728662">Reuters via Boursorama</a>, <a href="https://www.moneyvox.fr/bourse/actualites/111811/semaine-nulle-pour-le-cac-40-societe-generale-s-envole-le-journal-de-la-bourse-du-vendredi-18-decembre">Moneyvox</a>, <a href="https://www.upside24.com/articles/semaine-cac-40-stellantis-perd-st-gagne">Upside</a>, <a href="https://tradingeconomics.com/euro-area/currency">Trading Economics</a>, <a href="https://finance.yahoo.com/quote/EURUSD=X/history/">Yahoo Finance</a>, <a href="https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf">BCE</a> (officiel), <a href="https://finscans.com/news/2026/12/18/eurusd-eyes-8th-weekly-loss-as-fed-diverges-from-cautious">FinScans</a>, <a href="https://financefeeds.com/bitcoin-price-47255-saturday-7-percent-jump-in-extreme-fear-bull-51000-bear-43600/">FinanceFeeds</a> (d'après CoinGecko), <a href="https://thecompanychronicle.com/story/crypto-prices-today-december-19-2026">The Company Chronicle</a>, <a href="https://newstodayworld.org/entertainment-news/2026/12/19/daily-crypto-news-december-19-2026/">News Today World</a> ; Airbus, or et Brent : relevés de notre édition du matin (ABC Bourse, Gold.fr, Reuters).</li>
+    <li>Agenda : <a href="https://www.molotov.tv/actu-tv/news-sport/ou-regarder-france-allemagne-finale-handball-euro-feminin-2026-7740/">Molotov</a>, <a href="https://sports.orange.fr/plus-de-sport/handball/article/euro-f-sur-quelle-chaine-tv-et-a-quelle-heure-regarder-france-allemagne-exclu-CNT000002uhYWf.html">Orange Sports</a>, <a href="https://www.animapro.fr/actualites/finale-euro-handball-france-allemagne-20-decembre-2026-heure-chaine.html">Animapro</a>, <a href="https://www.flashscore.fr/actualites/handball-ehf-euro-women-les-bleues-du-handball-subissent-face-a-l-allemagne-leur-premiere-defaite-a-l-euro/pp8lsF0b/">Flashscore</a>, <a href="https://tv-sports.fr/dimanche-20-decembre-2026">TV Sports</a>, agenda Zonebourse repris dans notre édition du matin.</li>
+    <li>Météo : <a href="https://weather.com/fr-FR/temps/aujour/l/Grenade+Haute+Garonne?canonicalCityId=13859116662c19c9771133eac1ba5ff6c2b1c29996040c80296f10f1f213e829">The Weather Channel</a> (États-Unis), <a href="https://meteofrance.com/actualites/week-end-agite-pluie-vent-et-neige-en-montagne-avec-la-depression-diane">Météo-France</a>, My-Météo (via notre édition du matin) ; API Open-Meteo inaccessible depuis la rédaction ce soir.</li>
+  </ul>
+  <p>Notre édition du matin ayant traité de l'adoption des budgets, de la mobilisation du samedi, du baril, de la trêve en Ukraine, du départ de la FINUL et de la demi-finale des handballeuses, seules leurs suites sont ici rapportées ; rien de neuf n'a été relevé sur les budgets ni sur la FINUL. Les pages n'ont pu être lues directement : les faits ont été établis d'après les extraits des moteurs de recherche, recoupés autant que possible. Aucune newsletter n'était parvenue dans la boîte depuis vingt-quatre heures, et Le Figaro, Le Monde, Libération, La Croix, Les Échos, L'Opinion, les revues de presse radiophoniques et Ground News n'ont pu être consultés, ce qui limite l'équilibre des points de vue. Rédigé le samedi 19 décembre 2026, entre 18&nbsp;h&nbsp;45 et 19&nbsp;h&nbsp;20, heure de Paris.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
