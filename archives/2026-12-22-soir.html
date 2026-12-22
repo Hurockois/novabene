@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+</style>
+
+<style>
+/* Édition du soir : Cote à six valeurs, bulletin météo, retenir, agenda */
+.cote{grid-template-columns:auto repeat(6,1fr)}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote div.v{border-bottom:1px solid var(--hair)}.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-last-child(-n+2){border-bottom:0}}
+.meteo{border:1px solid var(--rule);padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(var(--fold),var(--fold))}
+.meteo h2{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.meteo p{margin:0;font-size:15px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.meteo p b{font-family:var(--head);font-variant:small-caps;letter-spacing:.04em;font-size:16px}
+.meteo .src{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center}
+.agenda ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.agenda li{display:block;font-size:15.5px;text-align:justify;padding-left:0;border-bottom:1px dotted var(--hair);padding-bottom:6px}
+.agenda li b{font-family:var(--head);font-variant:small-caps;letter-spacing:.05em;font-size:16px;color:var(--red)}
+.corbeille .text{columns:auto}
+</style>
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 40</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Mardi 22 décembre 2026</span><span>Sainte Françoise-Xavière Cabrini</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 267,09</span><span class="d up">▲ 0,55 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">207,05 €</span><span class="d dn">▼ 0,1 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 610 $</span><span class="d dn">▼ 0,2 %</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">93,42 $</span><span class="d up">▲ 3,13 %</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">45 348 $</span><span class="d">24 h : n. c.</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">1,070 $</span><span class="d">var. n. c.</span></div>
+  </div>
+  <p class="cote-note">CAC 40 : clôture de 17&nbsp;h&nbsp;30 selon Zonebourse et l'AFP (BFM Bourse donne 8 266,13). Airbus : cours de fin de séance selon finanzen.net, non recoupé ; variation calculée sur les 207,25 € de lundi. Or : cours au comptant selon Kitco, peu après 16 heures. Brent : cours relevé par Reuters à la clôture européenne, avant le règlement du soir. Bitcoin : relevé de Fortune à 13&nbsp;h&nbsp;30 ; les variations sur vingt-quatre heures publiées dans la journée se contredisent (de − 2,4 % à + 1,1 %). Euro : ordre de grandeur tiré de deux relevés en ligne du jour, sans heure certaine. Heures de Paris.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <h2 id="met">Le temps de demain à Grenade</h2>
+  <p><b>Mercredi 23 décembre.</b> Après la pluie, l'accalmie : matinée très nuageuse, puis ciel plus dégagé l'après-midi, sans pluie notable selon la plupart des prévisions ; un bulletin discordant annonce toutefois des averses en fin de journée. De trois à quatre degrés au petit matin, neuf ou dix au meilleur du jour, sous un vent d'ouest à nord-ouest modéré. Le soleil se lèvera vers 8&nbsp;h&nbsp;25.</p>
+  <p><b>Vigilance.</b> La Haute-Garonne demeure en jaune mercredi pour la neige et le verglas, ainsi que pour les avalanches ; le risque intéresse surtout le sud montagneux du département. Le Tarn-et-Garonne voisin, le Tarn, le Lot et l'Aveyron restent en jaune pour les crues.</p>
+  <p class="src">API Open-Meteo injoignable depuis la rédaction. Bulletin établi d'après My-Météo (Grenade, relevé de ce matin) et, pour Toulouse, Infoclimat, franceinfo Météo et Météo60 ; averses tardives selon Météo &amp; Radar. Vigilance d'après Météo-France et CNews, bulletin du matin, susceptible d'avoir évolué.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>À Beyrouth, M. Emmanuel Macron a plaidé pour une nouvelle mission multinationale au Liban, une fois partis les Casques bleus.</li>
+    <li>Le gouvernement demande aux distributeurs de prolonger la baisse du gazole jusqu'à la fin de février, sans en fixer le montant.</li>
+    <li>Le pétrole a bondi de 3 %, à plus de 93 dollars, après de nouvelles attaques revendiquées contre l'Arabie saoudite et un tir sur un pétrolier à Bassorah.</li>
+    <li>Le Congrès américain a voté, sans une voix contre à la Chambre, un durcissement des ventes de puces à la Chine ; Pékin promet des contre-mesures.</li>
+    <li>À la veille de la trêve de Noël, Kiev annonce un premier tir pleinement réussi de son propre missile balistique.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">La France au Levant · Beyrouth</div>
+  <h2>M. Macron veut une relève aux Casques bleus du Liban</h2>
+  <p class="decks"><span>Entretien avec le président Joseph Aoun au palais de Baabda</span><span>Une mission multinationale, à trois conditions</span><span>Une conférence de soutien promise, sans date</span></p>
+  <div class="text">
+    <p>Nous évoquions ce matin le dernier Noël des Casques bleus français et le vide que redoutent les habitants du Sud-Liban. Le chef de l'État y a répondu sur place. Après avoir passé la soirée de lundi à Deir Kifa parmi les quelque sept cents soldats français de la FINUL, M. Emmanuel Macron s'est entretenu ce mardi avec son homologue libanais, M. Joseph Aoun. « Il ne faut pas abandonner la Finul », a-t-il lancé avant son départ, rapporte franceinfo, en souhaitant que la force soit quelque peu prolongée. Surtout, il a appelé de ses vœux une « nouvelle mission multinationale », à laquelle la France participerait, pour épauler l'armée libanaise.</p>
+    <p>Le projet reste à bâtir. Selon le site Libnanews, il suppose le respect de la souveraineté libanaise, une demande expresse de Beyrouth et un mécanisme de coordination ; une conférence internationale de soutien est aussi envisagée, sans calendrier. L'Italie s'est dite disposée à participer à une force de relève. Reste l'écueil politique : le Hezbollah refuse de rendre ses armes, et Israël subordonne à ce désarmement son retrait des zones qu'il occupe dans le Sud. M. Macron, qui tient le conflit régional pour une « impasse », a exhorté l'un à désarmer et l'autre à se retirer.</p>
+  </div>
+  <div class="chiffres"><span>Fin du mandat de la FINUL : <b>31 décembre</b></span><span>Soldats français : <b>≈ 700</b></span><span>Décision de l'ONU sur la suite : <b>d'ici au 31 mars 2027</b></span></div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Que se passera-t-il après le 31 décembre ?</summary><div class="ans">
+      <p>Les Casques bleus ne plieront pas bagage en une nuit. Le retrait sera progressif et certaines missions se poursuivront en 2027. Le Conseil de sécurité, sur un texte rédigé par la France, a prévu de se prononcer d'ici au 31 mars 2027 sur la forme que pourrait prendre l'appui international au Sud-Liban. C'est dans cet intervalle que Paris entend convaincre ses partenaires.</p>
+    </div></details>
+    <details><summary>Pourquoi le président Aoun est-il sous pression ?</summary><div class="ans">
+      <p>Un accord conclu en juin entre Israël et le Liban, sous l'égide des États-Unis, prévoit le désarmement du Hezbollah, rappelle l'AFP. Le mouvement pro-iranien combat cette entreprise, et ses partisans ont manifesté en nombre dans la capitale. M. Aoun souhaite pour sa part qu'une force internationale soit constituée avant que la mission de la FINUL ne s'achève.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">La France · Le prix à la pompe</div>
+  <h2>Gazole : un mois de répit demandé aux distributeurs</h2>
+  <p class="decks"><span>La vente des stocks stratégiques cessera fin janvier</span><span>Le gouvernement espère des prix contenus jusqu'à fin février</span></p>
+  <div class="text">
+    <p>Le porte-parole du gouvernement, M. Mathieu Lefèvre, a demandé ce mardi sur franceinfo aux distributeurs de faire durer « jusqu'à fin février » la baisse des prix à la pompe. Depuis novembre, l'État leur cède à prix coûtant du carburant tiré des réserves stratégiques, dix millions de barils en trois mois, pour amortir le renchérissement né de la guerre au Moyen-Orient et du blocage d'Ormuz. L'opération s'arrêtera fin janvier. Le gazole se vend en moyenne 1,94 euro le litre, contre 1,99 euro une semaine plus tôt.</p>
+    <p>Il s'agit d'une prière plus que d'une injonction : aucune remise n'est chiffrée pour février, et un nouveau rendez-vous est fixé avec les enseignes au début de janvier. D'aucuns relèvent que le décret d'octobre donne déjà aux opérateurs jusqu'au 31 mars pour répercuter tout l'avantage reçu, selon le site L'EnerGeek. Interrogé sur une éventuelle remontée des cours, M. Lefèvre s'est borné à dire que le prix à la pompe demeurait la « boussole » du gouvernement. La flambée du brut, ce mardi, rend la question moins théorique.</p>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">Le Pays toulousain · Le chemin de fer</div>
+  <h2>Paris-Toulouse : la ligne renaît par étapes</h2>
+  <p class="decks"><span>Brive-Cahors rouvert ce mardi, selon le calendrier de la SNCF</span><span>Cahors-Montauban jeudi matin</span></p>
+  <div class="text">
+    <p>Voilà qui intéressera nos lecteurs du nord toulousain. La grande ligne de Paris à Toulouse par Limoges, coupée depuis qu'une rame d'essai a déraillé le 10 décembre, devait retrouver ses trains ce mardi matin entre Brive et Cahors. Le tronçon de Cahors à Montauban suivra jeudi 24 décembre au matin, au lieu du 29, a fait savoir la SNCF, qui attribue ces cinq jours gagnés à la mobilisation de ses équipes et de ses prestataires.</p>
+    <p>Le chantier n'était pas mince : quelque six cents mètres de voie ont dû être entièrement reconstruits. Jusqu'à la réouverture complète, des autocars au nombre de places compté relient Montauban à Brive. Les voyageurs de mercredi gagneront donc à vérifier leur billet avant de se mettre en route.</p>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Dépêches d'Orient · Le pétrole</div>
+  <h2>De Bassorah à Riyad, les attaques s'étendent</h2>
+  <p class="decks"><span>Un pétrolier panaméen touché dans le port irakien</span><span>Les Houthis revendiquent des tirs sur Aramco</span><span>M. Trump reçoit M. Eisenkot à 23 heures</span></p>
+  <div class="text">
+    <p>Aux navires minés d'Ormuz, dont nous parlions ce matin, s'ajoutent d'autres théâtres. Un pétrolier battant pavillon panaméen a été atteint par un projectile d'origine inconnue dans le port irakien de Bassorah, selon des responsables cités par Reuters. Au Yémen, les Houthis, alliés de l'Iran, affirment avoir visé le port saoudien de Jazan, l'usine de gaz d'Uthmaniyah et des installations de la compagnie Aramco à Riyad ; le gouvernement saoudien n'avait pas répondu dans l'immédiat. Les Gardiens de la révolution iraniens disent en outre que quatre pétroliers ont pris feu près d'Ormuz. Ces dernières semaines, le commandement américain a démenti à plusieurs reprises des annonces iraniennes du même ordre.</p>
+    <p>Ces nouvelles donnent un relief particulier à l'entretien de M. Donald Trump et du Premier ministre israélien, M. Gadi Eisenkot, attendu à 23 heures, heure de Paris, à Mar-a-Lago : nous n'en connaissons donc pas l'issue. Le président américain, à qui l'on demandait si une voie serait arrêtée sur l'Iran, a répondu par l'affirmative. M. Eisenkot, résolu à empêcher Téhéran d'acquérir l'arme nucléaire, a dit ne pas voir d'urgence à reprendre les hostilités.</p>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Les États-Unis et la Chine</div>
+  <h2>Puces : le Congrès verrouille, Pékin menace</h2>
+  <p class="decks"><span>331 voix contre zéro à la Chambre</span><span>La signature de M. Trump attendue</span><span>Les semi-conducteurs dévissent</span></p>
+  <div class="text">
+    <p>La Chambre des représentants a adopté lundi, par 331 voix contre zéro, une refonte du contrôle des exportations technologiques que le Sénat avait déjà votée à l'unanimité. Le texte étend les licences exigées pour vendre des puces avancées à la Chine, à la Russie, à l'Iran et à la Corée du Nord, vise aussi les machines qui servent à les fabriquer et renforce la chasse aux filières de contrebande. La Maison-Blanche n'a pas dit si M. Trump le signerait ; l'ampleur des votes laisse présager qu'un veto pourrait être surmonté.</p>
+    <p>Le ministère chinois du Commerce a dénoncé ce mardi une conception abusive de la sécurité nationale et promis de prendre « résolument » des contre-mesures, sans les détailler ; des analystes songent aux terres rares. Selon la presse américaine, l'Union européenne regrette les dispositions relatives aux équipements. Les partisans du texte y voient le moyen de priver Pékin de capacités sensibles. À New York, l'indice des semi-conducteurs perdait plus de 5 % à l'heure de la clôture européenne.</p>
+  </div>
+</article>
+
+<!-- 6 -->
+<article>
+  <div class="rubric">Le Front de l'Est</div>
+  <h2>Un missile ukrainien à la veille de la trêve</h2>
+  <p class="decks"><span>Kiev salue un tir réussi du FP-7</span><span>Le Kremlin dit maintenir sa parole</span></p>
+  <div class="text">
+    <p>M. Volodymyr Zelensky a annoncé ce mardi que l'Ukraine avait frappé une cible militaire russe avec un missile balistique de sa fabrication, le FP-7 de la société Fire Point ; il y voit le premier tir de ce type pleinement efficace. Il n'a précisé ni le lieu ni la nature de l'objectif, et l'affirmation n'a pu être vérifiée de source indépendante. Le président ukrainien avait auparavant averti, sur la foi de ses services, que la Russie préparait de nouvelles salves avant Noël.</p>
+    <p>La première pause de quarante-huit heures doit néanmoins commencer mercredi à 22&nbsp;h&nbsp;01, heure de Paris. Les coups portés au pont de Kertch n'y changent rien, assure le porte-parole du Kremlin, M. Dmitri Peskov, qui excepte cependant la mer Noire de l'accord et prévoit la reprise des pourparlers à trois, avec Washington, après le Nouvel An. M. Zelensky doit s'entretenir mercredi avec M. Trump.</p>
+  </div>
+</article>
+
+<section class="breves" aria-label="Brèves">
+  <ul>
+    <li><b>Nations unies.</b> L'Assemblée générale aurait nommé ce mardi Mme Catherine Pollard secrétaire générale par intérim, à l'unanimité, selon des reprises de la Deutsche Welle ; d'autres médias n'attendaient le vote que jeudi, et nous n'avons pas trouvé de confirmation officielle.</li>
+    <li><b>Argentine.</b> Le neurochirurgien Leopoldo Luque a été condamné à dix ans de prison pour la mort de Diego Maradona, en 2020 ; cinq autres soignants l'ont été aussi. Sa défense avait annoncé qu'elle ferait appel d'une condamnation.</li>
+    <li><b>Budget.</b> Aucune date n'est connue pour la décision du Conseil constitutionnel, et rien n'indique, dans ce que nous avons pu lire, que l'urgence ait été demandée.</li>
+  </ul>
+</section>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Quatre à la file, malgré les puces</h2>
+  <div class="text">
+    <p>Paris a signé une quatrième hausse consécutive : 0,55 %, à 8 267,09 points, trente et une valeurs sur quarante finissant en progrès. L'AFP crédite Francfort de 0,59 %, Londres de 0,45 % et Milan de 0,59 %. Reuters attribue cette bonne tenue aux banques et à la défense ; Stellantis figure parmi les plus fortes hausses parisiennes, à la suite d'informations du quotidien <i>Milano Finanza</i>. Le vote américain a en revanche malmené les semi-conducteurs, Soitec abandonnant 8,4 % et STMicroelectronics 3,8 %. Outre-Atlantique, le Nasdaq cédait 1,41 %, le S&amp;P 500 0,68 % et le Dow Jones 0,19 % à la clôture européenne. La confiance des ménages américains y a ajouté sa note sombre : l'indice du Conference Board est tombé à 92,2 en décembre, contre 102,4 en novembre et environ 102 attendus. L'emprunt américain à dix ans rapporte 5,01 %, ce qui n'aide guère l'or, étale autour de 3 610 dollars. Le Brent, au plus haut depuis près de trois semaines, doit son bond aux attaques du Moyen-Orient, mais aussi, selon Oilprice, au rachat de positions vendeuses.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain, mercredi 23 décembre</h2>
+  <ul>
+    <li><b>Dans la nuit · Mar-a-Lago.</b> Premiers échos de l'entretien de M. Trump et de M. Eisenkot, prévu ce soir à 23 heures.</li>
+    <li><b>Francfort.</b> Le taux de dépôt de la Banque centrale européenne passe à 2,75 %.</li>
+    <li><b>Washington · 14 h 30.</b> Indice des prix PCE de novembre, estimation finale du PIB du troisième trimestre et commandes de biens durables.</li>
+    <li><b>Washington · 16 h et 16 h 30.</b> Ventes de logements neufs, puis stocks hebdomadaires de brut, que la hausse du baril rendra plus scrutés.</li>
+    <li><b>Kiev · dans la journée.</b> Entretien annoncé de M. Zelensky avec M. Trump au sujet des trêves de fin d'année.</li>
+    <li><b>Ukraine · 22 h 01.</b> Début de la première trêve de quarante-huit heures, jusqu'au vendredi 25 à la même heure.</li>
+    <li><b>Jeudi 24 au matin.</b> Retour annoncé des trains entre Cahors et Montauban ; la Bourse de Paris fermera à 14 heures.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>Liban : <a href="https://www.franceinfo.fr/monde/proche-orient/liban/direct-au-deuxieme-jour-de-sa-visite-au-liban-emmanuel-macron-attendu-a-beyrouth-pour-soutenir-le-president-joseph-aoun_8339540.html">franceinfo</a> (service public), <a href="https://www.france24.com/fr/info-en-continu/20261222-macron-attendu-%C3%A0-beyrouth-pour-soutenir-le-pr%C3%A9sident-libanais-sous-pression">AFP via France 24</a> (service public), <a href="https://libnanews.com/macron-a-baabda-justice-et-budget-lessentiel-a-18-h/">Libnanews</a> (Liban), <a href="https://thearabweekly.com/macron-backs-new-multinational-mission-lebanon-after-unifil-withdrawal">The Arab Weekly</a> (Royaume-Uni, panarabe), <a href="https://www.jns.org/news/world/macron-to-visit-french-unifil-troops-in-lebanon-ahead-of-mandate-expiration">JNS</a> (États-Unis, pro-israélien).</li>
+    <li>Gazole : <a href="https://www.franceinfo.fr/economie/transports/prix-des-carburants/le-gouvernement-demande-aux-distributeurs-de-poursuivre-la-baisse-des-prix-a-la-pompe-jusqu-a-fin-fevrier_8339762.html">franceinfo</a>, <a href="https://www.ouest-france.fr/economie/transports/carburants-essence-diesel/le-gouvernement-incite-les-distributeurs-a-prolonger-la-baisse-des-prix-des-carburants-jusqua-fin-fevrier-a3255d7a-fe1d-11f1-83ca-55352d6cd7ec">Ouest-France</a> (centre), <a href="https://lenergeek.com/2026/12/22/stocks-strategiques-gazole-mecanisme-prix-fevrier-2027/">L'EnerGeek</a> (spécialisé), <a href="https://www.politiquematin.fr/gazole-baisse-prix-fevrier-2027-gouvernement">Politique Matin</a>.</li>
+    <li>Paris-Toulouse : <a href="https://france3-regions.franceinfo.fr/occitanie/haute-garonne/toulouse/ligne-paris-toulouse-les-trains-de-retour-entre-cahors-et-montauban-pour-noel-cinq-jours-plus-tot-que-prevu-3469796.html">France 3 Occitanie</a> (service public), <a href="https://www.europe1.fr/societe/sncf-apres-un-deraillement-la-ligne-paris-toulouse-retablie-avant-noel-1262450">Europe 1</a> (droite), <a href="https://www.lejournaltoulousain.fr/occitanie/actualites-occitanie/trains-toulouse-paris-trafic-reprendra-plus-tot-montauban-cahors-407917/">Le Journal toulousain</a>.</li>
+    <li>Pétrole et Mar-a-Lago : <a href="https://www.boursorama.com/bourse/actualites/les-cours-du-petrole-bondissent-de-3-face-a-la-recrudescence-des-attaques-au-moyen-orient-6009a18f1c88e3b43b7596c2c777a6ef">Reuters via Boursorama</a>, <a href="https://www.thenationalnews.com/business/energy/2026/12/22/brent-tops-93-as-tanker-attacks-spread-to-iraqs-basra/">The National</a> (Émirats arabes unis), <a href="https://oilprice.com/Energy/Crude-Oil/Brent-Surges-to-94-in-Pre-Christmas-Rally.html">Oilprice</a> (spécialisé), <a href="https://www.zonebourse.com/actualite-bourse/L-Iran-affirme-que-des-mines-ont-touche-cinq-petroliers-dans-le-detroit-d-Ormuz-les-Etats-U-13837443/">Zonebourse</a> (démentis américains), <a href="https://www.jta.org/2026/12/22/israel/trump-to-welcome-eisenkot-to-mar-a-lago">JTA</a> (États-Unis, presse juive), <a href="https://ledevoir.com/monde/moyen-orient/1034087/iran-principal-sujet-menu-rencontre-trump-selon-eisenkot">Le Devoir</a> (Canada, centre-gauche), <a href="https://www.foxnews.com/world/trump-set-host-israeli-pm-gadi-eisenkot-mar-a-lago-iran-strategy-topping-agenda">Fox News</a> (États-Unis, droite).</li>
+    <li>Puces : <a href="https://www.scmp.com/news/china/diplomacy/article/3378908/us-congress-passes-sweeping-chip-export-controls-targeting-china-pending-trumps-signature">South China Morning Post</a> (Hong Kong), <a href="https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252">ABC News</a> (États-Unis), <a href="https://www.globaltimes.cn/page/202612/1376690.shtml">Global Times</a> (Chine, presse d'État).</li>
+    <li>Ukraine : <a href="https://www.koreatimes.co.kr/world/20261222/zelenskyy-claims-first-successful-strike-on-russian-target-using-ukrainian-made-ballistic-missile">The Korea Times</a> (Corée du Sud), <a href="https://www.euronews.com/2026/12/22/zelenskyy-claims-first-strike-on-russian-target-using-domestically-produced-missile">Euronews</a> (Europe), <a href="https://euromaidanpress.com/2026/12/22/a-christmas-truce-is-meant-to-stop-the-missiles-zelenskyy-says-russia-is-preparing-new-strikes/">Euromaidan Press</a> et <a href="https://www.pravda.com.ua/eng/news/2026/12/22/8068896/">Ukraïnska Pravda</a> (Ukraine), <a href="https://censor.net/en/news/4039944/strikes-on-kerch-bridge-did-not-affect-russia-s-position-on-holiday-truce-peskov">Censor.net</a> (Ukraine, citant le Kremlin), <a href="https://www.aa.com.tr/fr/politique/ukraine-la-russie-annonce-trois-cessez-le-feu-%C3%A0-l-occasion-de-no%C3%ABl-et-du-nouvel-an/4158514">Anadolu</a> (Turquie, agence d'État).</li>
+    <li>Brèves : <a href="https://en.tempo.co/read/2126202/un-appoints-first-interim-secretary-general-in-65-years">Tempo</a> (Indonésie), <a href="https://www.aljazeera.com/news/2026/12/22/who-is-catherine-pollard-the-interim-un-chief-and-what-happens-next">Al Jazeera</a> (Qatar), <a href="https://www.20min.ch/fr/story/football-jusqu-a-dix-ans-de-prison-pour-la-mort-de-diego-maradona-103690252">20 Minutes</a> (Suisse), <a href="https://jen.jiji.com/partners/adnkronos/20261223KRONOS-202612121873702893_eng/">Adnkronos via Jiji</a> (Italie, Japon), <a href="https://nosparlementaires.fr/actualites/budget-2027-conseil-constitutionnel-impot-retroactif-indemnites">NosParlementaires</a>.</li>
+    <li>Corbeille, Cote et agenda : <a href="https://www.boursorama.com/bourse/actualites/les-bourses-europeennes-terminent-dans-le-vert-ce3ce72c62cc3338fd5855c9f7d24b31">AFP</a>, <a href="https://www.boursorama.com/bourse/actualites/l-europe-finit-dans-le-vert-avec-les-banques-et-la-defense-c3599fd68ccdd9189424ff56776fd0ac">Reuters</a> et <a href="https://www.boursorama.com/bourse/actualites/le-cac-40-et-l-europe-revent-d-un-rallye-de-noel-f333be357a1a4510d116e06fa64de43f">Zonebourse</a> via Boursorama, <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-alors-que-les-semi-conducteurs-ont-flanche-le-cac-40-poursuit-sa-remontee-vers-les-8300-points-1176161.html">BFM Bourse</a>, <a href="https://www.finanzen.net/nachricht/aktien/starker-wochentag-in-paris-cac-40-zum-handelsende-mit-kursplus-16129692">finanzen.net</a> (Allemagne ; Airbus), <a href="https://www.kitco.com/news/article/2026-12-22/spot-gold-price-reclaims-3600oz-after-consumer-confidence-falls-922">Kitco</a> (Canada ; or), <a href="https://fortune.com/article/price-of-bitcoin-12-22-2026">Fortune</a> (États-Unis ; bitcoin), <a href="https://investing.com/news/economic-indicators/us-consumer-confidence-falls-in-december-amid-stock-market-selloff-5100579">Reuters via Investing</a> (confiance des ménages), <a href="https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-22-agenda-macro-zonebourse-le-23-decembre-2026.html">agenda Zonebourse via Option Finance</a> ; taux de la BCE et horaires de jeudi repris de notre édition du matin.</li>
+    <li>Météo : <a href="https://www.infoclimat.fr/previsions-meteo/details/2972315/toulouse.html">Infoclimat</a>, <a href="https://meteo.franceinfo.fr/previsions-meteo-france/toulouse/31000">franceinfo Météo</a>, <a href="https://www.meteo60.fr/previsions-meteo-france-toulouse.html">Météo60</a>, <a href="https://www.meteoetradar.com/meteo/toulouse/7794284">Météo &amp; Radar</a>, <a href="https://vigilance.meteofrance.fr/fr/vigilance-accessible">Météo-France</a>, <a href="https://www.cnews.fr/france/2026-12-22/neige-verglas-voici-les-4-departements-places-en-vigilance-jaune-1977112">CNews</a> (droite) ; My-Météo repris de notre édition du matin.</li>
+  </ul>
+  <p>Les pages n'ont pu être ouvertes directement : les faits ont été établis d'après les extraits et résumés d'un moteur de recherche, recoupés autant que possible. Aucune lettre d'information des quotidiens du panel n'est parvenue depuis vingt-quatre heures ; <i>Le Figaro</i>, <i>Les Échos</i>, <i>L'Opinion</i>, <i>Le Monde</i>, <i>Libération</i>, <i>La Croix</i>, <i>Le JDD</i>, <i>L'Infiltré</i>, les revues de presse radiophoniques et Ground News n'ont pu être consultés, ce qui limite l'équilibre des points de vue. Rédigé le mardi 22 décembre 2026, vers 18&nbsp;h&nbsp;48, heure de Paris.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
