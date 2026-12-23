@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+</style>
+
+<style>
+/* Édition du soir : Cote à six valeurs, bulletin météo, retenir, agenda */
+.cote{grid-template-columns:auto repeat(6,1fr)}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote div.v{border-bottom:1px solid var(--hair)}.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-last-child(-n+2){border-bottom:0}}
+.meteo{border:1px solid var(--rule);padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(var(--fold),var(--fold))}
+.meteo h2{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0;border-bottom:1px solid var(--hair);padding-bottom:5px}
+.meteo p{margin:0;font-size:15px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.meteo p b{font-family:var(--head);font-variant:small-caps;letter-spacing:.04em;font-size:16px}
+.meteo .src{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center}
+.agenda ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.agenda li{display:block;font-size:15.5px;text-align:justify;padding-left:0;border-bottom:1px dotted var(--hair);padding-bottom:6px}
+.agenda li b{font-family:var(--head);font-variant:small-caps;letter-spacing:.05em;font-size:16px;color:var(--red)}
+.corbeille .text{columns:auto}
+</style>
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 41</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Mercredi 23 décembre 2026</span><span>Saint Armand</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 355,68</span><span class="d up">▲ 1,07 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">210,35 €</span><span class="d up">▲ 1,42 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 576 $</span><span class="d dn">▼ 0,6 %</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">90,67 $</span><span class="d dn">▼ 3,4 %</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">46 862 $</span><span class="d">24 h : n. c.</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">1,067 $</span><span class="d dn">▼ 0,26 %</span></div>
+  </div>
+  <p class="cote-note">CAC 40 : clôture de 17&nbsp;h&nbsp;30, selon Reuters. Airbus : clôture selon aktiencheck.de, source unique, cohérente avec les 207,40 € de mardi (cours définitif, que notre édition d'hier soir donnait à 207,05 €). Or : cours au comptant relevé par Kitco dans la matinée new-yorkaise. Brent : cours en séance, peu après les stocks américains de 16&nbsp;h&nbsp;30, et non le règlement du soir. Bitcoin : relevé publié à 16&nbsp;h&nbsp;09 par Cryptonomist (fuseau non précisé) ; aucune variation sur vingt-quatre heures à cet instant. Euro : cours du jour selon Trading Economics, sans heure certaine. Heures de Paris.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <h2 id="met">Le temps de demain à Grenade</h2>
+  <p><b>Jeudi 24 décembre.</b> Veille de Noël calme et brumeuse. Bancs de brouillard ou grisaille au lever, puis un ciel partagé entre nuages et timides éclaircies, les prévisions divergeant sur leur ampleur ; point de pluie annoncée. Quatre degrés environ au petit matin, onze au meilleur de l'après-midi, presque sans vent. Le soleil se lèvera vers 8&nbsp;h&nbsp;25. Au retour du réveillon, gare au brouillard sur les routes.</p>
+  <p><b>Vigilance.</b> La Haute-Garonne reste en jaune pour les avalanches jusqu'au 25 décembre ; ce risque ne concerne que la montagne, au sud du département.</p>
+  <p class="src">API Open-Meteo injoignable depuis la rédaction. Bulletin établi d'après My-Météo (Grenade, repris de notre édition du matin) et, pour Toulouse, Météo60, Tameteo et franceinfo Météo ; brouillard nocturne selon Ouest-France et L'Automobiliste. Vigilance : bulletin de Météo-France de 6 heures, rapporté par franceinfo, susceptible d'avoir évolué.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>L'Élysée a tranché : la présidentielle aura lieu les 11 et 25 avril 2027, une semaine plus tôt que prévu.</li>
+    <li>Le Rassemblement national a saisi à son tour le Conseil constitutionnel des budgets de l'État et de la Sécurité sociale.</li>
+    <li>À quelques heures de la trêve de Noël, des frappes russes ont tué au moins seize personnes en Ukraine, dont huit à Kiev.</li>
+    <li>Clint Eastwood est mort mardi en Californie, à quatre-vingt-seize ans.</li>
+    <li>La Bourse de Paris a gagné 1,07 %, cinquième hausse d'affilée, tandis que le pétrole refluait de plus de 3 %.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">Les Affaires de l'État · L'Élysée</div>
+  <h2>La présidentielle se tiendra les 11 et 25 avril</h2>
+  <p class="decks"><span>Le scrutin avancé d'une semaine</span><span>Le lendemain du 1<sup>er</sup>-Mai est évité</span><span>Les Insoumis dénoncent une improvisation</span></p>
+  <div class="text">
+    <p>Nous écrivions ce matin que le calendrier attendait son arbitre ; il n'a guère tardé. La présidence de la République a annoncé ce mercredi que le premier tour aurait lieu le dimanche 11 avril 2027, et non plus le 18, et le second le 25 avril, et non plus le 2 mai. La décision a été prise « après nouvelle consultation des forces politiques », dit le communiqué. Dans une partie de l'outre-mer, on votera la veille, les samedis 10 et 24 avril, précise le site du gouvernement.</p>
+    <p>Le motif est connu : éviter un second tour au lendemain des défilés du 1<sup>er</sup>-Mai. M. Bruno Retailleau, pour Les Républicains, y voyait un risque de désordre, et bon nombre de responsables avaient dit leur préférence pour la solution retenue, rapporte LCP. Les Insoumis avaient par avance dénoncé l'« amateurisme » d'un tel changement, des salles étant déjà réservées et des tracts imprimés. Nonobstant ce déplacement, les deux tours tomberont pendant les congés de printemps, qui s'étalent du 3 avril au 2 mai selon les zones.</p>
+  </div>
+  <div class="chiffres"><span>Premier tour : <b>11 avril</b></span><span>Second tour : <b>25 avril</b></span><span>Outre-mer, en partie : <b>10 et 24 avril</b></span></div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Que reste-t-il à accomplir ?</summary><div class="ans">
+      <p>Un communiqué n'est pas un décret. Pour un premier tour le 11 avril, le texte convoquant les électeurs doit paraître au plus tard le 31 janvier, une semaine plus tôt que dans l'ancien calendrier. Les équipes de campagne, elles, perdent sept jours.</p>
+    </div></details>
+    <details><summary>Que faire si l'on est en vacances ces dimanches-là ?</summary><div class="ans">
+      <p>La procuration reste la voie ordinaire : elle permet de confier son vote à un électeur de son choix, même inscrit dans une autre commune, à charge pour lui de se rendre dans votre bureau de vote. Mieux vaut s'y prendre plusieurs semaines à l'avance.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">Rue de Montpensier · Le budget</div>
+  <h2>Budget : le Rassemblement national en appelle aux Sages</h2>
+  <p class="decks"><span>Les indemnités de licenciement au cœur du recours</span><span>Le Conseil déjà saisi de tous bords</span></p>
+  <div class="text">
+    <p>Les députés du Rassemblement national ont déféré ce mercredi au Conseil constitutionnel les budgets 2027 de l'État et de la Sécurité sociale, adoptés définitivement le 18 décembre au terme d'une série de recours à l'article 49.3. Le parti, qui n'avait pas voté la censure du gouvernement, demande notamment l'annulation du plafonnement de l'exonération fiscale accordée à certaines indemnités de licenciement et de rupture conventionnelle.</p>
+    <p>Il n'est pas le premier. Six saisines visant la loi de finances avaient été enregistrées lundi, venues de la gauche comme de la droite, et du Premier ministre lui-même ; trois autres, de gauche, contestent le budget de la Sécurité sociale. Un recours vise aussi l'article 82, relatif au dispositif de lissage des recettes des collectivités, dit Dilico. Aucune date n'est officiellement fixée ; d'aucuns gagent sur une décision avant la fin du mois, afin que la loi s'applique au 1<sup>er</sup> janvier.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Le budget peut-il tomber tout entier ?</summary><div class="ans">
+      <p>Le Conseil peut censurer quelques articles et laisser vivre le reste, ce qui est l'issue la plus courante. La Constitution lui donne un mois pour statuer, délai ramené à huit jours si le gouvernement invoque l'urgence. D'ici là, la loi ne peut être promulguée.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">Le Front de l'Est</div>
+  <h2>Kiev sous les missiles, à quelques heures de la trêve</h2>
+  <p class="decks"><span>Au moins seize morts selon l'AP, dix-neuf selon un bilan ultérieur</span><span>La pause doit commencer ce soir</span></p>
+  <div class="text">
+    <p>Le « dernier fracas » dont nous parlions ce matin s'est alourdi d'heure en heure. M. Volodymyr Zelensky fait état de six vagues de frappes entre mardi soir et mercredi. À Kiev, huit personnes ont péri et plus de trente-cinq ont été blessées, selon l'agence ukrainienne Ukrinform ; des coupures d'électricité d'urgence y étaient en vigueur. Pour l'ensemble du pays, l'Associated Press comptait seize morts, la chaîne australienne ABC au moins dix-neuf. Le barrage hydroélectrique de Kiev aurait été visé, affirme le président ukrainien. Le ministère russe de la Défense dit avoir frappé des objectifs militaires, énergétiques et portuaires.</p>
+    <p>La première trêve de quarante-huit heures doit néanmoins s'ouvrir ce soir à 22&nbsp;h&nbsp;01, heure de Paris ; à l'heure où nous écrivons, nul ne sait si elle tiendra. Le Kremlin promet une réplique « massive et immédiate » à tout manquement ukrainien. M. Zelensky s'est entretenu avec M. Donald Trump dès mardi, et non mercredi comme nous l'annoncions hier : il fait état de propositions diplomatiques, sans les détailler, et réclame quarante-huit missiles intercepteurs déjà payés par ses alliés européens.</p>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">La France au Levant · Beyrouth</div>
+  <h2>Au lendemain de la visite de M. Macron, Beyrouth bloquée</h2>
+  <p class="decks"><span>Les partisans du Hezbollah coupent les routes</span><span>L'aéroport gagné à pied</span></p>
+  <div class="text">
+    <p>M. Emmanuel Macron plaidait mardi à Beyrouth pour l'armée libanaise ; la capitale s'est réveillée mercredi paralysée. Dès avant cinq heures, des partisans du Hezbollah ont barré les grands axes avec des camions et des pneus enflammés, au point que des voyageurs ont dû achever à pied le chemin de l'aéroport. Ce sont, selon plusieurs médias, les blocages les plus étendus depuis le début du mouvement, voici trois semaines.</p>
+    <p>Les manifestants combattent le désarmement du parti chiite, réclament la libération des leurs et l'annulation de la décision de mars interdisant ses activités militaires. Ils s'indignent en outre qu'une demi-tonne d'explosifs, que le Hezbollah dit destinée à la lutte contre Israël, ait été soumise à la justice. Le Premier ministre, M. Nawaf Salam, a répliqué que ces barrages ne libéreraient aucune terre occupée ni ne rebâtiraient aucune maison ; il a condamné l'incendie d'un sapin de Noël place des Martyrs, dont les organisateurs se défendent. L'armée s'est, pour l'essentiel, gardée d'intervenir. Israël dit avoir frappé ce même jour un site militaire du Hezbollah dans l'est du pays.</p>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Les États-Unis et la Chine</div>
+  <h2>Puces : M. Trump redoute une guerre commerciale</h2>
+  <p class="decks"><span>Dix jours pour signer ou refuser</span><span>Les terres rares, arme possible de Pékin</span></p>
+  <div class="text">
+    <p>La Maison-Blanche se taisait encore ce matin sur la loi qui verrouille l'exportation des puces avancées. M. Donald Trump a depuis averti qu'elle pourrait déclencher une guerre commerciale de grande ampleur. La signera-t-il ? « On verra », s'est-il borné à répondre. Il dispose de dix jours pour se prononcer sur un texte que la Chambre a voté par 331 voix contre zéro et que le Sénat a adopté à l'unanimité.</p>
+    <p>L'embarras est réel : le président s'était dit ouvert, devant M. Xi Jinping, à de nouvelles ventes de puces à la Chine, alors que le Congrès entend désormais contrôler les licences. Pékin, qui promet des contre-mesures si Washington persiste, étudierait de nouvelles restrictions sur les terres rares, pouvant aller jusqu'à l'interdiction pure et simple, selon Reuters. Un veto resterait surmontable : il y faut les deux tiers de chaque chambre, seuil que les votes récents dépassent largement.</p>
+  </div>
+</article>
+
+<!-- 6 -->
+<article>
+  <div class="rubric">Le Cinématographe</div>
+  <h2>Clint Eastwood, le dernier des géants</h2>
+  <p class="decks"><span>Mort mardi dans son ranch de Carmel, à quatre-vingt-seize ans</span><span>L'Élysée salue « un esprit farouchement libre »</span></p>
+  <div class="text">
+    <p>L'acteur et cinéaste américain Clint Eastwood s'est éteint mardi 22 décembre, de causes naturelles, dans son ranch californien, a fait savoir la porte-parole de sa famille, Mme Susie Arons. Naguère Homme sans nom chez Sergio Leone, puis inspecteur Harry, il était devenu l'un des metteurs en scène les plus respectés de son temps : <i>Impitoyable</i> et <i>Million Dollar Baby</i> lui valurent quatre Oscars. <i>Juré n° 2</i>, sorti il y a deux ans, demeure son dernier film. Il fut aussi maire de Carmel.</p>
+    <p>La France tient une place singulière dans cette gloire. C'est elle, estime le délégué général du Festival de Cannes, M. Thierry Frémaux, qui sut voir en lui davantage qu'un justicier de l'écran ; Lyon lui avait décerné en 2009 le tout premier prix Lumière. Les hommages affluent, de MM. Steven Spielberg et Morgan Freeman à Mme Hilary Swank, et jusqu'au vice-président américain, M. JD Vance. Ses obsèques auront lieu dans l'intimité.</p>
+  </div>
+</article>
+
+<section class="breves" aria-label="Brèves">
+  <ul>
+    <li><b>Paris.</b> Deux personnes sont mortes dans l'incendie d'une chambre de bonne du 16<sup>e</sup> arrondissement, rue Eugène-Manuel, ont annoncé le parquet et les pompiers ; l'origine du feu reste à établir.</li>
+    <li><b>Cinéma.</b> Canal+ a averti la profession qu'il pourrait dénoncer ses accords de financement, en raison de la hausse de sa TVA inscrite au budget ; le groupe propose d'en discuter dans la seconde quinzaine de janvier.</li>
+    <li><b>Gaza.</b> Trois personnes ont été tuées par des frappes israéliennes dans le centre du territoire, selon les autorités sanitaires palestiniennes ; l'armée israélienne dit examiner ces informations.</li>
+  </ul>
+</section>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Cinq à la file, et Kering seul à la traîne</h2>
+  <div class="text">
+    <p>Pour sa dernière séance complète avant Noël, Paris a pris 1,07 %, à 8 355,68 points, et signé une cinquième hausse consécutive. Trente-neuf valeurs sur quarante ont progressé ; seul Kering a fléchi, de 0,20 %. BNP Paribas a gagné 1,39 %, la Société générale 1,23 % et Airbus 1,42 %. Francfort s'est adjugé 1,44 %, Londres 0,97 %. Reuters y voit l'effet du reflux du pétrole et d'un regain d'appétit pour le risque, dans des volumes amincis par l'approche des fêtes. Le Brent cédait environ 3,4 %, vers 90,70 dollars : M. Trump a dit n'avoir aucun projet immédiat contre l'Iran, et les stocks américains de brut ont augmenté de quelque 800 000 barils, quand les analystes en attendaient autant de baisse. À New York, le Dow Jones avançait de 0,13 %, le S&amp;P 500 de 0,16 % et le Nasdaq de 0,36 % à la clôture européenne. L'inflation américaine n'y a pas fait obstacle, bien qu'elle demeure tenace : l'indice PCE ressort à 3,8 % sur un an en novembre, un dixième de point au-dessus des attentes, et à 3,4 % hors énergie et alimentation, au plus haut depuis trois ans. La croissance du troisième trimestre est confirmée à 4,3 % en rythme annuel. Les marchés estiment à quelque 85 % la probabilité d'une nouvelle hausse des taux de la Réserve fédérale en janvier, ce qui pèse sur l'or.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain, jeudi 24 décembre</h2>
+  <ul>
+    <li><b>Ukraine · dans la nuit.</b> Premières heures de la trêve, qui doit courir jusqu'au vendredi 25 à 22&nbsp;h&nbsp;01.</li>
+    <li><b>Cahors-Montauban · au matin.</b> Retour annoncé des trains, et avec eux des Intercités directs entre Paris et Toulouse ; près de trois mille places supplémentaires ont été mises en vente.</li>
+    <li><b>Paris · 14 h.</b> Clôture anticipée de la Bourse, qui ne rouvrira que lundi 28.</li>
+    <li><b>Washington · 14 h 30.</b> Inscriptions hebdomadaires au chômage.</li>
+    <li><b>New York · 19 h.</b> Fermeture avancée de Wall Street ; les marchés chômeront vendredi.</li>
+    <li><b>Rome · 22 h.</b> Le pape Léon XIV célèbre la messe de la nuit de Noël à Saint-Pierre ; France 2 la programme à 23&nbsp;h&nbsp;30.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>Présidentielle : <a href="https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee">LCP</a> (chaîne parlementaire), <a href="https://www.info.gouv.fr/actualite/presidentielle-2027-les-dates-officielles">info.gouv.fr</a> (officiel), <a href="https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-les-dates-de-lelection-vont-changer-le-scrutin-avance-aux-dimanches-11-et-25-avril-f941de54-fd0f-11f1-a606-fb5dc38b9a4b">Ouest-France</a> (centre), <a href="https://www.cnews.fr/france/2026-12-23/presidentielle-2027-les-dates-de-lelection-avancees-aux-11-et-25-avril-annonce">CNews</a> (droite), <a href="https://www.blick.ch/fr/monde/france/presidentielle-francaise-elle-aura-lieu-une-semaine-a-lavance/314bls8">Blick</a> (Suisse) ; délai du décret repris de notre édition du matin.</li>
+    <li>Budget : <a href="https://www.conseil-constitutionnel.fr/sites/default/files/2026-12/2026919dc_saisinedep-2.pdf">Conseil constitutionnel</a> (officiel), <a href="https://www.legifiscal.fr/actualites-fiscales/4801-loi-finances-2027-6-saisines-conseil-constitutionnel-indemnites-rupture-premiere-ligne.html">LégiFiscal</a> (spécialisé), <a href="https://stephanelarue.com/budget-2027-le-rn-qui-na-pas-vote-la-censure-saisit-le-conseil-constitutionnel/">Stéphane Larue, citant Le Parisien</a>, <a href="https://www.politiquematin.fr/budget-securite-sociale-2027-trois-saisines-conseil-constitutionnel">Politique Matin</a>.</li>
+    <li>Ukraine : <a href="https://www.local10.com/business/2026/12/23/death-toll-in-hourslong-russian-barrage-on-ukraine-reaches-16/">AP via Local 10</a> (États-Unis), <a href="https://www.abc.net.au/news/2026-12-24/ukraine-russia-ceasefire-strikes/107533644">ABC</a> (Australie, service public), <a href="https://www.ukrinform.net/rubric-ato">Ukrinform</a> (Ukraine, agence d'État), <a href="https://www.foxnews.com/world/russian-missiles-kill-civilians-ukraine-hours-before-holiday-ceasefire">Fox News</a> (États-Unis, droite), <a href="https://ledevoir.com/monde/1034561/russie-frappe-kiev-missiles-quelques-heures-treve-noel">Le Devoir</a> (Canada, centre-gauche), <a href="https://www.lalibre.be/international/europe/guerre-ukraine-russie/2026/12/22/zelensky-dit-avoir-discute-avec-trump-avant-les-treves-de-fin-dannee-en-ukraine-il-est-tres-important-que-tout-se-passe-bien-XZ4J4OAOGBBDDFAKEPD7O6B7JY/">La Libre</a> (Belgique, centre), <a href="https://www.democrata.es/en/international/zelensky-expects-new-interceptors-from-the-united-states-after-a-christmas-call-with-trump/">Demócrata</a> (Espagne) ; heure de la trêve reprise de notre édition d'hier soir.</li>
+    <li>Liban et Gaza : <a href="https://www.france24.com/en/middle-east/20261223-hezbollah-supporters-block-roads-in-escalated-anti-government-protests-in-beirut">France 24</a> (service public), <a href="https://www.al-monitor.com/originals/2026/12/hezbollah-supporters-block-beirut-roads-protests-expand">Al-Monitor</a> (États-Unis), <a href="https://arabnews.com/middle-east/hezbollah-supporters-block-beirut-roads-as-protests-ramp-up-3017490">Arab News</a> (Arabie saoudite), <a href="https://www.yerepouni-news.com/hezbollah-supporters-block-roads-and-burn-trees-salam-says-this-will-not-liberate-south/">Yerepouni</a> (Liban), <a href="https://www.dallasnews.com/business/article/protests-in-beirut-intensify-and-israeli-strikes-22594794.php">Dallas Morning News, dépêche d'agence</a> (États-Unis).</li>
+    <li>Puces : <a href="https://qz.com/trump-warns-ai-chip-export-bill-trade-war-122326">Quartz</a> et <a href="https://www.pbs.org/newshour/world/china-warns-of-countermeasures-if-u-s-proceeds-with-ai-export-controls">PBS</a> (États-Unis), <a href="https://www.cbc.ca/news/world/congress-chip-export-controls-bill-trump-china-9.7472479">CBC</a> (Canada, service public), <a href="https://www.scmp.com/news/china/diplomacy/article/3378908/us-congress-passes-sweeping-chip-export-controls-targeting-china-pending-trumps-signature">South China Morning Post</a> (Hong Kong), <a href="https://news.sbs.co.kr/english/article.do?news_id=N1008907434">SBS</a> (Corée du Sud).</li>
+    <li>Clint Eastwood : <a href="https://www.france24.com/fr/culture/20261223-cinema-hollywood-clint-eastwood-mort-deces-96-ans">France 24</a> et <a href="https://www.franceinfo.fr/culture/cinema/clint-eastwood/synonyme-de-cinema-cineaste-legendaire-les-reactions-du-monde-du-cinema-apres-mort-de-clint-eastwood_8340974.html">franceinfo</a> (service public), <a href="https://www.ouest-france.fr/cinema/direct-mort-de-clint-eastwood-emmanuel-macron-salue-un-esprit-farouchement-libre-qui-aura-toujours-echappe-aux-etiquettes-8a0ace92-e7f4-4a6c-a20b-d902fd70560b">Ouest-France</a>, <a href="https://www.cbsnews.com/news/clint-eastwood-dies-age-96-oscar-winning-icon-cinema/">CBS News</a> (États-Unis), <a href="https://www.letemps.ch/culture/ecrans/clint-eastwood-geant-de-hollywood-est-mort">Le Temps</a> (Suisse), <a href="https://www.lyonmag.com/article/155590/mort-clint-eastwood-nathalie-perrin-gilbert-rend-hommage-premier-prix-lumiere">Lyon Mag</a>.</li>
+    <li>Brèves : <a href="https://www.cnews.fr/france/2026-12-23/paris-ce-que-lon-sait-de-la-mort-de-deux-personnes-dans-lincendie-dune-chambre-de">CNews</a> (incendie ; source unique, citant parquet et pompiers), <a href="https://www.strategies.fr/actualites/medias/LQ7085811C/canal-veut-resilier-les-accords-de-financement.html">Stratégies</a> et <a href="https://www.telesatellite.com/actu/70495-tva-20-canal-engage-la-procedure-de-resiliation-de-ses-accords.html">Télésatellite</a> (spécialisés).</li>
+    <li>Corbeille et Cote : <a href="https://www.boursorama.com/bourse/actualites/l-europe-finit-en-nette-hausse-semaine-raccourcie-pour-noel-324eef60d7eff6edfbcd92ec8240e475">Reuters</a>, <a href="https://www.boursorama.com/bourse/actualites/les-bourses-europeennes-terminent-en-nette-hausse-867d681109e63ea71a71178ca9f74f13">AFP</a> et <a href="https://www.boursorama.com/bourse/actualites/le-cac-40-recu-5-sur-5-de06d5464cbda902e5d2b26a84904eed">Boursorama</a>, <a href="https://aktiencheck.de/artikel/cac-40-analyse-des-tages-2026-12-23">aktiencheck.de</a> (Allemagne ; Airbus), <a href="https://www.kitco.com/news/article/2026-12-23/gold-falls-below-3580-silver-sheds-nearly-2-us-q3-gdp-holds-43-kitco-am">Kitco</a> (Canada ; or), <a href="https://finscans.com/news/2026/12/23/wti-and-brent-slide-as-us-crude-inventories-climb-by-800000">FinScans</a> (Brent et stocks), <a href="https://en.cryptonomist.ch/2026/12/23/bitcoin-price-remains-below-all-three-daily-december-23-2026/">Cryptonomist</a> (Suisse ; bitcoin), <a href="https://tradingeconomics.com/euro-area/currency">Trading Economics</a> (euro), <a href="https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html">Yahoo Finance</a> et <a href="https://www.fxempire.com/forecasts/article/us-pce-inflation-rises-3-8-as-consumer-spending-picks-up-in-november-1654685">FXEmpire</a> (inflation américaine).</li>
+    <li>Agenda : <a href="https://france3-regions.franceinfo.fr/occitanie/haute-garonne/toulouse/ligne-paris-toulouse-les-trains-de-retour-entre-cahors-et-montauban-pour-noel-cinq-jours-plus-tot-que-prevu-3469796.html">France 3 Occitanie</a>, <a href="https://www.xtb.com/fr/analyses-marches/calendrier-economique-semaine-noel-pce-pib-21-12-2026">XTB</a>, <a href="https://www.boursedirect.fr/fr/actualites/categorie/analyse-de-la-tendance-des-marches/agenda-macro-zonebourse-semaine-du-21-au-25-decembre-2026-zone-bourse-57e097c92ba9c6718b56ee59554aacf50cc22129">agenda Zonebourse via Bourse Direct</a>, <a href="https://imedia.news/leon-xiv-celebrera-la-messe-de-la-nuit-de-noel-a-22h-le-24-decembre/">I.Media</a> (presse vaticane).</li>
+    <li>Météo : <a href="https://www.franceinfo.fr/environnement/meteo/alertes-meteo-et-vigilances/vigilance-jaune-avalanche-conditions-a-surveiller-en-altitude-dans-11-departements-ce-23-decembre-2026_8341073.html">franceinfo d'après Météo-France</a>, <a href="https://www.meteo60.fr/previsions-meteo-france-toulouse.html">Météo60</a>, <a href="https://www.tameteo.com/meteo_Toulouse-Europe-France-Haute+Garonne-LFBO-1-26128.html">Tameteo</a>, <a href="https://meteo.franceinfo.fr/previsions-meteo-france/toulouse/31000">franceinfo Météo</a>, <a href="https://www.ouest-france.fr/meteo/temps-calme-et-sec-bancs-de-brouillard-a-quelle-meteo-faut-il-sattendre-pour-le-reveillon-et-le-jour-de-noel-38ad88e2-fe21-11f1-83ca-55352d6cd7ec">Ouest-France</a>, <a href="https://lautomobiliste.fr/23/12/2026/reveillon-noel-2026-brouillard-routes-visibilite-feux/">L'Automobiliste</a>.</li>
+  </ul>
+  <p>Les pages n'ont pu être ouvertes directement : les faits ont été établis d'après les extraits et résumés d'un moteur de recherche, recoupés autant que possible. Aucune lettre d'information des quotidiens du panel n'est parvenue depuis vingt-quatre heures ; <i>Le Figaro</i>, <i>Les Échos</i>, <i>L'Opinion</i>, <i>Le Monde</i>, <i>Libération</i>, <i>La Croix</i>, <i>Le JDD</i>, <i>L'Infiltré</i>, les revues de presse radiophoniques et Ground News n'ont pas été consultés, ce qui limite l'équilibre des points de vue. Rédigé le mercredi 23 décembre 2026, vers 18&nbsp;h&nbsp;48, heure de Paris.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
