@@ -174,24 +174,12 @@ footer p{margin:0;font-style:italic;text-align:center}
 @media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
 .feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
 
+/* Cote du soir : six valeurs */
+.meteo p+p{margin-top:4px}
+@media (min-width:761px){.cote{grid-template-columns:auto repeat(6,1fr)}}
+@media (min-width:561px) and (max-width:760px){.cote{grid-template-columns:repeat(3,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(4){border-right:0}}
+@media (max-width:560px){.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-child(4),.cote div.v:nth-child(5){border-bottom:1px solid var(--hair)}}
 </style>
-
-<style>
-/* Édition du soir : Cote à six valeurs, bulletin météo, retenir, agenda */
-.cote{grid-template-columns:auto repeat(6,1fr)}
-@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote div.v{border-bottom:1px solid var(--hair)}.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-last-child(-n+2){border-bottom:0}}
-.meteo{border:1px solid var(--rule);padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(var(--fold),var(--fold))}
-.meteo h2{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0;border-bottom:1px solid var(--hair);padding-bottom:5px}
-.meteo p{margin:0;font-size:15px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-.meteo p b{font-family:var(--head);font-variant:small-caps;letter-spacing:.04em;font-size:16px}
-.meteo .src{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center}
-.agenda ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.agenda li{display:block;font-size:15.5px;text-align:justify;padding-left:0;border-bottom:1px dotted var(--hair);padding-bottom:6px}
-.agenda li b{font-family:var(--head);font-variant:small-caps;letter-spacing:.05em;font-size:16px;color:var(--red)}
-.corbeille .text{columns:auto}
-</style>
-
-
 
 
 </head>
@@ -202,170 +190,175 @@ footer p{margin:0;font-style:italic;text-align:center}
   <div class="mast-row">
     <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
     <h1>Novabene</h1>
-    <div class="ear r"><b>N° 42</b>Lecture : dix minutes</div>
+    <div class="ear r"><b>N° 43</b>Lecture&nbsp;: dix minutes</div>
   </div>
   <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
-  <div class="dateline"><span>Jeudi 24 décembre 2026</span><span>Sainte Adèle · Veille de Noël</span><span>Parution de dix-neuf heures</span></div>
+  <div class="dateline"><span>Vendredi 25 décembre 2026</span><span>Noël · Nativité du Seigneur</span><span>Parution de dix-neuf heures</span></div>
   <div class="cote" aria-label="Cote du soir">
     <span class="t">Cote du soir</span>
-    <div class="v"><span class="n">CAC 40</span><span class="p">8 382,20</span><span class="d up">▲ 0,32 %</span></div>
-    <div class="v"><span class="n">Airbus</span><span class="p">n. c.</span><span class="d dn">▼ 0,07 %</span></div>
-    <div class="v"><span class="n">Or (once)</span><span class="p">3 647 $</span><span class="d up">▲ 0,8 %</span></div>
-    <div class="v"><span class="n">Brent</span><span class="p">90,61 $</span><span class="d">quasi stable</span></div>
-    <div class="v"><span class="n">Bitcoin</span><span class="p">49 154 $</span><span class="d up">▲ 5,8 %</span></div>
-    <div class="v"><span class="n">Euro/dollar</span><span class="p">1,069 $</span><span class="d up">▲ 0,13 %</span></div>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 382,20</span><span class="d up">▲ 0,32&nbsp;%</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">210,20 €</span><span class="d dn">▼ 0,07&nbsp;%</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 636 $</span><span class="d up">▲ 0,30&nbsp;%</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">90,80 $</span><span class="d up">▲ 0,17&nbsp;%</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">49 807 $</span><span class="d up">▲ 2,6&nbsp;%</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">1,0695 $</span><span class="d">var. n. c.</span></div>
   </div>
-  <p class="cote-note">CAC 40 : clôture anticipée, vers 14&nbsp;h, selon l'AFP et BFM Bourse. Airbus : aucun cours de clôture n'a pu être relevé ; seule la variation est donnée, d'après Idéal Investisseur, source unique, contre 210,35 € la veille. Or : comptant à midi, selon Yahoo Finance. Brent : cours en séance cité par EnergyNow, sans heure précise, et non le règlement du soir (veille : 90,65 $). Bitcoin : CoinMarketCap, heure non précisée, variation sur vingt-quatre heures ; les cours relevés dans la journée s'étagent de 47 100 à 49 800 $. Euro : Trading Economics, sans heure certaine. Heures de Paris.</p>
+  <p class="cote-note">Marchés fermés ce vendredi&nbsp;: hormis le bitcoin, toutes les valeurs sont celles du jeudi 24 décembre. CAC 40&nbsp;: clôture anticipée. Airbus&nbsp;: dernier échange relevé à Paris, à 14&nbsp;h (Boursorama). Or&nbsp;: comptant à New York, à 23&nbsp;h&nbsp;26 (Kitco). Brent&nbsp;: règlement du contrat de février. Euro&nbsp;: cours de référence de la Banque centrale européenne. Bitcoin&nbsp;: Coinbase, ce vendredi vers 14&nbsp;h&nbsp;08, variation sur vingt-quatre heures. Heures de Paris.</p>
 </header>
 
 <section class="meteo" aria-labelledby="met">
-  <h2 id="met">Le temps de demain à Grenade</h2>
-  <p><b>Vendredi 25 décembre.</b> Un Noël sec et tranquille. Brume et ciel couvert au matin, puis des éclaircies ; quatre degrés environ au petit jour, onze au meilleur de l'après-midi, et point de pluie annoncée. Le soleil se lèvera vers 8&nbsp;h&nbsp;26, pour se coucher vers 17&nbsp;h&nbsp;22. Au retour du réveillon, prudence sur les routes, où la brume peut réduire la vue.</p>
-  <p><b>Vigilance.</b> Une vigilance jaune pour les avalanches courait ces derniers jours sur la Haute-Garonne, en montagne seulement ; nous n'avons pu vérifier si elle se prolonge demain.</p>
-  <p class="src">API Open-Meteo injoignable depuis la rédaction. Prévision de My-Météo pour Grenade, relevée au petit matin par notre édition du jour et non actualisée depuis ; lever et coucher du soleil calculés pour la commune. Vigilance d'après franceinfo, citant Météo-France.</p>
+  <span class="t" id="met">Le temps du week-end à Grenade</span>
+  <p><b>Samedi 26 décembre.</b> Brume ou brouillard au matin, puis un ciel partagé entre nuages et éclaircies. De deux à quatre degrés au petit jour, de huit à onze l'après-midi&nbsp;; journée sèche pour l'essentiel, vent faible d'ouest. Lever du soleil vers 8&nbsp;h&nbsp;27, coucher vers 17&nbsp;h&nbsp;23.</p>
+  <p><b>Dimanche 27 décembre.</b> Le temps se gâte&nbsp;: pluie faible très probable, vent d'ouest à nord-ouest plus soutenu, de quatre à dix degrés.</p>
+  <p><b>Vigilance.</b> La page de Météo-France range la Haute-Garonne en jaune pour les avalanches samedi, ce qui n'intéresse que la montagne&nbsp;; la plaine n'est pas concernée.</p>
+  <p class="vig">API Open-Meteo injoignable depuis la rédaction. Prévisions établies pour Toulouse, toute proche, d'après Meteored et d'autres services dont les extraits divergent d'un à trois degrés&nbsp;; à prendre comme une tendance. Soleil&nbsp;: calcul pour la commune.</p>
 </section>
 
-<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+<div class="howto">Les «&nbsp;suites&nbsp;» s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
 
 <section class="sommaire" aria-labelledby="som">
   <h2 id="som">Ce qu'il faut retenir de la journée</h2>
   <ol>
-    <li>Le ministère de l'Intérieur a coupé le système de gestion de ses téléphones professionnels, visé par des connexions suspectes.</li>
-    <li>L'une des jumelles de trois mois défenestrées mercredi à Pantin est morte ; l'ancien compagnon de leur mère est en garde à vue.</li>
-    <li>En Ukraine, la trêve de Noël paraît tenir dans l'ensemble, malgré des accusations réciproques ; le Kremlin n'en discute pas la prolongation.</li>
-    <li>Washington et Pékin prolongent leur trêve commerciale de six mois, jusqu'au 10 juillet 2027.</li>
-    <li>La Bourse de Paris a signé une sixième hausse d'affilée, à 8 382,20 points, avant de prendre congé jusqu'à lundi.</li>
+    <li>La Finlande tient l'engin abattu mercredi dans son ciel pour un missile de croisière russe, «&nbsp;très probablement&nbsp;» un Kh&#8209;101 chargé d'explosifs.</li>
+    <li>Le Kremlin refuse derechef de prolonger la trêve de Noël en Ukraine, qui expire ce soir à 22&nbsp;h&nbsp;01.</li>
+    <li>Un traitement très attendu contre le cancer du pancréas pourrait être accessible en France dès janvier, selon M.&nbsp;Macron.</li>
+    <li>Léon XIV a exhorté le monde à un «&nbsp;réveil&nbsp;» des consciences, nommant l'Ukraine, Gaza et le Soudan.</li>
+    <li>M.&nbsp;Donald Trump dit se donner quelques semaines pour juger d'une action militaire contre Cuba.</li>
   </ol>
 </section>
 
 <!-- 1 -->
 <article class="lead">
-  <div class="rubric">La Place Beauvau · Cyberattaque</div>
-  <h2>À l'Intérieur, les téléphones de service mis en quarantaine</h2>
-  <p class="decks"><span>Des connexions suspectes repérées par l'Anssi</span><span>Des boîtes de courriel étaient accessibles</span><span>Le parquet de Paris ouvre une enquête</span></p>
+  <div class="rubric">La Santé publique</div>
+  <h2>Cancer du pancréas&nbsp;: une porte s'entrouvre pour le Rasonque</h2>
+  <p class="decks"><span>Le laboratoire s'engage à un «&nbsp;accès accéléré&nbsp;»</span><span>M.&nbsp;Macron évoque le mois de janvier</span><span>L'avis de la Haute Autorité de santé reste à venir</span></p>
   <div class="text">
-    <p>La place Beauvau, qui veillait ce matin sur les églises, a dû se garder elle-même. Le ministère de l'Intérieur a annoncé ce jeudi avoir suspendu Hesperis, le système qui administre ses téléphones mobiles professionnels. L'Agence nationale de la sécurité des systèmes d'information l'avait alerté de connexions suspectes, lesquelles ouvraient un accès à des messageries électroniques. Les appareils concernés sont, pour la plupart, attribués à des agents administratifs, rapporte franceinfo ; le ministère assure que les moyens opérationnels des policiers et des gendarmes ne sont pas touchés.</p>
-    <p>L'origine et l'ampleur de l'intrusion demeurent à établir. Le parquet de Paris a ouvert une enquête et saisi la Direction générale de la sécurité intérieure, selon l'AFP ; la Commission nationale de l'informatique et des libertés a été avisée, de même que les autres ministères. Nul auteur n'est désigné à cette heure, et l'on ignore combien d'agents sont touchés.</p>
+    <p>L'annonce est tombée la veille de Noël, sur le réseau X. Répondant à une patiente de La Seyne-sur-Mer, dans le Var, M.&nbsp;Emmanuel Macron a indiqué avoir obtenu du laboratoire américain Revolution Medicines l'engagement d'ouvrir en France un «&nbsp;accès accéléré&nbsp;» au Rasonque, un comprimé dirigé contre le cancer du pancréas. Tout serait réuni, selon lui, pour que l'attente s'achève dès janvier. Le médicament est autorisé dans l'Union européenne depuis le 16 novembre, mais les patients français n'y avaient pas accès&nbsp;; des parlementaires le réclamaient depuis juillet.</p>
+    <p>Reste à franchir le pas administratif. Le chef de l'État n'a pas précisé la procédure retenue, et la Haute Autorité de santé, qui avait pressé le 18 décembre l'entreprise de déposer une demande d'accès précoce, doit encore se prononcer. Dans l'essai clinique, la survie médiane est passée de 6,7 mois sous chimiothérapie à 13,2 mois. Une oncologue interrogée par franceinfo, Mme&nbsp;Cindy Neuzillet, salue une avancée majeure&nbsp;; quelque 6 000 malades pourraient être concernés, selon la même radio.</p>
   </div>
   <div class="suites">
     <div class="label">Les suites</div>
-    <details><summary>Y a-t-il un lien avec l'attaque de décembre 2025 ?</summary><div class="ans">
-      <p>Rien ne l'établit. Le ministère avait déjà subi une intrusion en décembre 2025 ; M. Laurent Nuñez avait alors évoqué l'extraction de quelques dizaines de fiches confidentielles. Aucun rapprochement entre les deux affaires n'est signalé dans les sources consultées.</p>
+    <details><summary>Qu'est-ce que l'«&nbsp;accès précoce&nbsp;»&nbsp;?</summary><div class="ans">
+      <p>Cette procédure permet de délivrer un médicament prometteur avant l'achèvement du parcours ordinaire de remboursement, qui dure 161 jours en médiane d'après une publication spécialisée. Le traitement est alors pris en charge en totalité, à un prix fixé dans un premier temps par le laboratoire. Encore faut-il que l'industriel en fasse la demande&nbsp;: le gouvernement disait ne pouvoir l'y contraindre.</p>
+    </div></details>
+    <details><summary>Quand les malades sauront-ils à quoi s'en tenir&nbsp;?</summary><div class="ans">
+      <p>L'avis de la Haute Autorité est annoncé pour les prochains jours&nbsp;; un site avance la date du 30 décembre, que nous n'avons pu confirmer. Le bénéfice du traitement demeurera, dans chaque cas, affaire d'appréciation médicale.</p>
     </div></details>
   </div>
 </article>
 
 <!-- 2 -->
 <article>
-  <div class="rubric">Les Tribunaux · Seine-Saint-Denis</div>
-  <h2>Drame de Pantin : l'une des jumelles est morte</h2>
-  <p class="decks"><span>Sa sœur demeure entre la vie et la mort</span><span>La garde à vue du suspect prolongée</span></p>
+  <div class="rubric">La Place Beauvau · Suite</div>
+  <h2>Intrusion à l'Intérieur&nbsp;: moins de vingt comptes touchés</h2>
+  <p class="decks"><span>Sur quelque 15 000 utilisateurs</span><span>Le système Hesperis demeure suspendu</span></p>
   <div class="text">
-    <p>Deux nourrissons de trois mois ont été jetés mercredi après-midi d'une fenêtre, au troisième étage d'un immeuble de Pantin. L'une des fillettes a succombé dans la soirée à l'hôpital, a fait savoir ce matin le procureur de Bobigny, M. Alexandre de Bosschère ; la seconde est toujours en soins intensifs, son pronostic vital engagé. Leur mère et ses deux autres enfants, de 14 et 11 ans, présents au moment des faits, ont été pris en charge puis ont quitté l'hôpital.</p>
-    <p>Le suspect, âgé de 48 ans, est l'ancien compagnon de la mère, et non le père des jumelles. Il aurait d'abord tenté de précipiter la jeune femme dans le vide, selon le parquet, et n'aurait pas accepté ces naissances, issues d'une nouvelle union. Blessé par des témoins qui s'en sont pris à lui, il a été hospitalisé et placé en garde à vue, mesure prolongée cet après-midi. Il aurait reconnu les faits, d'après la presse. L'enquête porte désormais sur un homicide volontaire et une tentative d'homicide sur mineurs de quinze ans. Sous réserve de confirmation de son identité, l'homme était inconnu de la police et de la justice.</p>
+    <p>Nous ignorions hier soir l'étendue de l'intrusion&nbsp;; le ministère de l'Intérieur en donne désormais la mesure. Moins d'une vingtaine de comptes, sur 15 000, auraient été atteints par les connexions suspectes visant Hesperis, le système qui gère les téléphones professionnels et ouvre l'accès aux messageries. Les certificats de sécurité des comptes concernés ont été renouvelés.</p>
+    <p>Le ministère maintient que les moyens opérationnels des policiers et des gendarmes sont restés hors d'atteinte. La Direction générale de la sécurité intérieure conduit l'enquête sous l'autorité du parquet de Paris. Aucun auteur n'est désigné, et ce bilan, qui émane de la seule administration visée, demeure partant provisoire.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Et le site de paiement des amendes&nbsp;?</summary><div class="ans">
+      <p>C'est une affaire distincte. Le paiement en ligne sur amendes.gouv.fr a été suspendu à titre conservatoire après une suspicion de cyberattaque. Un pirate revendique quelque 2,7 millions de références de contraventions&nbsp;; le ministère assure qu'aucune donnée personnelle n'est concernée. Prudence donc devant tout message réclamant le règlement d'une amende.</p>
+    </div></details>
   </div>
 </article>
 
 <!-- 3 -->
 <article>
-  <div class="rubric">Le Front de l'Est</div>
-  <h2>Une trêve imparfaite, mais un ciel sans missiles</h2>
-  <p class="decks"><span>Moscou dénombre 346 violations</span><span>M. Zelensky juge la situation « calme » dans l'ensemble</span><span>Le Kremlin s'en tient aux trois pauses convenues</span></p>
+  <div class="rubric">Le Nord de l'Europe · Helsinki</div>
+  <h2>La Finlande dit avoir abattu un missile russe</h2>
+  <p class="decks"><span>Un Kh&#8209;101 «&nbsp;très probablement&nbsp;», et chargé d'explosifs</span><span>Rien n'indique un acte délibéré, selon M.&nbsp;Stubb</span><span>Moscou réserve sa réponse</span></p>
   <div class="text">
-    <p>Aucun manquement n'était connu à l'aube ; les griefs sont venus avec le jour. Le ministère russe de la Défense impute à l'Ukraine 346 violations, tirs d'artillerie et attaques de drones pour l'essentiel. M. Volodymyr Zelensky dénonce de son côté des frappes de petits drones, des tirs d'artillerie et d'armes légères, tout en décrivant la plupart des secteurs du front comme calmes. Surtout, il relève que la Russie n'a lancé ni missile ni drone à longue portée depuis l'entrée en vigueur de la trêve. Aucun décompte indépendant ne départage les belligérants.</p>
-    <p>Kiev voudrait davantage : une pause continue jusqu'au 8 janvier au moins, vœu que partagent les dirigeants européens. Le porte-parole du Kremlin, M. Dmitri Peskov, a répondu qu'une telle prolongation n'avait pas été discutée et que les trois trêves de quarante-huit heures déjà conclues devaient d'abord être honorées. Il dit aussi ignorer tout mécanisme américain de surveillance, quand la partie ukrainienne assure transmettre ses constats à Washington.</p>
+    <p>L'objet descendu mercredi par la chasse finlandaise a trouvé un nom. Le président, M.&nbsp;Alexander Stubb, a déclaré ce vendredi qu'il s'agissait très probablement d'un missile de croisière russe Kh&#8209;101. Entré depuis la Russie vers 11&nbsp;h&nbsp;18, heure locale, il fut suivi par deux F-18&nbsp;; l'ordre de tir fut donné à 11&nbsp;h&nbsp;43 et l'engin abattu une dizaine de minutes plus tard, au-dessus de l'Ostrobotnie, non loin d'un dépôt de munitions. Ce serait, selon Reuters, la première interception d'un tel missile dans la région nordique et balte depuis le début de la guerre d'Ukraine.</p>
+    <p>M.&nbsp;Stubb a pris soin de ne pas attiser l'affaire&nbsp;: rien ne laisse penser, dit-il, que son pays ait été visé à dessein, nonobstant l'extrême gravité du fait. Helsinki réclame des explications à l'ambassadeur de Russie. Le secrétaire général de l'Otan, M.&nbsp;Mark Rutte, déplore un nouvel «&nbsp;incident dangereux&nbsp;»&nbsp;; la cheffe de la diplomatie européenne, Mme&nbsp;Kaja Kallas, dénonce des provocations. Le porte-parole du Kremlin, M.&nbsp;Dmitri Peskov, refuse tout commentaire avant une enquête en règle et avance que l'engin pouvait venir de n'importe où.</p>
   </div>
   <div class="suites">
     <div class="label">Les suites</div>
-    <details><summary>Quand les armes peuvent-elles reprendre ?</summary><div class="ans">
-      <p>La première pause expire demain vendredi à 22&nbsp;h&nbsp;01, heure de Paris. Les deux suivantes doivent couvrir le Nouvel An, du 31 décembre au 2 janvier, puis le Noël orthodoxe, du 6 au 8 janvier. Entre elles, rien n'oblige les adversaires à s'abstenir : c'est cet intervalle que M. Zelensky souhaite combler.</p>
+    <details><summary>L'Otan est-elle tenue de réagir&nbsp;?</summary><div class="ans">
+      <p>Non, pas automatiquement. La Finlande est membre de l'Alliance depuis avril 2023. L'article 4 du traité permet à un allié de demander des consultations&nbsp;; l'article 5, relatif à la défense collective, suppose une attaque armée. Helsinki écartant à ce stade l'intention hostile, nos sources ne font état d'aucun recours à l'un ou à l'autre.</p>
     </div></details>
   </div>
 </article>
 
 <!-- 4 -->
 <article>
-  <div class="rubric">Les États-Unis et la Chine</div>
-  <h2>Six mois de répit entre Washington et Pékin</h2>
-  <p class="decks"><span>La trêve commerciale court jusqu'au 10 juillet 2027</span><span>La loi sur les puces attend toujours sa signature</span></p>
+  <div class="rubric">Le Front de l'Est</div>
+  <h2>La trêve s'éteint ce soir, sans lendemain convenu</h2>
+  <p class="decks"><span>Nouveau refus de Moscou de la prolonger</span><span>Plus de 3 000 violations alléguées par la Russie</span><span>M.&nbsp;Poutine les juge pourtant «&nbsp;mineures&nbsp;»</span></p>
   <div class="text">
-    <p>M. Donald Trump redoutait hier une guerre commerciale ; son administration a annoncé dans la foulée que la trêve conclue avec la Chine, qui devait expirer le 10 janvier, était reconduite de six mois. Les droits de douane en vigueur sont maintenus, et Washington attend de Pékin qu'il continue de livrer terres rares et autres matières critiques. C'est la deuxième prolongation depuis septembre ; elle suit la quatrième rencontre de l'année entre MM. Trump et Xi Jinping, en marge du G20 de Floride.</p>
-    <p>L'accord laisse entière la querelle des puces. Le président américain n'a toujours pas dit s'il promulguerait la loi qui en restreint l'exportation, texte sans rapport avec la trêve, affirme un haut responsable de son administration. Pékin, nonobstant cette accalmie, étudierait un contrôle sévère, voire une interdiction, de ses ventes de terres rares si la loi entrait en vigueur. Les Bourses ont préféré retenir la bonne nouvelle.</p>
+    <p>À trois heures de l'échéance, nul sursis n'était en vue. Moscou a refusé derechef ce vendredi d'étendre la pause au-delà de 22&nbsp;h&nbsp;01, malgré les instances de Kiev et des Européens&nbsp;; le Kremlin s'en tient aux trois périodes de quarante-huit heures négociées avec Washington. La prochaine s'ouvrira le 31 décembre. Dans l'intervalle, rien n'oblige plus les armes à se taire.</p>
+    <p>Les griefs, eux, ont enflé. Le ministère russe de la Défense, qui comptait hier 346 manquements, en impute à présent plus de 3 000 à l'Ukraine&nbsp;: 3 210 en un jour selon la chaîne NBC, 3 556 selon l'AFP. L'armée ukrainienne en recense pour sa part une centaine, près de la ligne de front surtout. Ces décomptes n'ont pas été vérifiés de source indépendante. M.&nbsp;Vladimir Poutine comme M.&nbsp;Volodymyr Zelensky n'en conviennent pas moins que la trêve a tenu dans l'ensemble, et aucune attaque aérienne à longue portée n'était signalée jeudi.</p>
   </div>
 </article>
 
 <!-- 5 -->
 <article>
-  <div class="rubric">Le Prétoire · Amsterdam</div>
-  <h2>Les lunettes de Meta bannies des Pays-Bas</h2>
-  <p class="decks"><span>Le juge invoque le risque de filmer à l'insu d'autrui</span><span>100 000 euros d'astreinte par jour</span><span>Le groupe fera appel</span></p>
+  <div class="rubric">Les Cultes · Place Saint-Pierre</div>
+  <h2>«&nbsp;Réveillons-nous&nbsp;»&nbsp;: l'adjuration de Léon XIV</h2>
+  <p class="decks"><span>Bénédiction <i>Urbi et Orbi</i> devant quelque 25 000 fidèles</span><span>L'Ukraine, Gaza et le Soudan nommés</span><span>Une mise en garde sur l'intelligence artificielle</span></p>
   <div class="text">
-    <p>Le jugement que nous annoncions ce matin est tombé, et il est sévère. Le tribunal d'Amsterdam a ordonné à Meta de cesser la vente de ses lunettes connectées aux Pays-Bas. Leur discrétion et l'inefficacité du voyant lumineux censé signaler l'enregistrement facilitent, selon lui, les prises de vues clandestines ; le fabricant répond de l'insuffisance de ces garde-fous. Il lui est en outre défendu d'employer des enregistrements de personnes vivant dans le pays pour entraîner ses modèles d'intelligence artificielle.</p>
-    <p>L'affaire avait été portée par l'association de consommateurs Consumentenbond et par les organisations Offlimits et The Firewall. L'astreinte, de 100 000 euros par jour, courrait à partir du 18 janvier et serait plafonnée à 10 millions par injonction, selon la presse spécialisée. Meta conteste une décision fondée à ses yeux sur une appréciation erronée de ses produits, et annonce un appel, qui n'en suspendrait pas les effets.</p>
-  </div>
-  <div class="suites">
-    <div class="label">Les suites</div>
-    <details><summary>La décision vaut-elle pour la France ?</summary><div class="ans">
-      <p>Non : l'interdiction de vente ne porte que sur les Pays-Bas. Mais une partie du raisonnement s'appuie sur le règlement européen relatif à la protection des données, commun aux Vingt-Sept, ce qui pourrait nourrir d'autres recours. Nous n'avons trouvé aucune réaction de la Cnil à cette heure.</p>
-    </div></details>
+    <p>Il n'avait nommé aucun conflit dans son homélie de la nuit&nbsp;; il l'a fait à midi, depuis la loggia de la basilique. Empruntant à un sermon de saint Augustin l'injonction faite à l'homme de s'éveiller, le pape a appelé à secouer le sommeil de la raison et de la responsabilité, d'où procèdent selon lui tant de tragédies. Il a prié pour les victimes civiles, les enfants au premier chef, en Ukraine, à Gaza et au Soudan, et réprouvé de graves violations du droit international humanitaire, sans en désigner les auteurs.</p>
+    <p>L'autre alarme du souverain pontife touche aux machines. À la messe du jour, il avait déjà prévenu contre la tentation de placer l'intérêt économique au-dessus de la dignité humaine, à l'heure où l'intelligence artificielle presse chacun de questions nouvelles. Le propos prolonge son encyclique <i>Magnifica humanitas</i>, parue au printemps.</p>
   </div>
 </article>
 
 <!-- 6 -->
 <article>
-  <div class="rubric">Dépêches d'Orient</div>
-  <h2>De Bethléem à Beyrouth, un Noël entre deux feux</h2>
-  <p class="decks"><span>La foule revient place de la Mangeoire</span><span>Le Hezbollah suspend ses barrages pour deux jours</span></p>
+  <div class="rubric">Les Antilles · Washington et La Havane</div>
+  <h2>Cuba&nbsp;: M.&nbsp;Trump laisse planer la menace</h2>
+  <p class="decks"><span>Une décision promise d'ici quelques semaines</span><span>La Havane se dit ouverte au dialogue, et prête à se défendre</span></p>
   <div class="text">
-    <p>À Bethléem, des milliers de personnes se sont rassemblées place de la Mangeoire, au son des fanfares scoutes, rapporte l'AP. Al Jazeera n'en comptait que quelques centaines en début d'après-midi : les pèlerins étrangers restent rares, et les contrôles israéliens entravent la circulation en Cisjordanie. À Beyrouth, le Hezbollah a décrété une pause de ses manifestations jeudi et vendredi, en promettant de les reprendre ensuite. Le grand sapin de la place des Martyrs, incendié durant les troubles, a été remplacé par les employés municipaux.</p>
-    <p>Ailleurs, la fête n'a pas désarmé les hommes. Dans le sud de Gaza, une frappe israélienne a tué dans la nuit un couple et blessé deux autres personnes, selon l'hôpital Nasser. Les houthistes du Yémen revendiquent trois attaques contre l'Arabie saoudite, dont l'une aurait atteint une raffinerie à Riyad ; aucune victime n'est signalée.</p>
+    <p>Interrogé au téléphone par NBC la veille de Noël, M.&nbsp;Donald Trump a dit ne pas savoir encore si une action militaire contre Cuba s'imposerait&nbsp;; il en jugerait au cours des prochaines semaines. Il a qualifié l'île de nation en faillite et assuré que son secrétaire d'État, M.&nbsp;Marco Rubio, s'entretenait souvent avec ses dirigeants. Dans le <i>Wall Street Journal</i>, il avait la veille tempéré les attentes, notant que Cuba n'avait pas les ressources du Venezuela.</p>
+    <p>Le président cubain, M.&nbsp;Miguel Díaz-Canel, promet «&nbsp;l'enfer sur terre&nbsp;» à quiconque attaquerait son pays, et s'est montré en treillis lors d'une réunion de sécurité. Sa représentante à Washington, Mme&nbsp;Lianys Torres Rivera, affirme au contraire à Al Jazeera que l'île ne menace pas les États-Unis et demeure disposée à parler. Des manœuvres navales et amphibies américaines sont annoncées dans les Caraïbes.</p>
   </div>
 </article>
 
 <section class="breves" aria-label="Brèves">
   <ul>
-    <li><b>Pakistan.</b> Un attentat-suicide a fait au moins vingt-sept morts et une cinquantaine de blessés lors de funérailles dans le district de Khyber, près de l'Afghanistan. La police met en cause les talibans pakistanais, qui démentent.</li>
-    <li><b>Nations unies.</b> La Guyanienne Catherine Pollard a prêté serment mercredi. Première femme à diriger l'organisation, elle assurera l'intérim du 1<sup>er</sup> janvier au 28 février, faute d'accord sur un successeur à M. António Guterres.</li>
-    <li><b>Paris-Toulouse.</b> La SNCF avait promis pour ce matin le retour des trains entre Cahors et Montauban, coupés depuis le déraillement du 10 décembre. Nous n'avons pas trouvé de confirmation ; mieux vaut vérifier avant de partir.</li>
+    <li><b>BHV.</b> La fermeture de dimanche laisse plus de 600 salariés dans l'attente d'un licenciement&nbsp;; les décomptes de presse vont jusqu'à 660.</li>
+    <li><b>Nièvre.</b> Trente-trois communes, soit 4 500 habitants environ, passent Noël sans pouvoir boire l'eau du robinet, trop chargée en fluorures. Les restrictions pourraient durer plusieurs mois.</li>
+    <li><b>Sète.</b> L'incendie d'un commerce au pied d'un immeuble a contraint une vingtaine de personnes à évacuer vers midi&nbsp;; trois ont été hospitalisées pour avoir inhalé des fumées.</li>
+    <li><b>Pérou.</b> Le glissement de terrain survenu dans le sud du pays a fait au moins 64 morts, selon un bilan de jeudi&nbsp;; une soixantaine de personnes étaient portées disparues.</li>
   </ul>
 </section>
 
 <article class="corbeille">
   <div class="rubric">La Corbeille</div>
-  <h2>Six à la file, et le rideau tombe</h2>
+  <h2>Porte close à Paris, bon pied à New York</h2>
   <div class="text">
-    <p>Séance brève, volumes étiques, mais humeur égale : le CAC 40 a gagné 0,32 %, à 8 382,20 points, sixième hausse consécutive pour un gain cumulé de 4,61 %, selon Zonebourse. Sur la semaine, la progression atteint 2,79 %, calcule l'AFP. La prolongation de la trêve sino-américaine a servi d'aiguillon. Renault a pris 2,34 %, STMicroelectronics 1,13 % et Stellantis 1,01 %, tandis que les valeurs de l'énergie pâtissaient du repli récent du brut ; Airbus a cédé un imperceptible 0,07 %. L'année reste cruelle au luxe, Kering ayant perdu près de la moitié de sa valeur depuis janvier. À Londres, le FTSE 100 a fini en hausse de 0,4 %, à 10 946,32 points, porté par Imperial Brands (+ 5 %), dont le conseil se dit enclin à recommander l'offre révisée d'Altria et de Japan Tobacco ; Francfort et Milan chômaient. New York avançait en cours de séance, le Dow Jones de 0,66 % et le S&amp;P 500 de 0,64 %, avant une clôture avancée à 19&nbsp;h, postérieure à notre bouclage. Le pétrole a soufflé, le Brent se tenant autour de 90,60 dollars après sa chute de mercredi. Le bitcoin, lui, a frôlé les 50 000 dollars ; les commentateurs invoquent un marché peu fourni et une grosse échéance d'options à Noël. Nous n'avons pas relevé de cours fiable pour les taux d'État.</p>
+    <p>Point de séance ce vendredi, ni à Paris, ni à Londres, ni à New York. Il reste à solder la veillée américaine, close jeudi après notre bouclage&nbsp;: le Dow Jones a gagné 0,86&nbsp;%, à 50 539,15 points, le S&amp;P 500 0,71&nbsp;%, à 7 430,93, et le Nasdaq 0,63&nbsp;%, à 25 187,15. Les commentateurs y voient l'effet de la trêve commerciale prolongée avec la Chine et l'entrain des grandes valeurs technologiques&nbsp;; sur la semaine, le S&amp;P 500 avance d'environ 1,8&nbsp;%. L'or a fini à 3 636 dollars l'once, aidé par un dollar moins ferme, et le Brent à 90,80 dollars. Seul le bitcoin travaillait aujourd'hui&nbsp;: il a franchi un moment les 50 000 dollars, vers 50 300, après l'échéance d'options de la matinée, avant de revenir un peu au-dessous. Il n'en cède pas moins quelque 43&nbsp;% depuis le début de l'année. Nous n'avons pas relevé de cours fiable pour les taux d'État. Paris et Wall Street rouvrent lundi.</p>
   </div>
 </article>
 
 <section class="agenda sommaire" aria-labelledby="dem">
-  <h2 id="dem">Demain, vendredi 25 décembre</h2>
+  <h2 id="dem">Demain et dimanche</h2>
   <ul>
-    <li><b>Rome · 10 h.</b> Le pape Léon XIV célèbre la messe du jour de Noël à Saint-Pierre.</li>
-    <li><b>Rome · midi.</b> Message de Noël et bénédiction <i>Urbi et Orbi</i>, retransmis par France 2 et KTO.</li>
-    <li><b>Marchés · toute la journée.</b> Paris, Londres et New York sont fermés, de même que les marchés à terme du pétrole ; réouverture de Paris et de Wall Street lundi 28.</li>
-    <li><b>Beyrouth.</b> Second et dernier jour de la pause annoncée par le Hezbollah.</li>
-    <li><b>New York · 18 h.</b> Les Knicks reçoivent les Spurs, premier des cinq matchs de Noël de la NBA et revanche de la dernière finale.</li>
-    <li><b>Ukraine · 22 h 01.</b> Expiration de la première trêve de quarante-huit heures.</li>
-    <li><b>Et dimanche 27.</b> Élection présidentielle anticipée en Serbie.</li>
+    <li><b>Samedi · Ukraine.</b> Premier jour sans trêve convenue, jusqu'à la deuxième pause du 31 décembre.</li>
+    <li><b>Samedi · Beyrouth.</b> Fin de la pause de Noël du Hezbollah, qui a promis de reprendre ensuite ses manifestations.</li>
+    <li><b>Samedi · Vent.</b> Vigilance jaune dans six départements&nbsp;: Bouches-du-Rhône, Drôme, Gard, Manche, Pas-de-Calais et Vaucluse.</li>
+    <li><b>Dimanche · Serbie.</b> Présidentielle anticipée&nbsp;: M.&nbsp;Radomir Saičić, soutenu par le mouvement étudiant, part favori face à MM.&nbsp;Ivica Dačić et Bogoljub Karić&nbsp;; le parti de M.&nbsp;Aleksandar Vučić appelle au boycott.</li>
+    <li><b>Dimanche · 19 h.</b> Le BHV Marais et le BHV Parly 2 ferment définitivement.</li>
+    <li><b>Dimanche · 21 h 05.</b> Le Stade toulousain reçoit Toulon, pour la treizième journée du Top 14, sur Canal+&nbsp;; un calendrier non officiel indique 22&nbsp;h&nbsp;05.</li>
+    <li><b>Et lundi 28.</b> Réouverture de Paris et de Wall Street&nbsp;; retour annoncé au Bangladesh de l'ancienne première ministre, Mme&nbsp;Sheikh Hasina.</li>
   </ul>
 </section>
 
 <footer>
   <h2>Sources consultées</h2>
   <ul>
-    <li>Cyberattaque : <a href="https://www.franceinfo.fr/internet/securite-sur-internet/le-systeme-d-information-de-gestion-des-telephones-portables-professionnels-du-ministere-de-l-interieur-interrompu-apres-des-connexions-suspectes_8342600.html">franceinfo</a> (service public), <a href="https://www.ouest-france.fr/societe/cyberattaque/un-systeme-dinformation-du-ministere-de-linterieur-cible-par-des-activites-malveillantes-4ff3b604-ff7d-11f1-941a-fad2d65d6924">Ouest-France</a> (centre), <a href="https://www.blick.ch/fr/monde/france/france-le-ministere-de-linterieur-victime-dune-cyberattaque/sq6yc7j">AFP via Blick</a> (Suisse), <a href="https://frenchbreaches.com/blog/ministere-interieur-cyberattaque-telephones-professionnels-hesperis">FrenchBreaches</a> (spécialisé).</li>
-    <li>Pantin : <a href="https://www.franceinfo.fr/faits-divers/l-une-des-jumelles-de-3-mois-defenestrees-a-pantin-est-decedee-mercredi-soir_8342546.html">franceinfo</a> et <a href="https://www.ici.fr/ile-de-france/seine-saint-denis-93/pantin/seine-saint-denis-l-une-des-jumelles-de-trois-mois-defenestrees-a-pantin-est-morte-mercredi-soir-5426440">ICI</a> (service public), <a href="https://cnews.fr/faits-divers/2026-12-24/bebes-defenestres-pantin-jumelle-decedee-mere-egalement-visee-garde-vue">CNews</a> (droite), <a href="https://actu.orange.fr/france/bebes-defenestres-a-pantin-l-une-des-jumelles-est-decedee-l-homme-en-garde-a-vue-CNT000002uiVfP.html">Orange Actualités</a>.</li>
-    <li>Ukraine : <a href="https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/voldymyr-zelensky-propose-de-prolonger-la-treve-de-noel-en-ukraine-occasion-unique-pour-une-paix-plus-durable-juge-l-ue_8342582.html">franceinfo</a> (service public), <a href="https://www.ouest-france.fr/europe/ukraine/guerre-en-ukraine-moscou-accuse-kiev-davoir-viole-la-treve-de-noel-avec-des-attaques-de-drones-et-dartillerie-509b2fd6-ff7a-11f1-83ca-55352d6cd7ec">Ouest-France</a> (centre), <a href="https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes">Al Jazeera</a> (Qatar), <a href="https://tass.com/politics/2238855">TASS</a> (Russie, agence d'État), <a href="https://www.bluewin.ch/en/news/zelenskyy-wants-to-extend-the-ceasefire-kremlin-puts-the-brakes-on-li.3727580">Bluewin</a> (Suisse), <a href="https://www.lapresse.ca/international/europe/2026-12-24/guerre-en-ukraine/le-cessez-le-feu-de-noel-entre-en-vigueur-malgre-des-violations-rapportees-par-moscou.php">La Presse</a> (Canada, centre) ; heure de fin reprise de notre édition d'hier soir.</li>
-    <li>Trêve commerciale : <a href="https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html">CNBC</a> et <a href="https://www.washingtontimes.com/news/2026/dec/23/trump-administration-says-us-china-agree-extend-trade-truce-6-months/">Washington Times</a> (États-Unis, centre et droite), <a href="https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions">Euronews</a> (Europe), <a href="https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/">Daily Maverick</a> (Afrique du Sud, centre-gauche).</li>
-    <li>Meta : <a href="https://money.usnews.com/investing/news/articles/2026-12-24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-in-the-netherlands">Reuters via U.S. News</a>, <a href="https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears">Al Jazeera</a> (Qatar), <a href="https://www.cnbc.com/2026/12/24/dutch-court-meta-halt-sales-smart-glasses-netherlands.html">CNBC</a> (États-Unis), <a href="https://thecompanychronicle.com/story/dutch-court-bans-meta-glasses-sales-netherlands-december-24-2026">The Company Chronicle</a> et <a href="https://www.techi.com/meta-smart-glasses-dutch-court-ban-30-million-penalties/">Techi</a> (astreinte et effets de l'appel).</li>
-    <li>Orient : AP via <a href="https://www.chron.com/news/article/attacks-hit-gaza-and-saudi-arabia-as-christmas-22596333.php">Houston Chronicle</a> et <a href="https://www.usnews.com/news/world/articles/2026-12-24/thousands-gather-for-christmas-in-bethlehem-with-cautious-hope">U.S. News</a>, <a href="https://www.express-gazette.com/world/hundreds-reach-bethlehem-for-christmas-eve-as-checkpoints-and-economic-decline-thin-the-crowd-322068">Express Gazette</a> (décompte d'Al Jazeera), <a href="https://today.lorientlejour.com/article/1558799/hezbollah-confirms-2-day-pause-in-protests-for-christmas.html">L'Orient Today</a> (Liban), <a href="https://www.timesofisrael.com/hezbollah-declares-2-day-pause-of-fiery-protests-for-christmas/">Times of Israel</a> (Israël, centre), <a href="https://www.arabnews.com/middle-east/hezbollah-pauses-beirut-protests-for-christmas-vows-to-return-3017611">Arab News</a> (Arabie saoudite).</li>
-    <li>Brèves : <a href="https://www.upi.com/Top_News/World-News/2026/12/24/Pakistan-funeral-suicide-bombing/6561798117107">UPI</a> (États-Unis) et <a href="https://www.aljazeera.com/news/2026/12/24/bomb-kills-at-least-10-people-at-funeral-ceremony-in-northwestern-pakistan">Al Jazeera</a> (Pakistan) ; <a href="https://news.un.org/en/story/2026/12/1169065">ONU Info</a> (officiel) et <a href="https://www.euronews.com/2026/12/23/un-appoints-catherine-pollard-as-interim-secretary-general">Euronews</a> (Mme Pollard) ; <a href="https://www.franceinfo.fr/economie/transports/le-trafic-sur-la-ligne-intercites-paris-toulouse-polt-reprendra-le-24-decembre_8339174.html">franceinfo</a> (Paris-Toulouse).</li>
-    <li>Corbeille et Cote : <a href="https://www.boursedirect.fr/fr/actualites/categorie/economie/la-bourse-de-paris-termine-en-hausse-avant-de-prendre-conge-pour-noel-afp-f79d594d16d9933b831a8d18d95bb931b2a3fa75">AFP via Bourse Direct</a>, <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-avant-la-pause-de-noel-le-cac-40-termine-en-hausse-porte-par-l-extension-de-la-treve-commerciale-entre-pekin-et-washington-1176274.html">BFM Bourse</a>, <a href="https://www.boursorama.com/bourse/actualites/cac-40-une-sixieme-seance-dans-le-vert-avant-noel-9ac5f51b205335b3aa11b96a54c59b27">Zonebourse via Boursorama</a>, <a href="https://1001rss.com/article/4756117-le-cac-40-stable-a-la-cloture-anticipee-de-noel">Idéal Investisseur</a> (Airbus), <a href="https://www.ad-hoc-news.de/boerse/news/marktberichte/cac-40-gains-0-32-prozent-to-8-382-56-in-paris-trading/70699197">Ad hoc news</a> (Allemagne ; valeurs), <a href="https://www.lse.co.uk/news/london-market-close-ftse-100-extends-santa-rally-amid-ma-activity-79v0purnatq6hgr.html">LSE.co.uk</a> (Royaume-Uni), <a href="https://aroundprague.cz/en/news/us/stock-market-today-dow-gains-333-points-s-p-500-rises-0-64-and-nasdaq-0-77-as">Around Prague</a> et <a href="https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html">CNBC</a> (Wall Street), <a href="https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-24-110915832.html">Yahoo Finance</a> (or), <a href="https://energynow.com/2026/12/the-day-before-christmas-oil-prices-stabilize-in-christmas-eve-trading-after-sharp-selloff-as-middle-east-supply-risks-persist/">EnergyNow</a> (Brent), <a href="https://coinmarketcap.com/academy/article/crypto-news-today-dec-24-2026">CoinMarketCap</a> et <a href="https://crypto.news/bitcoin-price-50000-christmas-options-expiry/">crypto.news</a> (bitcoin), <a href="https://tradingeconomics.com/euro-area/currency">Trading Economics</a> (euro).</li>
-    <li>Agenda : <a href="https://franceeternelle.fr/blogs/news/noel-2026-au-vatican-leon-xiv-reconduit-la-messe-du-jour-retablie-apres-trente-ans-dabsence">France Éternelle</a> et <a href="https://www.vaticannews.va/fr/pape/news/2026-12/noel-pape-message-paix-du-christ.html">Vatican News</a> (Saint-Siège), <a href="https://www.basketball-evolution.com/nba-christmas-day-2026/">Basketball Evolution</a> et <a href="https://www.cloudbet.com/en/blog/sports/nba-christmas-games/">Cloudbet</a> (NBA) ; Serbie et marchés d'après notre édition du matin.</li>
-    <li>Météo : <a href="https://www.my-meteo.com/meteo-france/grenade/12-jours.html">My-Météo</a> (par notre édition du matin) ; vigilance : <a href="https://www.franceinfo.fr/environnement/meteo/alertes-meteo-et-vigilances/vigilance-jaune-avalanche-departs-spontanes-possibles-localement-dans-13-departements-ce-22-decembre-2026_8339639.html">franceinfo d'après Météo-France</a>.</li>
+    <li>Rasonque&nbsp;: <a href="https://franceinfo.fr/sante/cancer/l-acces-accelere-au-nouveau-traitement-contre-le-cancer-du-pancreas-est-une-avancee-majeure-souligne-une-oncologue_8344424.html">franceinfo</a> et <a href="https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/seyne-mer/cancer-du-pancreas-emmanuel-macron-repond-a-une-patiente-varoise-et-annonce-un-acces-accelere-au-rasonque-en-france-3471377.html">France 3</a> (service public), <a href="https://sante.ouest-france.fr/cancer/cancer-du-pancreas-emmanuel-macron-annonce-avoir-obtenu-lengagement-du-laboratoire-developpant-le-rasonque-pour-un-acces-accelere-05b4aa92-ffac-11f1-83ca-55352d6cd7ec">Ouest-France</a> (centre), <a href="https://www.europe1.fr/sante/cancer-du-pancreas-emmanuel-macron-annonce-un-accord-trouve-pour-un-acces-accelere-au-nouveau-traitement-rasonque-en-france-1263625">Europe 1</a> (droite), <a href="https://www.centreclea.fr/news/daraxonrasib-cancer-pancreas-acces-france-acces-precoce-has/">Centre Cléa</a> et <a href="https://www.santepreneurs.fr/articles/daraxonrasib-cancer-pancreas-acces-france">Santépreneurs</a> (spécialisés), <a href="https://www.france-epargne.fr/news/cancer-du-pancreas-paris-obtient-un-acces-accelere-au-rasonque-avis-de-la-has-le-30-decembre">France Épargne</a> (date du 30 décembre).</li>
+    <li>Ministère de l'Intérieur&nbsp;: AFP via <a href="https://www.france24.com/fr/info-en-continu/20261224-un-syst%C3%A8me-de-messagerie-du-minist%C3%A8re-de-l-int%C3%A9rieur-vis%C3%A9-par-une-cyberattaque">France 24</a> (service public) et <a href="https://www.cnews.fr/france/2026-12-25/cyberattaques-un-systeme-dinformation-du-ministere-de-linterieur-cible-par-des">CNews</a> (droite)&nbsp;; amendes&nbsp;: <a href="https://franceinfo.fr/replay-radio/histoire-du-jour/impossible-de-payer-ses-amendes-sur-internet-a-cause-d-une-suspicion-de-cyberattaque_8319876.html">franceinfo</a> (service public) et <a href="https://frenchbreaches.com/alertes/amendes-gouv-fr-antai-piratage-fuite-donnees-contraventions-my1nmgwwq8p34lcet4">FrenchBreaches</a> (spécialisé).</li>
+    <li>Finlande&nbsp;: AFP via <a href="https://www.france24.com/en/live-news/20261225-finland-says-downed-object-highly-likely-russian-missile">France 24</a>, <a href="https://kyivindependent.com/object-shot-down-in-finnish-airspace-highly-likely-russian-kh-101-cruise-missile-stubb-says/">Kyiv Independent</a> et <a href="https://www.kyivpost.com/post/93947">Kyiv Post</a> (Ukraine), <a href="https://www.tribuneindia.com/news/alexander-stubb/object-shot-down-over-finland-highly-likely-russian-cruise-missile-finnish-president">The Tribune</a> (Inde), <a href="https://democrata.es/fr/international/ampliation-la-finlande-vise-un-missile-russe-kh-101-lors-de-l-incursion-aerienne-du-23-decembre">Demócrata</a> (Espagne).</li>
+    <li>Ukraine&nbsp;: AFP via <a href="https://www.lapresse.ca/international/europe/2026-12-25/guerre-en-ukraine/kyiv-et-moscou-denoncent-des-violations-a-l-approche-de-la-fin-de-la-treve-de-noel.php">La Presse</a> (Canada, centre), <a href="https://www.ouest-france.fr/europe/ukraine/guerre-en-ukraine-la-treve-de-noel-touche-a-sa-fin-dans-quelques-heures-moscou-accuse-kiev-de-lavoir-violee-plus-de-3-000-fois-08c6be76-0049-11f2-a58a-82dd8596aa49">Ouest-France</a> (centre), <a href="https://www.europe1.fr/international/guerre-en-ukraine-kiev-et-moscou-denoncent-des-violations-a-lapproche-de-la-fin-de-la-treve-de-noel-1263793">Europe 1</a> (droite), <a href="https://www.laliberte.ch/articles/monde/ukraine-la-treve-de-noel-touche-a-sa-fin-sur-fond-daccusations-1513753">La Liberté</a> (Suisse), <a href="https://www.nbcnews.com/world/ukraine/ukraine-russia-christmas-truce-holds-no-sign-extension-rcna616385">NBC News</a> (États-Unis, centre-gauche).</li>
+    <li>Vatican&nbsp;: <a href="https://www.vaticannews.va/fr/pape/news/2026-12/urbi-et-orbi-leon-xiv-reveil-consciences-pour-paix-dans-le-monde.html">Vatican News</a> (Saint-Siège), <a href="https://www.cbsnews.com/news/pope-leo-christmas-day-message-wars-ai/">CBS News</a> et <a href="https://www.foxnews.com/faith-values/pope-urges-world-wake-up-amid-humanitarian-crises-tech-advances-christmas-address">Fox News</a> (États-Unis, centre-gauche et droite), <a href="https://www.rte.ie/news/world/2026/1225/1604027-pope-urbi-et-orbi/">RTÉ</a> (Irlande, service public), <a href="https://www.ewtnnews.com/vatican/urbi-et-orbi-pope-leo-xiv-condemns-grave-violations-of-international-humanitarian-law">EWTN</a> (catholique), <a href="https://silerenonpossum.com/en/leone-xiv-natale-2026-urbi-et-orbi-peccato/">Silere non possum</a> (Italie, catholique).</li>
+    <li>Cuba&nbsp;: <a href="https://www.aljazeera.com/news/2026/12/25/trump-says-rubio-talks-to-cuba-a-lot-calls-island-a-failed-nation">Al Jazeera</a> (Qatar), <a href="https://www.koreatimes.co.kr/world/20261225/trump-says-weighing-whether-cuba-military-action-necessary-nbc">Korea Times</a> (Corée du Sud), <a href="https://www.arabnews.com/world/trump-says-weighing-whether-cuba-military-action-necessary-nbc-3017729">Arab News</a> (Arabie saoudite), <a href="https://voz.us/en/politics/261225/1001590/we-don-t-know-trump-will-assess-the-possibility-of-military-intervention-in-cuba-in-the-co.html">Voz</a> (États-Unis, droite).</li>
+    <li>Brèves&nbsp;: <a href="https://france3-regions.franceinfo.fr/paris-ile-de-france/paris/fermeture-definitive-et-plus-rapide-que-prevue-des-bhv-a-paris-et-des-yvelines-on-vous-explique-pourquoi-3471500.html">France 3</a> et <a href="https://entrevue.fr/economie/apres-170-ans-dhistoire-le-bhv-marais-et-parly-2-ferme-definitivement">Entrevue</a> (BHV)&nbsp;; <a href="https://www.franceinfo.fr/environnement/pollution/qualite-de-l-eau/33-communes-privees-d-eau-potable-avant-noel_8342054.html">franceinfo</a> et <a href="https://www.infos-dijon.com/news/bourgogne-franche-comte/bourgogne-franche-comte/nievre-restriction-de-la-consommation-d-eau-potable-dans-33-communes-1797894000.html">Infos Dijon</a> (Nièvre)&nbsp;; <a href="https://france3-regions.franceinfo.fr/occitanie/herault/sete/video-il-y-avait-des-bruits-d-explosion-comme-des-tirs-un-commerce-au-pied-d-un-immeuble-prend-feu-20-personnes-evacuees-3471599.html">France 3 Occitanie</a> et <a href="https://echo-des-tribunes.com/herault-tribune/articles/sete-un-magasin-informatique-touche-par-un-incendie-le-jour-de-noel-une-vingtaine-de-personnes-evacuee">Hérault Tribune</a> (Sète)&nbsp;; <a href="https://www.usnews.com/news/world/articles/2026-12-24/death-toll-from-landslide-in-southern-peru-climbs-to-64">U.S. News</a> (Pérou).</li>
+    <li>Corbeille et Cote&nbsp;: <a href="https://www.boursorama.com/cours/1rPAIR/">Boursorama</a> et <a href="https://www.abcbourse.com/cotation/AIRp">ABC Bourse</a> (Airbus), CAC 40 et Brent d'après nos éditions d'hier soir et de ce matin, <a href="https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts">Kitco</a> (Canada&nbsp;; or), <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">Banque centrale européenne</a> (euro), <a href="https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026">Stock Titan</a>, <a href="https://ceoeconomy.com/article/nyse-market-close-2026-12-24">CEO Economy</a> et <a href="https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/">The Spokesman-Review</a> (Wall Street), <a href="https://vufine.com/bitcoin-price-today-december-25-2026/">VuFine</a>, <a href="https://www.tokenpost.com/news/investing/82276">TokenPost</a> et <a href="https://thecompanychronicle.com/story/crypto-prices-today-december-25-2026">The Company Chronicle</a> (bitcoin).</li>
+    <li>Agenda&nbsp;: <a href="https://balkaninsight.com/2026/12/25/serbia-heads-to-presidential-polls-as-vucics-once-dominant-party-boycotts/bi/">Balkan Insight</a> et <a href="https://ouest-france.fr/europe/serbie/serbie-une-presidentielle-sous-le-choc-dune-explosion-meurtriere-29f97270-0065-11f2-a58a-82dd8596aa49">Ouest-France</a> (Serbie), <a href="https://top14.lnr.fr/calendrier-et-resultats">Ligue nationale de rugby</a> et <a href="https://www.allrugby.com/competitions/top-14/calendrier.html">AllRugby</a> (Top 14), <a href="https://www.cnews.fr/france/2026-12-25/vents-violents-voici-les-6-departements-places-en-vigilance-jaune-ce-samedi">CNews</a> d'après Météo-France (vent)&nbsp;; Beyrouth d'après notre édition d'hier soir&nbsp;; Reuters, par un résumé de recherche (Bangladesh).</li>
+    <li>Météo&nbsp;: <a href="https://www.yourweather.co.uk/weather_Toulouse-Europe-France-Haute+Garonne-LFBO-1-26128.html">Meteored</a>, <a href="https://www.meteoart.com/europe/france/occitanie/toulouse?page=day">MeteoArt</a>, <a href="https://www.timeanddate.com/weather/france/toulouse/ext">Time and Date</a>&nbsp;; vigilance&nbsp;: <a href="https://vigilance.meteofrance.fr/fr/vigilance-accessible">Météo-France</a> (officiel).</li>
   </ul>
-  <p>Les pages n'ont pu être ouvertes directement : les faits ont été établis d'après les extraits et résumés d'un moteur de recherche, recoupés autant que possible. Aucune lettre d'information des quotidiens du panel n'est parvenue depuis vingt-quatre heures ; <i>Le Figaro</i>, <i>Les Échos</i>, <i>L'Opinion</i>, <i>Le Monde</i>, <i>Libération</i>, <i>La Croix</i>, <i>Le JDD</i>, <i>L'Infiltré</i> et Ground News n'ont pas été consultés, et aucune revue de presse française du jour n'a été trouvée, ce qui limite l'équilibre des points de vue. Rédigé le jeudi 24 décembre 2026, vers 18&nbsp;h&nbsp;48, heure de Paris.</p>
+  <p>Les pages n'ont pu être ouvertes directement&nbsp;: les faits ont été établis d'après les extraits et résumés d'un moteur de recherche, recoupés autant que possible. Aucune lettre d'information des quotidiens du panel n'est parvenue depuis vingt-quatre heures&nbsp;; <i>Le Figaro</i>, <i>Les Échos</i>, <i>L'Opinion</i>, <i>Le Monde</i>, <i>Libération</i>, <i>La Croix</i>, <i>Le JDD</i>, <i>L'Infiltré</i> et Ground News n'ont pu être consultés, ce qui limite l'équilibre des points de vue. Aucune suite judiciaire nouvelle n'a été trouvée sur le drame de Pantin, ni aucune décision du Conseil constitutionnel sur le budget. Rédigé par Claude, modèle d'Anthropic, le vendredi 25 décembre 2026, vers 18&nbsp;h&nbsp;48, heure de Paris.</p>
 </footer>
 </div>
 
