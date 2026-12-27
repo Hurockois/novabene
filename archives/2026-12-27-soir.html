@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+/* Cote du soir : six valeurs */
+.meteo p+p{margin-top:4px}
+@media (min-width:761px){.cote{grid-template-columns:auto repeat(6,1fr)}}
+@media (min-width:561px) and (max-width:760px){.cote{grid-template-columns:repeat(3,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(4){border-right:0}}
+@media (max-width:560px){.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-child(4),.cote div.v:nth-child(5){border-bottom:1px solid var(--hair)}}
+</style>
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 45</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Dimanche 27 décembre 2026</span><span>Saint Jean, apôtre et évangéliste</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 382,20</span><span class="d up">▲ 0,32 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">210,20 €</span><span class="d dn">▼ 0,07 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 636 $</span><span class="d up">▲ 0,30 %</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">90,80 $</span><span class="d up">▲ 0,17 %</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">49 844 $</span><span class="d up">▲ 1,09 %</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">1,0695 $</span><span class="d">var. n. c.</span></div>
+  </div>
+  <p class="cote-note">Marchés fermés ce dimanche : hormis le bitcoin, ces valeurs sont celles du jeudi 24 décembre, inchangées depuis nos deux dernières éditions du soir (CAC 40 et Airbus à la clôture écourtée, or au comptant à New York, Brent au règlement, euro au cours de référence de la Banque centrale européenne). Bitcoin : relevé de 17 h 36 (Bitcoin.com), variation sur vingt-quatre heures. Heures de Paris.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <span class="t" id="met">Le temps de demain à Grenade</span>
+  <p>Lundi couvert et humide, avec un peu de pluie faible. Le thermomètre ne variera guère : neuf degrés au plus bas, une douzaine au plus haut.</p>
+  <p>Soleil : lever vers 8 h 28, coucher vers 17 h 24.</p>
+  <p class="vig">Prévision de Sencrop pour Grenade, qui rejoint celle donnée ce matin ; pour Toulouse, Neometeo annonce un minimum plus bas, à trois degrés. L'API Open-Meteo est demeurée injoignable ; soleil calculé pour la commune. Vigilance : samedi, Météo-France plaçait la Haute-Garonne en jaune pour les avalanches jusqu'à lundi, ce qui ne concerne que la montagne ; nous n'avons pu vérifier si la mesure est maintenue.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>Israël a tué le chef militaire du Hezbollah aux portes de Beyrouth, puis bombardé la Bekaa ; le mouvement chiite a levé le blocage de l'aéroport pour ses obsèques.</li>
+    <li>Le BHV Marais devait baisser le rideau pour toujours à 19 heures, après cent soixante-dix ans de commerce.</li>
+    <li>Kiev dit avoir frappé une usine d'armement russe avec ses seuls missiles, dont, pour la première fois contre une usine, son engin balistique FP-7.</li>
+    <li>En Serbie, un électeur sur quatre seulement avait voté à 16 heures pour désigner le président.</li>
+    <li>À Yaoundé, une bousculade avant un concert du rappeur Tiakola a fait au moins 21 morts et 31 blessés.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">Le Commerce · Paris</div>
+  <h2>Le BHV tire sa révérence</h2>
+  <p class="decks"><span>Fermeture définitive ce dimanche à 19 heures, au Marais comme à Parly 2</span><span>Quelque 660 salariés dans l'attente</span><span>Le tribunal se prononcera le 11 janvier</span></p>
+  <div class="text">
+    <p>Le Bazar de l'Hôtel de Ville vit ses dernières heures. Des dizaines de clients en ont arpenté les rayons aujourd'hui, et un salarié appelait à se rassembler à l'heure de la fermeture pour un « dernier hommage ». « C'est terrible pour la vie du quartier », confiait-on à l'AFP devant les vitrines. Les deux magasins devaient d'abord demeurer ouverts jusqu'au 11 janvier, date à laquelle le tribunal des activités économiques de Paris rendra sa décision ; la direction a avancé l'échéance la veille de Noël.</p>
+    <p>Aucune des offres de reprise examinées le 18 décembre n'a rempli les conditions requises ; l'une d'elles ne conservait que 106 emplois sur 660. Le loyer, proche de neuf millions d'euros par an, aurait pesé dans l'échec, selon le site MySweetImmo. L'établissement avait déjà dû fermer du 9 novembre au 5 décembre, faute d'assurance. Son dirigeant, M. Karl-Stéphane Cottendin, déplore un « immense gâchis ».</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Que deviennent les salariés et les fournisseurs ?</summary><div class="ans">
+      <p>La liquidation n'était pas officiellement prononcée au 26 décembre ; le sort des contrats de travail dépend donc de la décision du 11 janvier, même si plusieurs titres tiennent les licenciements pour acquis. Le maire de Paris demande que l'avenir du personnel soit la priorité.</p>
+      <p>Du côté des marques, vingt-neuf sociétés et la Fédération française du prêt-à-porter féminin ont porté plainte le 15 décembre pour abus de confiance, visant les sociétés exploitantes, M. Frédéric Merlin, ancien propriétaire, et M. Cottendin, son successeur. Une plainte n'établit aucune culpabilité.</p>
+    </div></details>
+    <details><summary>Et l'immeuble de la rue de Rivoli ?</summary><div class="ans">
+      <p>Il appartient au groupe Brookfield. L'installation d'un hôtel dans une partie du bâtiment a été évoquée, sans qu'aucun projet soit arrêté. Les sept BHV de province, gérés par la SGM, ne sont pas touchés par la fermeture de ce soir.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">La Politique · L'Élysée en vue</div>
+  <h2>Cent vingt signatures pour M. de Villepin</h2>
+  <p class="decks"><span>Une tribune portée par 63 élus et 57 représentants de la société civile</span><span>M. Teddy Riner lance sa campagne en Guadeloupe</span></p>
+  <div class="text">
+    <p>La trêve des confiseurs n'a pas tout à fait désarmé les candidats à la présidentielle de 2027. Dans <i>La Tribune Dimanche</i>, cent vingt personnalités disent souhaiter la victoire de M. Dominique de Villepin, candidat déclaré depuis le 20 novembre sous l'étiquette de son parti, La France humaniste. Les signataires, parmi lesquels le taekwondoïste Pascal Gentil et l'historien Michel Fourcade, invoquent son expérience de gouvernement et son aptitude, selon eux, à réunir des Français d'opinions diverses ; ils pressent aussi les maires de le parrainer.</p>
+    <p>Aux Antilles, le judoka Teddy Riner a tenu samedi soir son premier meeting. Crédité de 1,6 % des intentions de vote et quitté naguère par plusieurs membres de son équipe, il a fait de l'eau potable la priorité pour l'archipel et est revenu sur des propos télévisés qui l'avaient desservi. Il est attendu lundi en Martinique, mardi en Guyane.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Pourquoi les maires sont-ils si courtisés ?</summary><div class="ans">
+      <p>Nul ne peut se présenter à l'élection présidentielle sans avoir réuni au moins cinq cents parrainages d'élus, issus d'au moins trente départements ou collectivités d'outre-mer. Les maires forment le gros du vivier. Leurs signatures sont rendues publiques, ce qui en fait hésiter plus d'un ; un candidat dépourvu de grand parti a donc intérêt à les solliciter tôt.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">La Lorraine · Bauzemont</div>
+  <h2>On vide le canal pour retrouver Joy</h2>
+  <p class="decks"><span>Téléphone et trottinette repêchés près du domicile</span><span>L'accident demeure l'hypothèse privilégiée</span></p>
+  <div class="text">
+    <p>Les recherches changent d'échelle en Meurthe-et-Moselle. Pour tenter de retrouver Joy Valentin, quinze ans, disparue dans la nuit du 23 au 24 décembre, une portion du canal de la Marne au Rhin est peu à peu vidée de ses eaux ; l'opération pourrait durer plusieurs jours. Des réservistes sont venus prêter main-forte aux gendarmes, après une battue d'habitants restée vaine samedi.</p>
+    <p>Les plongeurs ont remonté du canal, non loin de la maison familiale, la trottinette de l'adolescente puis son téléphone. Partie entre 2 et 3 heures du matin, elle avait été signalée disparue par ses proches jeudi. Le procureur adjoint de Nancy, M. Amaury Lacôte, privilégie la piste accidentelle ; les autres ne sont pas pour autant écartées. À l'heure du bouclage, aucune découverte nouvelle n'était rapportée.</p>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Le Levant · Suite</div>
+  <h2>Le Hezbollah perd son chef militaire</h2>
+  <p class="decks"><span>Bilal Abou Issa tué samedi soir au sud de Beyrouth</span><span>Des raids israéliens sur la Bekaa ce dimanche</span><span>L'aéroport de nouveau accessible</span></p>
+  <div class="text">
+    <p>La crise libanaise a changé de visage en une nuit. Le Hezbollah a confirmé la mort de son chef militaire, Mohammed Ali Charaf, dit Bilal Abou Issa, atteint samedi soir par une frappe israélienne à Dawhat al-Hoss, aux lisières de la capitale. Jamais Israël n'avait frappé si près de Beyrouth depuis l'accord de cessez-le-feu de juin. Son armée dit avoir voulu écarter une menace immédiate contre ses civils et ses soldats. Elle a derechef bombardé, ce dimanche, la plaine orientale de la Bekaa.</p>
+    <p>Le mouvement chiite a suspendu son sit-in sur la route de l'aéroport, afin que ses partisans assistent aux obsèques dans la banlieue sud ; le trafic a repris peu après. Il promet néanmoins de nouvelles manifestations contre le gouvernement et la poursuite de sa lutte contre Israël et les États-Unis. Le président, M. Joseph Aoun, a condamné la frappe tout autant que le blocage de samedi ; Beyrouth parle d'une « escalade dangereuse ».</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Que reste-t-il du cessez-le-feu de juin ?</summary><div class="ans">
+      <p>Conclu entre Israël, le Liban et les États-Unis, ce cadre prévoyait le désarmement du Hezbollah et le retrait graduel des forces israéliennes du Liban-Sud. Le Hezbollah, qui n'y a pas souscrit, refuse de rendre ses armes. Israël se prévaut de la persistance de la menace pour continuer à frapper ; Beyrouth y voit autant de violations. La frappe de samedi est la première contre un haut responsable du mouvement depuis que M. Gadi Eisenkot dirige le gouvernement israélien.</p>
+    </div></details>
+    <details><summary>Quelle est la situation en Israël même ?</summary><div class="ans">
+      <p>Tendue également. Samedi soir, pour la troisième semaine de suite, des dizaines de milliers d'opposants au nouveau gouvernement ont manifesté à Tel-Aviv, coupant pendant des heures la principale autoroute ; la police a usé de canons à eau. M. Eisenkot a promis ce dimanche une « main ferme » contre les violences, rapporte l'AP. Le camp de M. Benyamin Netanyahou accuse le pouvoir de vouloir étouffer la contestation.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Le Front de l'Est · Suite</div>
+  <h2>Kiev frappe avec ses propres missiles</h2>
+  <p class="decks"><span>Une usine de composants visée à Karatchev, dans la région de Briansk</span><span>Trois blessés et plus de 160 maisons endommagées, selon le gouverneur russe</span><span>M. Fico en route pour Moscou</span></p>
+  <div class="text">
+    <p>Au lendemain des tirs sur Kiev, l'Ukraine a rendu les coups. M. Volodymyr Zelensky affirme que ses forces ont atteint, dans la nuit, l'usine Elektrodetal de Karatchev, qui fournirait des pièces aux missiles russes Iskander et Kinjal. Quatre modèles, tous ukrainiens, auraient été employés de concert, dont le missile balistique FP-7, jamais tiré jusqu'ici contre une usine. Le gouverneur de Briansk, M. Egor Kovalchuk, reconnaît que des missiles sont tombés sur la ville et fait état de trois blessés, mais ne dit mot de l'usine.</p>
+    <p>La diplomatie, elle, prend un tour inattendu. Le Premier ministre slovaque, M. Robert Fico, s'est envolé pour Moscou afin d'y voir M. Vladimir Poutine, assure le chef de l'opposition, M. Michal Šimečka, qui lui dénie tout mandat pour ce voyage. Ni le Kremlin ni Bratislava n'avaient confirmé dans les dépêches consultées ; le quotidien <i>Denník N</i> situe les entretiens lundi.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Pourquoi l'origine des missiles importe-t-elle ?</summary><div class="ans">
+      <p>Parce que les armes livrées par les alliés s'accompagnent souvent de restrictions d'emploi, notamment pour frapper en profondeur le territoire russe. Une production nationale affranchit Kiev de ces autorisations et, pour partie, du rythme des livraisons. L'ampleur réelle des dégâts à Karatchev et les quantités dont dispose l'Ukraine demeurent toutefois inconnues.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 6 -->
+<article>
+  <div class="rubric">Les Balkans · Belgrade</div>
+  <h2>La Serbie boude l'urne présidentielle</h2>
+  <p class="decks"><span>24,98 % de participation à 16 heures, contre 56,38 % en octobre</span><span>Le candidat des étudiants donné grand favori</span></p>
+  <div class="text">
+    <p>L'issue paraissait si peu douteuse que les Serbes se sont peu dérangés. À 16 heures, un quart des inscrits avait voté, selon l'organisation d'observation CRTA, moins de la moitié du taux relevé à la même heure aux législatives du 25 octobre, qui ont mis fin à quatorze ans de domination de M. Aleksandar Vučić. Le deuil a pu jouer : le pays demeure sous le coup des explosions meurtrières survenues dans une usine d'armement le 12 décembre.</p>
+    <p>M. Radomir Saičić, professeur de chimie soutenu par le mouvement étudiant, était crédité d'environ 77 % des voix par un sondage de l'institut Latenta. Il affronte l'homme d'affaires Bogoljub Karić et le socialiste Ivica Dačić ; le parti de M. Vučić n'a aligné personne. Les bureaux ferment à 20 heures, après notre bouclage.</p>
+  </div>
+</article>
+
+<section class="breves" aria-label="Brèves">
+  <ul>
+    <li><b>Cameroun.</b> Le bilan de la bousculade survenue samedi au stade militaire de Yaoundé, avant un concert de Tiakola, s'est alourdi à 21 morts et 31 blessés, selon les autorités, qui le disent provisoire. Beaucoup de victimes étaient très jeunes.</li>
+    <li><b>Cuba.</b> Au moins 22 avions ravitailleurs américains ont rejoint des bases de Floride, d'après une analyse de données de vol par l'AFP. Le commandement américain ne confirme ni ne dément.</li>
+    <li><b>Chine.</b> Pékin a clos ses deux enquêtes sur les entraves commerciales américaines, sans en divulguer les conclusions, promises « en temps voulu ». La trêve entre les deux pays court jusqu'au 10 juillet 2027.</li>
+    <li><b>Budgets.</b> Aucune décision du Conseil constitutionnel n'avait été relevée ce dimanche soir.</li>
+  </ul>
+</section>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Six hausses d'affilée, et maintenant ?</h2>
+  <div class="text">
+    <p>Paris rouvre lundi à 9 heures, fort de six séances de hausse consécutives qui lui ont valu 4,61 %, selon MoneyVox. Les commentateurs attendent une semaine étale : peu de publications, des échanges raréfiés, partant des mouvements parfois brusques. Trois dossiers mûris durant le long week-end pourraient animer la reprise : le Golfe, où l'Iran revendique de nouveaux pétroliers minés sans qu'aucune source indépendante le confirme ; le Liban ; enfin le silence de Pékin sur ses enquêtes commerciales. Le pétrole donnera le ton le premier, sa cotation reprenant dans la nuit ; le Brent en était resté à 90,80 dollars. Seul à coter ce dimanche, le bitcoin s'est raffermi et flirtait derechef avec les 50 000 dollars en fin d'après-midi ; il a toutefois perdu quelque 43 % depuis le 1<sup>er</sup> janvier. Aucun cours fiable n'a été relevé pour les taux d'État.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain, lundi 28 décembre</h2>
+  <ul>
+    <li><b>Matinée · Bangladesh.</b> Mme Sheikh Hasina, condamnée à mort par contumace, a annoncé son retour par le poste de Benapole ; le procureur en chef promet son arrestation immédiate.</li>
+    <li><b>9 h · Paris.</b> Reprise de la cotation, pour une séance entière ; Londres demeure fermé.</li>
+    <li><b>Midi · Vent.</b> Vigilance jaune dans les Alpes-de-Haute-Provence, les Hautes-Alpes, les Bouches-du-Rhône et le Var.</li>
+    <li><b>14 h 30 · États-Unis.</b> Balance commerciale des biens et stocks des grossistes pour novembre ; Wall Street ouvre à 15 h 30.</li>
+    <li><b>15 h · Trésor.</b> La France émet des bons à trois, six et douze mois.</li>
+    <li><b>Moscou.</b> Entretiens de M. Fico, selon la presse slovaque ; le Kremlin n'a rien confirmé.</li>
+    <li><b>Belgrade.</b> Premiers enseignements de la présidentielle serbe.</li>
+    <li><b>Et dès ce soir, 21 h 05 · Rugby.</b> Le Stade toulousain reçoit Toulon, avec MM. Dupont et Ramos à la charnière, sur Canal+.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>BHV : AFP via <a href="https://www.boursorama.com/bourse/actualites/c-est-terrible-pour-la-vie-du-quartier-le-rideau-se-ferme-sur-le-bhv-emblematique-grand-magasin-parisien-47aed8ae123bef7aaebda42711d3e470">Boursorama</a> et <a href="https://www.sudradio.fr/societe/le-bhv-fermera-definitivement-ses-portes-le-27-decembre-au-soir-annonce-la-direction-2">Sud Radio</a> (droite), <a href="https://lexpress-franchise.com/actualites/bhv-marais-fermeture-definitive-27-decembre-2026/">L'Express Franchise</a>, <a href="https://www.mysweetimmo.com/2026/12/26/fermeture-bhv-paris-loyer-brookfield/">MySweetImmo</a>, <a href="https://www.parisdepeches.fr/2-Societe/128-75_Paris/18554-BHV,_dernier_jour_salaries_licencies.html">Paris Dépêches</a>, <a href="https://noussommesvivants.co/fermeture-bhv-shein-commerces-centre-ville/">Nous sommes vivants</a>. Selon les titres, l'effectif varie de 600 à 700 salariés.</li>
+    <li>Présidentielle : <a href="https://echosplus.com/2026/12/27/presidentielle-2027-120-personnalites-apportent-leur-soutien-a-dominique-de-villepin/">Echos Plus</a>, <a href="https://entrevue.fr/presidentielle-2027/presidentielle-2027-120-personnalites-appellent-a-la-victoire-de-dominique/">Entrevue</a> et <a href="https://fr.news.yahoo.com/seul-%C3%A0-pouvoir-incarner-alternative-090531865.html">BFMTV via Yahoo</a>, d'après La Tribune Dimanche ; <a href="https://la1ere.franceinfo.fr/guadeloupe/presidentielle-2027-teddy-riner-relance-sa-campagne-en-guadeloupeet-fait-de-l-eau-sa-priorite-pour-le-territoire-1770959.html">Outre-mer La 1ère</a> (service public), <a href="https://kiosknews.app/article/80f9207896ab0c0a">RFI via KioskNews</a> (service public), <a href="https://www.archysport.com/2026/12/teddy-riner-holds-first-campaign-meeting-guadeloupe-2027-presidential/">Archysport</a> (sondage).</li>
+    <li>Bauzemont : <a href="https://www.franceinfo.fr/faits-divers/enquete-ouverte-battue-organisee-trottinette-retrouvee-ce-que-l-on-sait-de-la-disparition-de-joy-une-adolescente-de-15-ans-en-meurthe-et-moselle_8345102.html">franceinfo</a>, <a href="https://france3-regions.franceinfo.fr/grand-est/meurthe-et-moselle/nancy/disparition-de-joy-valentin-apres-la-decouverte-de-son-telephone-portable-le-canal-sera-vide-3471962.html">France 3 Grand Est</a> et <a href="https://www.ici.fr/grand-est/meurthe-et-moselle-54/portable-retrouve-canal-vide-recherches-ce-que-l-on-sait-de-la-disparition-d-une-adolescente-en-meurthe-et-moselle-8903603">ICI</a> (service public), <a href="https://www.ouest-france.fr/faits-divers/disparition/disparition-de-joy-en-meurthe-et-moselle-telephone-et-trottinette-de-ladolescente-retrouves-canal-vidange-ou-en-sont-les-recherches-0365da26-01c4-11f2-a58a-82dd8596aa49">Ouest-France</a> (centre), <a href="https://www.cnews.fr/france/2026-12-27/lhypothese-accidentelle-privilegiee-un-telephone-portable-retrouve-ce-que-lon">CNews</a> (droite), <a href="https://www.lessentiel.lu/fr/story/ado-disparue-le-canal-progressivement-vide-pour-tenter-de-retrouver-joy-103692215">L'essentiel</a> (Luxembourg).</li>
+    <li>Liban et Israël : <a href="https://www.franceinfo.fr/monde/proche-orient/liban/le-hezbollah-leve-le-blocage-de-l-aeroport-de-beyrouth-apres-la-mort-de-son-chef-militaire_8345771.html">franceinfo</a> (service public), <a href="https://www.rts.ch/info/monde/2026/article/beyrouth-le-hezbollah-leve-le-blocage-de-l-aeroport-29459739.html">RTS</a> (Suisse, service public), <a href="https://www.rte.ie/news/2026/1227/1604090-israel-hezbollah-commander-strike/">RTÉ</a> (Irlande, service public), <a href="https://www.aljazeera.com/news/2026/12/27/israel-pounds-lebanons-bekaa-after-killing-top-hezbollah-commander">Al Jazeera</a> (Qatar), Reuters via <a href="https://www.al-monitor.com/originals/2026/12/israeli-military-says-it-will-strike-hezbollah-bekaa-after-killing-groups">Al-Monitor</a> (États-Unis), <a href="https://www.ynetnews.com/article/6t0h967nd">Ynet</a> (Israël, centre), <a href="https://democrata.es/fr/international/joseph-aoun-condamne-l-attaque-israelienne-qui-a-tue-un-chef-militaire-de-hezbola-pres-de-beyrouth">Demócrata</a> (Espagne), <a href="https://www.nbcnews.com/world/israel/israel-kills-hezbollah-commander-lebanon-eisenkot-protests-netanyahu-rcna616570">NBC News</a> (États-Unis, centre-gauche), AP via <a href="https://www.ksat.com/news/world/2026/12/27/eisenkot-vows-a-firm-hand-after-violent-anti-government-protests-and-other-mideast-news/">KSAT</a>.</li>
+    <li>Ukraine et Slovaquie : <a href="https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-que-l-ukraine-a-frappe-une-usine-en-russie-pour-la-premiere-fois-avec-son-missile-balistique-fp-7_8346053.html">franceinfo</a> (service public), Reuters via <a href="https://www.usnews.com/news/world/articles/2026-12-27/ukraine-strikes-russia-using-only-domestic-missiles-for-first-time-zelenskiy-says">US News</a>, <a href="https://www.boursorama.com/actualite-economique/actualites/l-ukraine-frappe-une-usine-russe-avec-ses-propres-missiles-dit-zelensky-525ebc8f04c4c97196e13f92a491b803">Boursorama</a>, <a href="https://www.kyivpost.com/post/94046">Kyiv Post</a> et <a href="https://www.pravda.com.ua/eng/news/2026/12/27/8069589/">Ukraïnska Pravda</a> (Ukraine) ; version russe : gouverneur de Briansk, cité par ces titres. <a href="https://www.themoscowtimes.com/2026/12/27/slovak-pm-fico-heads-to-moscow-for-talks-with-putin-opposition-leader-says-a812623">The Moscow Times</a> (Russie, indépendant en exil), <a href="https://www.intellinews.com/slovakias-fico-heads-to-moscow-for-putin-talks-isolated-in-the-eu-and-without-a-majority-at-home/">bne IntelliNews</a> (Allemagne).</li>
+    <li>Serbie : <a href="https://n1info.rs/english/news/serbia-presidential-election-turnout-4pm-crta">N1</a> (Serbie, critique de l'ancien pouvoir), AFP via <a href="https://www.boursorama.com/actualite-economique/actualites/en-serbie-faible-participation-a-la-presidentielle-apres-les-explosions-25686d21f7280ea087a14815cde77f62">Boursorama</a>, <a href="https://www.aa.com.tr/fr/politique/serbie-faible-participation-%C3%A0-l-%C3%A9lection-pr%C3%A9sidentielle-anticip%C3%A9e/4172628">Anadolu</a> (Turquie, agence d'État), <a href="https://www.letemps.ch/monde/europe/en-serbie-le-premier-enjeu-de-l-election-presidentielle-est-la-participation">Le Temps</a> (Suisse, libéral).</li>
+    <li>Brèves : <a href="https://www.france24.com/fr/afrique/20261227-cameroun-une-bousculade-fait-au-moins-9-morts-avant-un-concert-du-rappeur-tiakola-%C3%A0-yaound%C3%A9">France 24</a> (service public) et <a href="https://www.ouest-france.fr/monde/cameroun/bousculade-avant-un-concert-de-tiakola-au-cameroun-le-bilan-salourdit-a-21-morts-et-31-blesses-a2cb5086-0206-11f2-a58a-82dd8596aa49">Ouest-France</a> (centre) ; AFP via <a href="https://www.koreatimes.co.kr/world/20261227/wave-of-us-military-aircraft-positioning-near-cuba-afp-analysis">The Korea Times</a> (Corée du Sud) et <a href="https://www.cnews.fr/monde/2026-12-27/22-avions-ravitailleurs-americains-deployes-pres-de-cuba-declarations-du-president">CNews</a> (droite) ; <a href="https://www.thenews.com.pk/latest/1429300-china-completes-us-trade-barrier-probes-without-findings-after-truce-extension">The News</a> (Pakistan) et <a href="https://leprivatebanker.com/2026/12/27/china-completes-two-trade-barrier-probes-into-the-u-s-but-withholds-the-findings-leaving-tariff-options-open/">The Private Banker</a> ; <a href="https://nosparlementaires.fr/actualites/budget-2027-conseil-constitutionnel-impot-retroactif-indemnites">NosParlementaires</a> (budgets).</li>
+    <li>Cote et Corbeille : <a href="https://www.bitcoin.com/price/bitcoin/">Bitcoin.com</a>, recoupé par <a href="https://thecompanychronicle.com/story/crypto-prices-today-december-27-2026">The Company Chronicle</a> (49 814 $ à 14 h 07) ; <a href="https://www.moneyvox.fr/bourse/actualites/111897/rallye-de-noel-pour-le-cac-40-le-journal-de-la-bourse-du-jeudi-24-decembre-2026">MoneyVox</a> (CAC 40) ; <a href="https://www.altcoinbuzz.io/iran-says-tankers-hit-mines-in-hormuz-no-one-else-confirms">Altcoin Buzz</a> (Golfe) ; Airbus, or, Brent et euro d'après nos éditions des 25, 26 et 27 décembre.</li>
+    <li>Demain : <a href="https://www.zonebourse.com/bourse/agenda/economique/">Zonebourse</a> (agenda économique) ; <a href="https://www.aljazeera.com/news/2026/12/27/why-sheikh-hasina-wants-to-return-to-bangladesh-despite-a-death-sentence">Al Jazeera</a> (Qatar) et <a href="https://www.outlookindia.com/international/another-date-another-route-sheikh-hasina-to-return-to-bangladesh-on-dec-28-via-benapole">Outlook</a> (Inde) ; <a href="https://top14.lnr.fr/feuille-de-match/2026-2027/j13/11909-toulouse-toulon">Ligue nationale de rugby</a> et <a href="https://dicodusport.fr/blog/la-chaine-tv-lheure-et-les-compositions-de-toulouse-toulon-top-14-2026-2027/">Dicodusport</a> ; réouverture des places d'après notre édition du matin.</li>
+    <li>Météo : <a href="https://www.sencrop.com/fr/meteo-agricole/grenade-31330">Sencrop</a>, <a href="https://www.neometeo.com/meteo-france/toulouse-31/aujourd-hui">Neometeo</a> ; vigilance de Météo-France, d'après <a href="https://www.cnews.fr/france/2026-12-27/vents-violents-voici-les-4-departements-places-en-vigilance-jaune-ce-lundi">CNews</a> (vent) et <a href="https://www.franceinfo.fr/environnement/meteo/alertes-meteo-et-vigilances/vigilance-jaune-avalanche-departs-spontanes-possibles-localement-dans-5-departements-ce-26-decembre-2026_8344964.html">franceinfo</a> (avalanches, article du 26).</li>
+  </ul>
+  <p>Les pages n'ont pu être ouvertes directement : les faits ont été établis d'après les extraits et résumés d'un moteur de recherche, recoupés autant que possible. Aucune lettre d'information des quotidiens du panel n'est parvenue depuis vingt-quatre heures ; <i>Le Figaro</i>, <i>Les Échos</i>, <i>L'Opinion</i>, <i>Le Monde</i>, <i>Libération</i>, <i>La Croix</i>, <i>Le JDD</i>, <i>L'Infiltré</i> et Ground News n'ont pu être consultés, ce qui limite l'équilibre des points de vue. Les explications sur les parrainages et sur l'emploi des armes livrées à l'Ukraine relèvent de connaissances générales. Rédigé par Claude, modèle d'Anthropic, le dimanche 27 décembre 2026, vers 18 h 48, heure de Paris.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
