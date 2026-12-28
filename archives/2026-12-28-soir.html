@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+/* Cote du soir : six valeurs */
+.meteo p+p{margin-top:4px}
+@media (min-width:761px){.cote{grid-template-columns:auto repeat(6,1fr)}}
+@media (min-width:561px) and (max-width:760px){.cote{grid-template-columns:repeat(3,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(4){border-right:0}}
+@media (max-width:560px){.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-child(4),.cote div.v:nth-child(5){border-bottom:1px solid var(--hair)}}
+</style>
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 46</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Lundi 28 décembre 2026</span><span>Les Saints Innocents</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 401,16</span><span class="d up">▲ 0,23 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">209,95 €</span><span class="d dn">▼ 0,12 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 593 $</span><span class="d dn">▼ 1,2 %</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">n. c.</span><span class="d">voir note</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">48 293 $</span><span class="d dn">▼ 2,6 %</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">1,0674 $</span><span class="d dn">▼ 0,2 %</span></div>
+  </div>
+  <p class="cote-note">Seul le CAC 40 est donné à la clôture (AFP, Euronext). Airbus : cours de séance à 15 h 18, la clôture n'ayant pu être relevée. Or : au comptant, autour de l'ouverture de New York ; écart calculé sur les 3 635,80 $ de jeudi. Bitcoin : 14 h 08, variation sur vingt-quatre heures. Euro : vers 16 heures, écart calculé sur le cours de référence de jeudi (1,0695 $). Brent : 90,87 $ en cours de séance selon Reuters, contre 90,80 $ jeudi, mais une autre dépêche signale ensuite un repli de plus d'un dollar ; nous n'avons pas de règlement sûr. Heures de Paris.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <span class="t" id="met">Le temps de demain à Grenade</span>
+  <p>Mardi frais et nuageux, avec quelques échappées de lumière. Cinq degrés au petit jour, onze ou douze au meilleur de l'après-midi. Temps sec selon toute probabilité ; une pluie faible n'est pas tout à fait exclue vers Toulouse.</p>
+  <p>Soleil : lever vers 8 h 28, coucher vers 17 h 25.</p>
+  <p class="vig">Prévision de Sencrop pour Grenade, recoupée avec celle de franceinfo pour Toulouse, seule à annoncer un peu de pluie. L'API Open-Meteo est demeurée injoignable ; soleil calculé pour la commune. Vigilance : aucune mesure visant la Haute-Garonne n'a été relevée pour demain, mais la carte officielle n'a pu être ouverte.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>Les États-Unis ont bombardé ce matin une installation militaire du port de La Havane ; Cuba rompt ses relations diplomatiques avec Washington.</li>
+    <li>M. Macron juge la frappe contraire au droit international, et les principaux candidats à sa succession la condamnent.</li>
+    <li>À Bauzemont, un corps, « très probablement » celui de la jeune Joy, a été retrouvé dans le canal.</li>
+    <li>Quatre morts en Ukraine et de nouvelles coupures à Kiev, tandis que M. Poutine recevait M. Fico au Kremlin.</li>
+    <li>L'Iran ferme la porte aux pourparlers directs tant que dureront les sanctions et le blocus naval.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">Dépêches d'Amérique · Cuba</div>
+  <h2>Washington bombarde le port de La Havane</h2>
+  <p class="decks"><span>Une frappe nocturne contre des drones et des missiles, selon M. Trump</span><span>Un blessé, d'après le président cubain</span><span>La Havane rompt et expulse les diplomates américains</span></p>
+  <div class="text">
+    <p>Ce que le Congrès redoutait ce matin encore est advenu. Vers 2 heures, heure locale, soit 8 heures à Paris, des explosions ont réveillé La Havane ; un journaliste de l'AFP en a compté six. L'aviation américaine visait une installation militaire et un chantier naval du quartier de Casa Blanca, où Washington situe un programme de drones et de missiles offensifs. M. Trump parle de trente-deux bombes guidées et d'un « succès total » ; CBS, citant des responsables, évoque quatre entrepôts touchés depuis l'extérieur de l'espace aérien cubain. Le président Miguel Díaz-Canel fait état d'un blessé et de dégâts, pour une attaque « limitée » mais injustifiée à ses yeux. Quelque six mille personnes habitent alentour. C'est, écrit <i>L'Express</i>, la première offensive américaine contre l'île depuis 1961.</p>
+    <p>Le ministre cubain des Affaires étrangères, M. Bruno Rodríguez, a annoncé la rupture des relations diplomatiques, naguère rétablies en 2015, et l'expulsion des diplomates américains ; il nie que son pays mette au point des armes offensives. La suite demeure indécise. Une dépêche de Reuters rapportait dans l'après-midi que M. Trump tenait ses objectifs pour atteints et ne croyait pas nécessaires d'autres opérations ; devant la presse, à Mar-a-Lago, il a pourtant décrit une « phase un » qui « n'est pas la fin ». Il se dit prêt à parler « pendant une courte période », sans fixer d'échéance. M. Rodríguez dément tout échange avant, pendant ou après les frappes.</p>
+  </div>
+  <div class="chiffres"><span>Bombes, selon M. Trump : <b>32</b></span><span>Entrepôts touchés, selon CBS : <b>4</b></span><span>Blessé, selon La Havane : <b>1</b></span></div>
+  <figure class="planche">
+    <svg viewBox="0 0 640 400" role="img" aria-label="Carte de la mer des Antilles : La Havane, la Floride et les Antilles françaises"><defs><pattern id="hachcu" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6" stroke="var(--gray)" stroke-width=".5"/></pattern></defs><rect width="640" height="400" fill="var(--paper)"/><rect width="640" height="400" fill="url(#hachcu)" opacity=".7"/><path d="M507.4,280.9L505.6,281.1L503.2,280L505.1,279.5L506.4,279.8ZM511.8,280.3L510.2,280.9L509.2,280.9L508.8,280.6L509.6,279.8ZM509.3,294.2L511.3,295.4L513.7,295.4L511.1,296.4L506.4,296.6L506.5,294.8ZM476.9,278L477.7,278.5L478.4,278.4L477.9,277.4L478.4,277.4L482.9,278L485.8,279.1L488.8,279.6L489,283.1L486.7,284.5L485.2,285.9L483.9,287.7L480.7,289.7L476.8,290.4L474.2,290.4L473.3,290.4L472.3,290L470.4,290.3L467.9,289.4L465.8,289.7L461.7,289.4L460.2,290.3L458.7,290.4L457.2,290.3L456,289.9L452.9,290L451.7,289.3L452.2,285.3L452.3,283.5L451.5,282L450.6,281.1L450,280L451.2,279.3L452.3,278.3L452.6,276.7L453.6,276.3L454.9,276.1L460.8,276.8L475.6,277.3L476.4,277.4ZM493.7,286.5L491.8,286.6L490.6,286.5L490.2,285.7L492.5,285L495,285.1L496.6,285.5L496.7,285.8ZM435.6,287.6L435.4,287.7L435.2,287.6L435.1,287.6L434.9,287.3L434.2,287L434.1,286.6L434.2,286.2L434.5,286.1L435.9,286.1L436,286.1L436.3,286.4L436.3,286.5L436.2,286.7L436,287.1L435.9,287.2L435.8,287.4L435.7,287.6ZM125.6,0L126.8,2.8L134.8,16.2L135.7,18L134.7,19.7L134.3,21.3L134.3,23.8L134.5,26.3L135.4,29.2L137.3,33.8L136.3,32.9L133.7,26.4L133.3,22.5L133.7,17L133.1,17.2L132.6,19L132.4,21L131.7,21.9L130.8,18.7L130.8,17.2L131.8,15.5L131.5,14.9L130,14.1L129.6,12.7L129.8,11.4L129,10.7L128.3,10.7L128.7,14L129.5,16L130.4,20.9L131.9,23.8L132.7,26.3L142.8,52.3L145.2,55.7L146,58L147,63L147.1,69.3L145.5,80.9L145.1,88.7L144.9,88.5L144.7,87.7L144.3,87.6L143,91.1L141,94.4L140.3,99.4L139.5,102L136.6,104.6L134.9,104.5L130.7,106.5L127.7,106L124.1,107.1L121.8,107L120.4,104.6L120.7,103.6L121.2,102.5L122.1,102.3L125.2,104.7L125.8,103.7L124.9,102.5L123.1,101.8L121.7,101L119.1,95.3L116.2,91.4L115.7,88.8L111,87.2L107.5,84.8L105.1,80.5L103.9,72.9L102.3,72L101.6,71.4L103.2,68.5L104.8,66.2L103.5,66.8L102.6,67.7L101.4,69.7L100.5,70.1L99.8,69.7L98.8,65.7L99.1,60.7L100.4,58.9L98.4,58.8L96.4,59.5L96.7,61.2L96.4,62.1L94.9,61.9L93.8,61.3L92.3,59.5L90.2,56.3L86,47.1L85.2,45.9L83.7,44.6L84.4,44.1L85.6,43.9L88.3,39.8L90.5,37.3L91.2,35.5L91.1,34.8L90.1,33.7L88.9,34.7L88.3,34.4L87,32.2L85.6,31.6L84.7,32.1L85.7,33.9L86.5,34.5L86.2,37.1L85.9,38L85,38.7L83.7,38.3L83.1,38.9L82.4,38.2L81.6,37.1L80.7,35.3L83,24.8L85,18L85.3,10.4L85.4,9.3L85.3,7.2L82.4,2.8L79.3,0L125.6,0ZM99.9,72.4L99,73L97.3,72.5L96.4,71.6L95.9,69.9L97.4,71.8L98,72.2ZM98.7,69.7L98.7,71.3L97.5,68.7L96.7,65.8L97.8,66.7ZM139,106.9L134.3,111.8L134.8,110.6L136.7,108L137.3,106.7L138.5,105.9L139.7,104.5L139.8,102.8L141.5,101.7L142,101.5ZM116.5,119.8L115.7,120.3L115.4,120.1L115.4,119.3L114.5,117.6L114.5,117.1L116.8,118.8L116.8,119.3ZM128.4,115.8L128,115.8L128.2,115.4L129.1,114.6L129.5,114.9L129.5,115.3ZM133,113.1L132.4,113.3L133.3,112.1L133.6,112.2ZM123.3,118L122.3,118.6L121.2,118.2L122.4,117.6L126.1,116.9L124.7,117.7ZM111,121.1L109.4,121.3L110.7,120.3L111.1,118.8L111.8,119.9L111.8,120.7ZM143.7,50.4L144.1,52.4L141.9,47.8L139.2,40.7L137.8,35.1L138.8,36.7L139.7,39.7ZM105.8,122.5L105.2,122.6L105.1,122.2L106.2,121.7L106.9,121.7L106.9,122.2ZM551.1,283.6L547.3,284.8L547.5,284.1L550.5,282.4L551.6,282.5ZM115.6,255.4L116.4,255.9L117.4,255.6L117.7,255L121.3,255.4L121.9,256.5L119.1,256.5L117.9,257.2L117.2,257.3L114.8,257.1L114.5,254.7L115.1,254.5ZM148.6,246.3L148.4,246.5L147.7,246.4L145.9,247.4L145.2,247.3L145.3,247L145.7,246.6L146.1,246.4L146.5,246.3L147.7,246.1L148.3,246L148.7,246.3ZM152.3,246.3L151.2,246.6L150.4,246.5L152.3,245.4L152.8,245.1L153.2,244.9L153.6,244.9L154.2,245.1L154.2,245.2ZM518.1,277.5L517.5,277.7L517,277.7L517,277.3L517.4,276.3L519.8,276.2ZM513.4,279.1L511.5,279.2L511,278.9L512,278.1L514,278L514.5,278.2ZM520.6,270.6L521,271.4L520.7,271.4L519.4,270.9L518.3,270.8L517.9,270.7L517.7,270.4L519.8,270.3ZM345.8,194.2L345.7,194.5L344.4,193.5L341.8,193.5L341.4,192.2L342.4,192L345.7,192.5L346.4,193.6ZM340.6,192.2L340.2,192.5L338.8,191.7L338.7,190.9L338.1,190.9L337.3,190.3L337.6,189.4L339.4,189.4L340.2,191.7ZM329.9,192L332.6,193.4L334.2,193.2L334.4,193.5L333.5,193.8L333.3,194.1L330.6,194.5L329.9,194.4L329.7,193.4ZM571.3,320.4L571.2,321.9L569.6,321.4L569.5,320.1L570.3,318.8L570.7,318.7ZM601,392.1L599.7,394.7L597.1,393.1L596.8,391.1L597.1,389.8L598.6,387.5L599.9,386L600.8,385.5L601.3,387.5ZM562.3,311L561.1,311.5L560.1,310.8L560.3,309L561.2,309L562.2,309.8ZM559.9,308L559.3,308.4L558.2,306.9L556.5,306.5L554.9,305.5L554.9,305.4L554.9,304.9L555.3,304.4L556,304L557.9,305.2L558.9,306.8L559.7,307.5ZM0,390.6L0.3,390.3L2.3,387.9L3.8,386.9L5,386.6L6.2,388.7L10.9,391.6L11.7,391.4L12.2,391.2L12.3,390.8L12.3,389.5L13.4,388.2L15.9,387.1L18.3,385.1L20.7,382.3L22.9,380.7L24.7,380.2L25.3,379.4L24.9,378.4L25,376.9L25.8,374.9L26.8,373.8L28.2,373.5L28.7,372.9L28.4,372L28.7,371L30,369.4L32.9,368L34.6,368.5L36,370.3L38,371.6L40.5,372.3L42.5,372L44,370.9L45.2,370.5L46.3,371L46.9,370.7L47,369.7L47.6,369.5L48.7,370L49.8,370.2L50.6,369.9L51,369.4L51.1,368.9L51.7,368.6L53.9,368.9L56.4,368.3L59.2,366.9L61,366.2L62,366.3L63,365.6L64.3,363.9L67.2,363.1L73.2,363.5L73.2,363.5L72.6,364.4L71.9,365L70.3,367.9L69.8,368.2L69.7,366L68.9,365.7L67.8,366.5L67.2,367.6L68.1,369.1L69,369.1L69.9,369.4L72.5,379.5L71.9,381.3L70.3,384L68.8,386.4L67.3,387.9L65.3,394.2L64.3,400L0,400ZM552.6,301.7L552,302.2L551.5,302.1L551.2,301.7L551.2,300.8L551.6,301.1L551.9,301.1L551.9,301.3ZM545.6,298.5L545.5,298.6L545.1,298.4L545.2,298L545.5,297.8L545.6,297.9L545.8,298.2ZM213,277.7L215.9,278.6L218.9,279.1L220.2,279.1L221.4,279.4L224.1,281.5L226.3,282.7L234.6,285.3L237.4,289.9L237.9,291.3L235.8,292.1L233.1,292.4L230.5,292.5L228.1,291.6L227.1,290.9L224.6,290.6L225.2,290L224.1,289.7L222.8,289.8L221.7,291.5L220.5,292.9L218.4,292.8L217.6,291.6L216.4,292.1L215.5,293L214.4,296.2L212.6,294.6L210.6,293.3L208.2,292.7L203.4,292.6L201,292.2L199.1,289.4L198.3,288.7L196.4,287.9L194.5,284.8L193.8,284.4L188.5,283.7L187.5,281.9L187.9,280.4L189.6,278.5L190.4,278L193.3,278L196,277.4L197.2,276.6L198.5,276.1L208.5,277.5L210.8,277.5ZM0,342.5L1.6,341.5L4.3,341L7.4,339.9L7,338.6L6.2,338.1L11,338.6L18.1,341.2L25.7,340.7L28.4,339.4L30.2,339L38,341.6L40,343.6L41.6,343.8L42.8,343.3L43.2,342.9L41.6,342.5L41,341.8L47.1,343.1L58.6,352.6L58.9,353.3L53.9,350.6L51.3,350.8L50.6,351.2L50.8,352.7L51,353.5L52.1,353.5L53,353.1L55,353.6L56.3,354.7L58,356.2L59,357.9L60,357.9L61,356.9L63,356.8L64.3,357.9L65.2,357.9L63.9,356.1L60.9,354.3L61.7,354.3L68.3,357.4L70.1,361.4L71.7,362.3L73.2,363.5L73.2,363.5L67.2,363.1L64.3,363.9L63,365.6L62,366.3L61,366.2L59.2,366.9L56.4,368.3L53.9,368.9L51.7,368.6L51.1,368.9L51,369.4L50.6,369.9L49.8,370.2L48.7,370L47.6,369.5L47,369.7L46.9,370.7L46.3,371L45.2,370.5L44,370.9L42.5,372L40.5,372.3L38,371.6L36,370.3L34.6,368.5L32.9,368L30,369.4L28.7,371L28.4,372L28.7,372.9L28.2,373.5L26.8,373.8L25.8,374.9L25,376.9L24.9,378.4L25.3,379.4L24.7,380.2L22.9,380.7L20.7,382.3L18.3,385.1L15.9,387.1L13.4,388.2L12.3,389.5L12.3,390.8L12.2,391.2L11.7,391.4L10.9,391.6L6.2,388.7L5,386.6L3.8,386.9L2.3,387.9L0.3,390.3L0,390.6L0,342.5ZM9,327.3L7.2,328.7L6.8,328.1L7.7,326.8L8.8,326L9.8,326.1L9.6,326.7ZM343,246.1L343.5,246.8L344.6,251.9L344.7,253.5L343.6,256L343.8,256.9L346.2,259.2L346.2,260L345.9,260.8L343.9,263L342.3,264.4L342.8,266.1L344.1,267.7L344.3,269.1L343.9,270.8L342,273L341,273.8L338.1,273.9L337.8,274.2L339.2,276.3L340.8,278.7L343.4,280.6L344,282.4L343.4,284L343.3,288.1L341.3,286.1L339.1,284.5L337.7,283.9L336.4,283.4L325.9,283.6L324.7,283.9L323.7,284.5L322.8,284.7L319.9,285.2L317,285.3L310.2,284L307.6,283.3L304.9,282.9L301.9,283L298.8,283.4L296.3,284.4L294.5,286.1L294.2,287.7L293.1,288.1L290.6,285.5L288.3,283.8L285.7,282.4L280.5,280.5L279.4,279.3L279,277.9L281.2,273.5L283.6,272.7L285,272.6L288,273.1L291,274.1L293.6,274.7L297.8,275L300.1,276.1L316,277.7L319,278.3L320.2,278.1L321.2,277.4L322.1,276.3L323.1,275.4L327.9,275.2L328.8,274.8L329.5,273.5L329.5,272.3L326.7,270.5L322.4,266.8L318.5,262.3L320.2,260.8L319.5,258.1L320.2,255.6L321.1,253.1L317.3,250.9L312.8,248.8L306.6,248.1L304.7,247.6L303.7,246L304.6,243.8L306.6,242.6L308.9,241.9L311.3,241.4L317,240.8L322.7,241.5L327.6,243.7L332.6,245.4L338.8,246L341.7,246.6ZM318.7,269.7L318.3,271.4L312.2,269.4L307.3,266.7L307.5,265.3L310.1,265L312.5,265.8L316,267.6ZM322,238L323,238.6L322.6,239.3L320.2,238.9L317.7,238.1L317,238.3L316.5,238.2L315,237.4L316.3,236.8L317.6,236.6L319,236.7ZM602.6,375.7L602.5,377.1L601.9,377.4L600.9,376.2L597.1,376.4L596.5,375.3L596.4,374.9L598.3,373.1L596.1,372.6L595.2,371.8L593.3,368.1L593.5,367L594.3,366.5L595.6,366.4L597.9,367.6L599.7,369.3L600.3,369.3L600.5,369.8L600.2,371L601.2,372L601.6,372.8ZM590.8,333L588,333.3L586.2,333.1L585.7,331.3L586.7,329.8L586,328L586.4,326.9L587.4,326.2L588.9,327.1L589.2,328.5L590.1,329.8L594.4,332.4ZM584.5,338.5L582.7,339.7L581.7,339.3L580.5,337.2L579.8,331.3L580.4,330.3L580.8,329.9L583.4,330.7L584.4,331.5L585.5,332L584.9,333.1L585.2,337.5ZM593.1,341.4L591.8,341.5L591.2,341.3L591,339.8L592.1,338.8L592.7,338.5L593.5,339.7L593.8,340.6ZM550.9,287.4L548.2,287.4L548.4,286.8L549.6,286.2L550.6,286.3L550.9,286.5ZM555.1,292.2L554.8,292.2L554.5,292L554.2,291.6L554.1,291.3L554.2,291L554.3,291.2L555.9,291.4L555.7,291.7L555.4,292ZM343.3,288.1L343.4,284L344,282.4L343.4,280.6L340.8,278.7L339.2,276.3L337.8,274.2L338.1,273.9L341,273.8L342,273L343.9,270.8L344.3,269.1L344.1,267.7L342.8,266.1L342.3,264.4L343.9,263L345.9,260.8L346.2,260L346.2,259.2L343.8,256.9L343.6,256L344.7,253.5L344.6,251.9L343.5,246.8L343,246.1L344,245.6L344.7,244.2L345.7,242.8L346.9,242.1L348.3,241.6L351,241.7L354.8,242.8L355.9,242.8L359.6,241.7L362.6,241.1L365.5,241.8L366.6,242.8L369,244.2L370.2,244.6L373.8,244.6L374.8,244.7L378,247.1L380.6,248.1L382.1,248.1L384.8,247.2L386.2,247.3L387.7,249.3L388.1,252.2L389.4,254.9L391.4,256.6L401.2,255.9L403.4,257.3L402.7,258.5L401.2,259.1L396.6,258.8L394.6,259L394.1,260.1L394.1,261.2L396.9,261.4L399.5,262L402.2,262.8L405.1,263.4L408.1,263.8L411.2,264.4L416.4,266.5L422,271.3L423.6,272.4L424.6,273.8L424.1,275.7L422,278.7L420.9,279.6L419.2,280.3L418.1,281.5L417,283.6L416.3,283.8L415.6,283.7L414.2,282.5L413.2,280.6L410.4,279L407.2,279.2L402.4,278.1L399.5,278.6L396.6,278.7L393.6,278.2L390.6,278L387.6,278.7L384.7,279.8L383.7,280.5L381.8,282.2L380.8,282.9L373.8,283.7L371.8,282.5L369.9,280.7L367.2,280.5L363.2,281.8L360.9,282.3L359.8,282.9L359.6,283.5L359.6,285.9L359,287.4L355.1,292.9L353,296.7L352.1,298L351.1,298.2L349.2,296L348,295.1L346.5,294.8L345.9,293.6L345.9,291.9L345.5,290.3L344.6,289ZM591.9,357.2L589.7,357.7L588.7,353.5L587.2,350.4L587.4,348.5L587.7,347.7L590.9,348.9L592,350.3L592.6,354.1ZM203.6,130.2L203.7,130.8L201.3,132.4L203,133.6L204.7,131.1L205.9,133.1L206.6,137L206.5,137.7L206.6,138.2L206.9,139L207,140.1L205.6,143.4L201,143.1L200.8,140.2L200.1,139.7L199,135.6L197.6,134.3L195.5,131L196.7,130.1L198.3,130.4L199.1,130L201.2,129.7L202.6,129.2ZM213.9,86.9L213.4,87.1L211.3,84.5L209.7,83.7L212.3,81.8L213.4,80.2L213.4,76.7L214,74.8L213.8,73.1L214.4,71.4L213.6,69.5L211.4,68L207.1,61.9L200.4,60.5L196.9,60.4L198.8,59.5L200.6,59.5L203.3,60.1L206.6,60.4L208.6,62.2L210.5,64.6L212.3,65.5L212.9,66.1L212.9,66.8L213.1,67.4L215.4,68.5L217.6,70.3L218.3,75.5L215.2,78L214.7,85.5ZM313.4,208.8L312.7,210.6L310.2,214.2L304.6,215.1L298.4,215.3L297.9,214.3L297.8,213.4L298.2,212.1L298.2,211.6L297.9,211L300.2,210.5L301.7,208.8L304,208.5L306.9,209.7L308.5,209.8L310.8,208.5L312.7,205.7L313.8,206ZM201.6,118.3L201.6,121.4L201.8,123.8L201.6,124.6L199,126.2L198.3,127.1L196,128L194.5,129.2L193.7,127.2L192.3,125.9L192.1,123.8L191,124.5L189.4,124.1L186.8,122.5L185.2,120.3L187.5,120L187.9,121.3L189.8,119.7L189.4,118.8L189,118.7L188.4,117L191.2,112.8L191.8,110L190.5,105.6L191.7,105.3L194.8,106.9L196.1,108.4L196.1,110.5L197.5,112.1L199.3,116ZM183.8,65L186.7,65.9L188.3,65.8L189.2,65.2L193.4,65.4L196.9,64.7L197.4,66L197.3,66.8L190,67.5L183.3,69.5L179.7,71L177.9,71.1L176.6,70.4L172.1,66.1L173.3,66.6L176.6,68.9L178.6,68.5L180.5,66.9L180.9,65.7L180.5,65.1L181.4,63.2ZM211,110.2L208.3,110.8L206.4,110.3L205.9,109.8L206.7,109.1L208.5,108.5L211.4,108.5L212.7,109.1L212.9,109.5ZM289,169.6L289.5,170.1L288,171.1L284.6,169.9L283.9,170L283.2,168.6L282.9,167.6L283.1,166.7L285.1,167.4L286.2,168.7ZM280.2,134.9L278.3,137.7L277.3,137.5L277.9,133.9L279.2,133.4L279.7,133.4ZM285.5,182.7L283.8,183.5L284.2,182.2L287.4,179.9L289.2,177.9L290.1,177.2L290.5,176.7L291.9,175.9L292.6,174.7L292.4,173.6L291,171.9L291,170.7L291.5,169.8L293.9,169.4L293.3,170.7L294.3,174.4L291,179L288.1,180.3ZM227.5,97.9L231.5,100.8L234.8,101.9L238.4,105.6L239.9,107L240.3,108.1L239.7,113.6L238.8,116.9L239,119.8L238.1,118.9L237.3,117L235.8,115.9L235.4,115.4L237.9,115.3L238.1,112.3L239.3,110L239.1,107.5L236.2,104.8L234.2,102.4L231.1,101.7L228.2,99.3L226.5,99L224.5,99.4L225.2,98L225.7,96.2L226.1,95.8ZM250.9,150.9L249.9,151.1L248.1,150.4L244,147.2L242,146.9L242.7,145.2L244.2,145.8L247.5,148.5L248.8,149.9ZM270.5,165.2L270.3,165.9L267.3,160.8L263.6,159.5L261.3,158.2L261.8,157.6L263.3,157.3L263.6,155.6L263,153.9L260.9,150.3L259.8,147.8L259.3,147.3L259.2,145.3L261.5,148.4L262.5,151.2L264.1,153.9L265.2,158.6L268.2,160.3L270.3,162.5ZM259.4,131.5L259.5,132.8L257.9,132.5L255.5,133L254.8,133L255.3,132.1L256.9,130.9L257,129.7L254.9,128.1L252.6,123.9L251.5,122.9L251,121.3L249,119.6L249.5,118.7L249.8,118.5L251.2,118.9L254.2,125L254.3,125.5ZM313.1,177.2L314.6,177.6L315.4,177.5L318.1,178.3L319.7,179.4L320.1,179.8L319.2,180.7L316.7,179L314.5,178.7L311.4,178.8L310.2,178.4L311.1,176.5ZM316,200.8L312.9,202L312.6,200.6L314.2,199.4ZM581.6,313L580.8,314L578.1,313.6L577.6,312.4L577.5,311.5L579.2,309.8L581,310.5L581.8,311.4L582.3,311.5L582.3,312.3L582.1,312.8ZM580.9,299.7L580.5,300.4L578.6,299.2L578,297L578.1,296.5L578.3,296.2L579.1,296.7L580.1,296.8L580.8,297.6ZM548.2,287.4L550.9,287.4L550.8,288L550.6,288.7L549,288.1L548.2,287.5Z" fill="var(--paper)" stroke="var(--ink)" stroke-width=".8"/><path d="M104.6,158.3L110.8,159.5L115.8,159.2L118.2,158.5L118,159.2L120.2,161L121,161.1L124.3,160.2L132.7,159.9L133.6,160.3L135.1,162.1L137.2,163.2L139.5,164L141.8,164.2L144.2,163.8L146.4,164L149.1,165.7L150,165.9L152.3,165.4L151.7,167L155.8,169.2L158.8,173.4L161,175.1L163.4,176.7L165.3,177.8L167.5,178.2L174.2,178L175.7,178.2L177.2,178.8L178.5,179L179.2,178.8L192.1,185.4L196.2,188.9L198.8,190.7L204.2,193.3L206.3,193.9L207.5,193.6L207.2,193L205.7,191.5L205.4,191L207.5,191.5L211.2,194.5L212.2,195.5L214,196.5L215.8,197.3L214.9,198.4L213.5,198.6L210.6,198.1L212.9,200L213.3,201.4L214.3,201.5L215.9,199.9L216.9,198.7L221,202L223.1,203.5L222.6,204.4L222.4,205.2L224.8,204.5L225.7,204.5L226.6,205L227.6,206.4L229.8,206.8L232.1,206.7L236.8,207.9L241.2,210.3L245.4,210.8L249.6,210.9L251.6,212.1L252.5,213.8L251.5,215L250.9,216.2L252.5,217.8L249.1,218.4L248.6,219.4L248.8,220.4L249.5,220.9L251.4,220.4L254.3,220.9L258.6,221.2L261.6,220.9L267.7,222L269.4,222.5L273,224.5L274.6,225.8L278.2,229.3L281.2,230.6L283.9,231L284.8,230.7L285.7,231.1L286.4,231.6L287.1,233.1L286.7,234.7L285.2,236L284.4,237L280.6,237.1L275.3,237.5L270.2,238.9L267.7,240L266.5,240.8L263.9,241.4L263.7,240.9L263.7,240.1L263,238.8L262.4,240L261.4,240.9L259.8,241.7L253.6,241.7L251.1,240.7L248.5,240L239.2,239.2L236.9,239.3L230.7,240.1L224.5,240.5L221.8,241L219.3,241.7L214.2,241.7L208.2,242.4L202.3,242.6L206.1,236.9L214.2,231.4L215.7,230.2L216.8,228.7L217,227.5L216.7,226.5L214.7,224.8L214.4,223.5L213.8,222.7L211,222L208.2,221.5L205.2,221.5L198.9,220.9L195.6,220.9L192.8,219.7L188.1,215.5L185.9,214.3L184.8,213.4L183.9,212.3L182.8,206.1L181.9,203.1L180.4,200.6L178.3,198.6L176,197.9L167.4,199.6L165.3,199.4L163.4,198.8L150.2,194.8L144.8,192.5L142.6,191.4L140.7,189.9L138.8,187.3L136.6,185L136.6,185.9L136.3,186.6L125.3,186.8L123.6,186.3L122.5,185.7L121.6,184.7L121,182.9L120,181.3L119.7,183L119.1,184.5L117.7,185.4L116,185.5L113.9,183.5L105.1,183L104.3,182.7L101.4,180.7L98.8,178.2L101.3,177.4L106.4,176.2L107.5,175.4L108.2,174.5L107.8,173L106.8,172L105.7,171.3L104.6,170.9L103,170.8L83.2,170.5L82.1,171.3L80.3,172.9L76.8,175L74.4,177.2L73.6,178.3L72.5,179.1L70.1,180.4L68,182.5L65.5,183.4L64.1,182.8L62.7,182.8L61.8,183.4L60.7,183.6L55.6,183.8L54.9,184.3L54.2,185.8L53.3,188.7L52.6,189.6L50,190L47.6,190.8L42.7,193.5L41.4,193.9L41.6,191.9L41.4,190L40,189.9L38.4,190.2L37.1,190.8L34.7,192.2L33.5,192.6L32.3,191.8L32.5,190.9L40.6,187.4L41.6,187.1L43,187.4L44.5,187.3L45.6,186.3L44.2,181.6L44.7,178.5L46.6,176L50.4,172.3L52.2,171.1L70.9,163.3L72.8,162.9L84.9,161.4L86.8,160.8L92.4,158.6L98.3,157.6ZM203.4,189.4L202.4,190.2L201.3,189L200.7,189L199.7,188.5L197.9,187.2L197.5,185.9L198.9,185.8L200.9,186.1L204.2,186.8L203.9,188.3ZM194.9,180.9L194.4,181.3L193.1,180.3L191.3,179.9L190.2,178.5L189.1,177.9L189,177.4L190.8,177L191.9,177.1L193.3,178.3L194.1,180.3ZM180.6,174L183.8,174.6L184.9,174.2L186.1,174.1L187.2,174.4L188.8,176.5L187.4,176.8L186.3,176.8L185.5,176.4L182.6,176.3L180.6,175.7L179.6,175.1L179.1,174.5ZM198.4,184.9L197.6,185L195.3,183.9L194.5,183L195.4,181.8L195.5,180.5L195.9,180.5L196.2,182L198.1,182.7L198.2,183L199.3,184.4ZM87.4,199.1L85.2,200.5L80.5,202.4L77.9,202.4L75.4,201.7L73.7,200.1L72.6,198.6L72.7,197.8L74.3,199.1L75.7,199.7L76.8,199.3L77.7,198.6L75,193.5L75.2,192.4L77.2,189.7L82.8,190.5L83.7,191L84.6,192.8L85.8,194.1L87.2,197.8ZM163.5,171.2L163.6,171.8L159.4,170L157.6,168L157,167.5L158.1,167.5L162.8,170.7Z" fill="var(--hair)" stroke="var(--ink)" stroke-width="1"/><text class="country" x="133.9" y="223.8" text-anchor="middle">CUBA</text><text class="sea" x="349.6" y="348.6" text-anchor="middle">Mer des Antilles</text><text class="sea" x="432.6" y="123.7" text-anchor="middle">Océan Atlantique</text><text class="small" x="110.2" y="39.2" text-anchor="middle">FLORIDE</text><circle cx="92.2" cy="158.9" r="4.5" fill="var(--red)"/><text class="place" paint-order="stroke" stroke="var(--paper)" stroke-width="3" x="85.2" y="152.9" text-anchor="end" font-weight="700">La Havane</text><circle cx="143.6" cy="90.4" r="3" fill="var(--ink)"/><text class="place" paint-order="stroke" stroke="var(--paper)" stroke-width="3" x="136.6" y="95.4" text-anchor="end">Miami</text><circle cx="147.2" cy="66.4" r="3" fill="var(--ink)"/><text class="place" paint-order="stroke" stroke="var(--paper)" stroke-width="3" x="140.2" y="70.4" text-anchor="end">Mar-a-Lago</text><circle cx="263.6" cy="240.7" r="3" fill="var(--ink)"/><text class="place" paint-order="stroke" stroke="var(--paper)" stroke-width="3" x="263.6" y="257.7" text-anchor="middle">Guantánamo (base américaine)</text><circle cx="386.9" cy="277.4" r="3" fill="var(--ink)"/><text class="place" paint-order="stroke" stroke="var(--paper)" stroke-width="3" x="386.9" y="294.4" text-anchor="middle">Saint-Domingue</text><circle cx="585.5" cy="333.8" r="3" fill="var(--ink)"/><text class="place" paint-order="stroke" stroke="var(--paper)" stroke-width="3" x="576.5" y="337.8" text-anchor="end">Guadeloupe (Fr.)</text><circle cx="598.6" cy="371.9" r="3" fill="var(--ink)"/><text class="place" paint-order="stroke" stroke="var(--paper)" stroke-width="3" x="589.6" y="375.9" text-anchor="end">Martinique (Fr.)</text><circle cx="549.5" cy="287.4" r="3" fill="var(--ink)"/><text class="place" paint-order="stroke" stroke="var(--paper)" stroke-width="3" x="553.5" y="279.4" text-anchor="middle">St-Martin (Fr.)</text><g class="scale"><path d="M230 374H340.1" stroke="var(--ink)" stroke-width="2"/><path d="M230 370V378M340.1 370V378" stroke="var(--ink)"/><text x="230" y="366" text-anchor="middle">0</text><text x="340.1" y="366" text-anchor="middle">500 km</text></g><rect x=".5" y=".5" width="639" height="399" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg>
+    <figcaption><b>Planche.</b> La Havane est à quelque 365 kilomètres de Miami à vol d'oiseau. La Guadeloupe et la Martinique, dont plusieurs responsables français invoquent la sécurité, en sont éloignées de 2 300 à 2 450 kilomètres.</figcaption>
+  </figure>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Qu'en dit le Congrès américain ?</summary><div class="ans">
+      <p>Il est partagé, y compris chez les républicains. M. Hakeem Jeffries, futur président démocrate de la Chambre, relève qu'aucune preuve justifiant une frappe n'a été présentée. Le sénateur républicain Mike Lee demande pourquoi nulle autorisation n'a été sollicitée ; son collègue de la Chambre Thomas Massie juge l'opération injustifiée, tandis que d'autres élus de leur parti y applaudissent.</p>
+      <p>L'information préalable des chefs parlementaires fait elle-même débat : l'administration assure les avoir prévenus ; le sénateur démocrate Chuck Schumer dit ne pas l'avoir été, selon les médias américains.</p>
+    </div></details>
+    <details><summary>Que peut faire le Conseil de sécurité ?</summary><div class="ans">
+      <p>Cuba, la Russie et la Chine ont demandé une réunion d'urgence. Quatre diplomates cités par Reuters la jugeaient probable mardi, sous réserve de confirmation. Le secrétaire général sortant, M. António Guterres, a condamné les frappes. Les États-Unis disposant du droit de veto, une résolution qui les blâmerait n'aurait guère de chance d'aboutir ; aussi La Havane saisit-elle également l'Assemblée générale, où nul veto ne s'exerce, mais dont les résolutions ne sont pas contraignantes.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">La Politique · Paris</div>
+  <h2>À Paris, une réprobation presque sans fausse note</h2>
+  <p class="decks"><span>M. Macron dénonce une violation du droit international</span><span>De LFI au RN, les candidats condamnent</span><span>L'inquiétude pour les Antilles françaises</span></p>
+  <div class="text">
+    <p>La frappe a réveillé une classe politique assoupie par les fêtes. Sur X, M. Emmanuel Macron a déploré une action « menée en violation du droit international », estimant que l'ingérence militaire ne produit jamais le changement que seuls les peuples peuvent mener. Le Quai d'Orsay a exprimé, à la mi-journée, sa « grave préoccupation » et appelé à la désescalade, à la retenue et au dialogue. La ministre déléguée Éléonore Caroit a invité à soutenir la population cubaine.</p>
+    <p>Fait peu commun à quinze semaines du premier tour, les candidats se rejoignent, relèvent franceinfo et LCP. À gauche, M. Jean-Luc Mélenchon parle d'un « crime » et veut que l'on soutienne la résistance cubaine ; M. Raphaël Glucksmann presse le gouvernement et l'Union européenne de condamner l'attaque. Au centre droit, M. Édouard Philippe la réprouve sans ambiguïté, selon LCP ; M. Dominique de Villepin y voit l'agression d'un pays souverain. Mme Marine Le Pen demande à la France de condamner « sans attendre » et de veiller à la sécurité de ses territoires des Caraïbes. Les accents diffèrent donc davantage que le jugement. Nous n'avons pas trouvé de déclaration de M. Bruno Retailleau.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Et ailleurs dans le monde ?</summary><div class="ans">
+      <p>L'Allemagne dénonce elle aussi une violation du droit international. Le Kremlin parle d'une agression non provoquée ; Pékin condamne « fermement ». Au Mexique, Mme Claudia Sheinbaum réclame le respect de la souveraineté cubaine ; le Canada appelle à la retenue. À rebours, le président colombien, M. Abelardo de la Espriella, soutient la détermination de M. Trump, et l'Argentine ferait de même. À Miami, des partisans de la frappe se sont rassemblés dans le quartier de Little Havana.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">La Lorraine · Bauzemont</div>
+  <h2>Un corps retrouvé dans le canal</h2>
+  <p class="decks"><span>« Très probablement » celui de Joy Valentin, selon le parquet de Nancy</span><span>L'autopsie aura lieu mardi matin</span></p>
+  <div class="text">
+    <p>Les recherches ont pris ce matin un tour funeste en Meurthe-et-Moselle. Vers 9 h 30, un drone de la gendarmerie a repéré un corps dans le canal de la Marne au Rhin, dont on abaissait les eaux depuis la veille ; les plongeurs l'ont sorti environ une heure plus tard. Lors d'une conférence de presse, le procureur adjoint de Nancy, M. Amaury Lacôte, a estimé qu'il s'agissait « très probablement » de l'adolescente de quinze ans, disparue dans la nuit du 23 au 24 décembre.</p>
+    <p>L'identification formelle reste à venir. Une autopsie doit être pratiquée mardi matin à l'institut médico-légal de Nancy, afin d'établir les causes de la mort. L'accident demeure, pour le magistrat, l'hypothèse la plus vraisemblable. La trottinette électrique et le téléphone de la jeune fille avaient été repêchés auparavant dans ce même canal, près du domicile familial.</p>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Le Front de l'Est · Suite</div>
+  <h2>Quatre morts en Ukraine, un visiteur au Kremlin</h2>
+  <p class="decks"><span>Trois victimes dans une maison de Zaporijjia</span><span>Kiev de nouveau privée de courant</span><span>M. Fico reçu par M. Poutine, au grand dam de son opposition</span></p>
+  <div class="text">
+    <p>La nuit a derechef été meurtrière. Trois personnes ont péri dans une maison de Zaporijjia, une quatrième dans la région de Jytomyr, où un ouvrage de transport était visé, annoncent les autorités régionales ; de nouvelles coupures de courant ont touché la capitale. L'état-major ukrainien précise désormais sa crainte d'une salve avant la trêve : jusqu'à soixante-dix missiles, dit-il. Moscou affirme de son côté avoir abattu 198 drones ukrainiens et déplore neuf blessés à Rostov-sur-le-Don et à Nevinnomyssk.</p>
+    <p>Le voyage du Premier ministre slovaque est, lui, confirmé. M. Vladimir Poutine a reçu M. Robert Fico au Kremlin pour un entretien informel, non annoncé, consacré à l'Ukraine et à l'énergie ; c'est leur cinquième rencontre depuis février 2022. M. Fico y a critiqué les sanctions européennes. À Bratislava, le chef de l'opposition, M. Michal Šimečka, lui dénie tout mandat. M. Zelensky s'est entretenu avec le président finlandais, M. Alexander Stubb, du missile de croisière abattu le 23 décembre au-dessus de la Finlande.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Quand la prochaine trêve doit-elle commencer ?</summary><div class="ans">
+      <p>Du 31 décembre au 2 janvier. C'est la deuxième des trois pauses convenues avec Washington, pour le Noël d'Occident, le Nouvel An et le Noël orthodoxe, selon le porte-parole du Kremlin, M. Dmitri Peskov. Moscou refuse de les prolonger, malgré les appels de Kiev et des Européens. Lors de la première, chaque camp avait accusé l'autre de nombreuses violations.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Le Golfe · Suite</div>
+  <h2>Téhéran écarte les pourparlers directs</h2>
+  <p class="decks"><span>Pas de pourparlers avant la levée des sanctions et du blocus</span><span>« Ce n'est pas une lettre, mais un message »</span></p>
+  <div class="text">
+    <p>La proposition de M. Vance n'est plus sans réponse. Le porte-parole des Affaires étrangères iraniennes, M. Esmaïl Baghaï, a déclaré ce lundi que son pays ne négocierait pas avec Washington tant que les sanctions et le blocus naval ne seraient pas levés. Il conteste jusqu'au mot de lettre et range la démarche américaine dans la guerre psychologique.</p>
+    <p>Téhéran exige aussi l'arrêt des combats sur tous les fronts et la restitution de ses avoirs gelés ; sa propre offre écrite, assure M. Baghaï, tient toujours. Le message américain du 5 décembre écartait, pour sa part, tout allègement préalable et tout recours à des médiateurs. Les deux positions paraissent, partant, inconciliables en l'état, chaque capitale attendant de l'autre le premier geste.</p>
+  </div>
+</article>
+
+<!-- 6 -->
+<article>
+  <div class="rubric">Le Bengale · Suite</div>
+  <h2>Mme Hasina refoulée aux portes de son pays</h2>
+  <p class="decks"><span>Quatre-vingt-dix minutes d'attente devant une grille close</span><span>Elle promet de réessayer le mois prochain</span></p>
+  <div class="text">
+    <p>Le retour annoncé a tourné court. Déposée ce matin par un hélicoptère des gardes-frontières indiens à Petrapole, face au poste bangladais de Benapole, l'ancienne Première ministre Sheikh Hasina, soixante-dix-neuf ans, a patienté près d'une heure et demie avant de rebrousser chemin. Elle accuse les autorités de Dacca d'avoir verrouillé les grilles.</p>
+    <p>Condamnée à mort par contumace pour la répression du soulèvement de 2024, elle encourait une arrestation immédiate. Plus de 1 500 agents avaient été déployés du côté bangladais, où des partisans du gouvernement ont fait éclater trois engins artisanaux, selon un témoin cité par Reuters. Dacca réclame toujours son extradition à l'Inde.</p>
+  </div>
+</article>
+
+<section class="breves" aria-label="Brèves">
+  <ul>
+    <li><b>Rugby.</b> Sous la pluie, le Stade toulousain a dominé Toulon dimanche soir, 31 à 6, avec le bonus offensif et deux doublés, de MM. Julien Marchand et Célian Pouzelgues. Il revient à trois points de Pau, en tête du Top 14.</li>
+    <li><b>Voyageurs.</b> Les équipages d'easyJet basés à Lisbonne et à Porto feront grève du 30 décembre au 3 janvier : 175 des 293 vols prévus sont déjà annulés, selon <i>Air Journal</i>.</li>
+    <li><b>Budgets.</b> Aucune décision du Conseil constitutionnel n'avait été relevée ce lundi soir.</li>
+  </ul>
+</section>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Sept hausses de suite, malgré tout</h2>
+  <div class="text">
+    <p>Paris n'a pas cillé. Le CAC 40 gagne 0,23 %, à 8 401,16 points, et signe sa septième hausse consécutive, dans des échanges raréfiés par les fêtes. Thales mène la marche (+ 1,10 %, à 286,20 euros), les valeurs de défense étant portées par le regain de tension ; STMicroelectronics cédait près de 2 % en séance, un projet de loi américain menaçant de durcir les restrictions sur les puces destinées à la Chine. Francfort avance de 0,52 % et l'Euro Stoxx 50 de 0,44 %. Wall Street a ouvert en repli : – 0,16 % pour le Dow Jones, – 0,62 % pour le Nasdaq, lesté par la technologie, tandis que les croisiéristes reculaient nettement, Norwegian de plus de 5 %. Le pétrole a bondi d'un dollar à l'annonce des frappes, puis a rendu ce gain : Cuba importe du brut et n'en exporte guère, observent les analystes. Le dollar a servi de refuge, au détriment de l'or. L'emprunt français à dix ans rapporte 4,71 %, contre 3,25 % pour l'allemand.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain, mardi 29 décembre</h2>
+  <ul>
+    <li><b>0 h – 6 h · Vent.</b> Vigilance jaune dans le Vaucluse et les Bouches-du-Rhône.</li>
+    <li><b>Matin · Nancy.</b> Autopsie du corps retrouvé à Bauzemont.</li>
+    <li><b>14 h 13 · Paris.</b> Fin du compte à rebours des pirates d'Anubis, qui menacent de publier les fichiers du cabinet Darrois.</li>
+    <li><b>15 h · États-Unis.</b> Prix des logements en octobre (indice Case-Shiller).</li>
+    <li><b>16 h · États-Unis.</b> Confiance des consommateurs en décembre, date restant à confirmer par le Conference Board.</li>
+    <li><b>New York.</b> Réunion probable du Conseil de sécurité sur Cuba.</li>
+    <li><b>Cayenne.</b> M. Teddy Riner poursuit en Guyane sa tournée de candidat.</li>
+    <li><b>21 h 15 · Football.</b> Everton reçoit Manchester City, sur Canal+.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>Cuba : <a href="https://www.cbsnews.com/news/cuba-us-military-strikes/">CBS News</a>, <a href="https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709">NBC News</a>, <a href="https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908">ABC News</a> et <a href="https://www.axios.com/2026/12/28/trump-cuba-strikes-congress-reactions">Axios</a> (États-Unis, centre et centre-gauche), <a href="https://newsmax.com/world/globaltalk/donald-trump-cuba-strikes/2026/12/28/id/1280874">Newsmax</a> (États-Unis, droite), <a href="https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba">Al Jazeera</a> (Qatar), AP via <a href="https://www.local10.com/news/world/2026/12/28/awoken-by-the-sounds-of-explosions-cubans-fear-what-will-come-next-after-us-attack-on-havana/">Local 10</a>, AFP via <a href="https://www.revueconflits.com/attaque-a-cuba-fil-dactualite/">Conflits</a> (droite), Reuters via <a href="https://boursorama.com/actualite-economique/actualites/cuba-donald-trump-dit-ne-pas-penser-que-d-autres-operations-seront-necessaires-69651e700bbd5c27eb71237b9b195350">Boursorama</a>, <a href="https://www.france24.com/en/americas/20261228-seen-and-heard-in-havana-after-us-strikes-on-cuba">France 24</a> (service public), <a href="https://www.20min.ch/fr/story/frappes-us-a-cuba-cuba-rompt-ses-relations-diplomatiques-avec-les-etats-unis-103692581">20 minutes</a> (Suisse), <a href="https://fr.investing.com/news/economy-news/cuba-rompt-ses-relations-diplomatiques-avec-les-etatsunis-apres-des-frappes-a-la-havane-3746681">Investing.com</a>, <a href="https://ianslive.in/trump-says-cuba-strikes-only-first-phase--20261228215403">IANS</a> (Inde). Conseil de sécurité : Reuters via <a href="https://www.yahoo.com/news/us/articles/cuba-calls-emergency-meeting-un-165323732.html">Yahoo</a>, <a href="https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC">Il Sole 24 Ore</a> (Italie, économique), <a href="https://www.cbc.ca/news/world/livestory/trump-speaks-us-precision-strike-on-cuba-9.7475609">CBC</a> (Canada, service public).</li>
+    <li>Réactions : <a href="https://www.franceinfo.fr/monde/cuba/il-est-urgent-que-la-france-et-ses-allies-europeens-se-desolidarisent-apres-les-frappes-americaines-sur-cuba-les-condamnations-unanimes-des-candidats-a-la-presidentielle_8346893.html">franceinfo</a> et <a href="https://lcp.fr/actualites/frappe-unilaterale-folie-meurtriere-crime-la-classe-politique-francaise-condamne-l">LCP</a> (service public), <a href="https://www.lejdd.fr/politique/de-glucksmann-a-lfi-la-gauche-condamne-les-frappes-americaines-sur-cuba-192399">Le JDD</a> (droite), <a href="https://actu.orange.fr/politique/cuba-la-classe-politique-francaise-s-insurge-apres-les-frappes-americaines-l-express-via-6medias-CNT000002ujrb0.html">L'Express via Orange</a> (centre), <a href="https://fr.euronews.com/2026/12/28/glucksmann-bompard-loiseau-premieres-reactions-francaises-a-la-frappe-americaine-sur-cuba">Euronews</a>, <a href="https://www.lalibre.be/international/europe/elections-france/2026/12/28/lattaque-americaine-a-cuba-fait-reagir-les-candidats-a-la-presidentielle-en-france-MTJDY6V7WVA77FPO4W4J7IABK4/">La Libre</a> (Belgique, centre), <a href="https://fr.hespress.com/502094-la-classe-politique-francaise-unanime-a-condamner-les-frappes-us-sur-cuba.html">Hespress</a> (Maroc), Reuters via <a href="https://www.boursorama.com/actualite-economique/actualites/cuba-la-france-exprime-sa-grave-preoccupation-a-la-suite-des-frappes-americaines-annonce-le-quai-d-orsay-6e6bcd3a6677b2963d80b5fa62b9eb3f">Boursorama</a> et <a href="https://www.boursorama.com/actualite-economique/actualites/principales-reactions-aux-frappes-americaines-sur-cuba-fc98fa8f0e81db2ae1b5a26e6f0ce87e">son relevé international</a>, <a href="https://ouest-france.fr/monde/cuba/direct-cuba-l-attaque-des-etats-unis-viole-le-droit-international-denonce-la-havane-4f47cd63-bd03-408e-85f4-d30fe2173a68">Ouest-France</a> (centre), <a href="https://www.seneweb.com/fr/news/International/le-monde-entier-condamne-les-frappes-de-trump-sur-cuba_n_999007638.html">Seneweb</a> (Sénégal).</li>
+    <li>Bauzemont : <a href="https://franceinfo.fr/faits-divers/disparition-de-joy-valentin-en-meurthe-et-moselle/direct-disparition-de-joy-valentin-le-corps-repeche-est-tres-probablement-celui-de-l-adolescente-selon-le-procureur-adjoint-de-nancy-l-autopsie-realisee-mardi_8347175.html">franceinfo</a> et <a href="https://www.ici.fr/grand-est/meurthe-et-moselle-54/bauzemont/le-corps-repeche-est-tres-probablement-celui-de-joy-selon-le-procureur-de-nancy-1337546">ICI</a> (service public), AFP via <a href="https://www.france24.com/fr/info-en-continu/20261228-disparition-de-joy-les-plongeurs-reprennent-leurs-recherches">France 24</a>.</li>
+    <li>Ukraine et Russie : AP via <a href="https://www.washingtontimes.com/news/2026/dec/28/russian-strikes-ukraine-kill-four-bring-new-blackouts-ahead-planned/">The Washington Times</a> (États-Unis, conservateur), <a href="https://www.euronews.com/2026/12/28/russian-overnight-strikes-kill-at-least-four-in-ukraine-and-trigger-blackout-in-kyiv">Euronews</a> ; ministère russe de la Défense, cité par l'AP. M. Fico : <a href="http://en.kremlin.ru/events/president/news/79712">Kremlin</a> (Russie, source officielle), Reuters via <a href="https://www.yahoo.com/news/world/articles/slovak-pm-fico-putin-discuss-100431643.html">Yahoo</a>, <a href="https://meduza.io/en/news/2026/12/28/putin-hosts-slovak-prime-minister-robert-fico-at-kremlin-during-his-second-visit-to-russia-this-year">Meduza</a> (Russie, indépendant en exil), <a href="https://www.pravda.com.ua/eng/news/2026/12/28/8069711/">Ukraïnska Pravda</a> (Ukraine). Finlande : <a href="https://english.nv.ua/nation/zelenskyy-stubb-discuss-russian-missile-downed-over-finland-50671407.html">NV</a> (Ukraine). Trêves : <a href="https://swissinfo.ch/fre/ukraine:-la-tr%C3%AAve-de-no%C3%ABl-touche-%C3%A0-sa-fin-sur-fond-d'accusations/92596268">Swissinfo</a> (Suisse, service public).</li>
+    <li>Iran : Reuters via <a href="https://ca.news.yahoo.com/iran-says-no-talks-us-102211908.html">Yahoo</a> et <a href="https://gcaptain.com/iran-says-no-talks-with-washington-until-naval-blockade-ends/">gCaptain</a> (États-Unis, maritime), <a href="https://www.dailysabah.com/world/mid-east/iran-cites-sanctions-blockade-to-dim-prospects-of-direct-us-talks">Daily Sabah</a> (Turquie, progouvernemental), <a href="https://www.turkiyetoday.com/region/vance-bessent-letter-urged-iran-to-direct-talks-within-days-3235408">Türkiye Today</a> (Turquie).</li>
+    <li>Bangladesh : <a href="https://www.deccanherald.com/world/asia/sheikh-hasina-denied-entry-into-bangladesh-vows-to-try-again-and-again-to-return-home-4269748">Deccan Herald</a> et <a href="https://m.thewire.in/article/south-asia/sheikh-hasina-arrives-at-bangladesh-border-turns-back-says-she-wasnt-allowed-to-enter">The Wire</a> (Inde), <a href="https://www.nbcnews.com/world/asia/bangladesh-sheikh-hasina-attempting-return-exile-india-rcna616706">NBC News</a> (États-Unis, avec Reuters).</li>
+    <li>Brèves : <a href="https://www.sudradio.fr/sport-rugby/rugby/top-14-toulouse-balaye-toulon-et-saccroche-derriere-pau">Sud Radio</a> (droite) et <a href="https://www.toulouseblog.fr/stade-toulousain-rc-toulon-31-6-bonus-offensif-classement-top-14-2026/">ToulouseBlog</a> ; <a href="https://www.air-journal.fr/2026-12-26-greves-au-portugal-175-vols-easyjet-deja-supprimes-pour-le-nouvel-an-ryanair-touchee-des-le-27-decembre-5285243.html">Air Journal</a>.</li>
+    <li>Cote et Corbeille : AFP via <a href="https://www.boursorama.com/bourse/actualites/la-bourse-de-paris-termine-en-legere-hausse-1f99f6ae157e60fb633d67ba09249daa">Boursorama</a>, <a href="https://live.euronext.com/fr/product/indices/FR0003500008-XPAR">Euronext</a> et <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-faisant-fi-de-l-offensive-americaine-sur-cuba-et-des-craintes-sur-les-semi-conducteurs-le-cac-40-enchaine-une-septieme-hausse-consecutive-1176309.html">BFM Bourse</a> (CAC 40) ; Reuters via <a href="https://www.boursorama.com/bourse/actualites/l-europe-finit-en-petite-hausse-laisse-de-cote-les-puces-et-cuba-23468c187b3c7e72fc95225cba6bbe3a">Boursorama</a> (Europe, taux) et <a href="https://www.investing.com/news/stock-market-news/wall-st-opens-lower-as-china-chips-bill-cuba-strikes-weigh-5104739">Investing.com</a> (Wall Street) ; <a href="https://bourse.fortuneo.fr/actions/cours-airbus-AIR-NL0000235190-23">Fortuneo</a> et <a href="https://www.zonebourse.com/cours/action/AIRBUS-SE-4637/">Zonebourse</a> (Airbus) ; <a href="https://finance.yahoo.com/markets/commodities/articles/gold-prices-today-investors-know-143949556.html">Yahoo Finance</a> (or) ; <a href="https://thecompanychronicle.com/story/crypto-prices-today-december-28-2026">The Company Chronicle</a> (bitcoin) ; <a href="https://moneyswapp.com/exchange-rates/eurusd/">Moneyswapp</a> (euro) ; <a href="https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html">CNBC</a> et <a href="https://globaleye24.com/news/us-stocks-open-lower-after-cuba-strikes-oil-reverses-7392">GlobalEye24</a> (pétrole).</li>
+    <li>Demain : <a href="https://fr.headtopics.com/news/meteo-france-place-le-vaucluse-et-les-bouches-du-rhone-en-91097518">HeadTopics</a> (vigilance de Météo-France), <a href="https://www.zacks.com/stock/news/3051417/the-final-global-week-ahead-of-2026">Zacks</a> et <a href="https://www.financecalendar.com/event/us-consumer-confidence-december-2026/">Finance Calendar</a>, <a href="https://www.sudradio.fr/politique/presidentielle-2027-teddy-riner-tente-de-relancer-sa-campagne-en-guadeloupe">Sud Radio</a> (M. Riner), <a href="https://matchs.tv/jour/29-decembre/">Matchs.tv</a> ; cabinet Darrois d'après notre édition du matin.</li>
+    <li>Météo : <a href="https://www.sencrop.com/fr/meteo-agricole/grenade-31330">Sencrop</a>, <a href="https://meteo.franceinfo.fr/previsions-meteo-france/toulouse/31000">franceinfo</a>. Carte : Natural Earth via world-atlas ; distances calculées par la rédaction.</li>
+  </ul>
+  <p>Les pages n'ont pu être ouvertes directement : les faits ont été établis d'après les extraits et résumés d'un moteur de recherche, recoupés autant que possible. La situation à Cuba évolue d'heure en heure et les bilans sont provisoires. Aucune lettre d'information des quotidiens du panel n'est parvenue depuis vingt-quatre heures ; aucun éditorial du <i>Figaro</i>, des <i>Échos</i>, de <i>L'Opinion</i>, du <i>Monde</i>, de <i>Libération</i> ou de <i>La Croix</i> n'a pu être lu, non plus que <i>L'Infiltré</i>, Ground News et les revues de presse des radios. Les explications sur le veto et l'Assemblée générale relèvent de connaissances générales. Rédigé par Claude, modèle d'Anthropic, le lundi 28 décembre 2026, vers 18 h 49, heure de Paris.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
