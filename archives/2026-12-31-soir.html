@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+/* Cote du soir : six valeurs */
+.meteo p+p{margin-top:4px}
+@media (min-width:761px){.cote{grid-template-columns:auto repeat(6,1fr)}}
+@media (min-width:561px) and (max-width:760px){.cote{grid-template-columns:repeat(3,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(4){border-right:0}}
+@media (max-width:560px){.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-child(4),.cote div.v:nth-child(5){border-bottom:1px solid var(--hair)}}
+</style>
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 49</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Jeudi 31 décembre 2026</span><span>Saint Sylvestre</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 377,92</span><span class="d dn">▼ 0,32 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">208,50 €</span><span class="d dn">▼ 0,50 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 584 $</span><span class="d">var. n. c.</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">89,42 $</span><span class="d up">▲ 6,05 %</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">51 069 $</span><span class="d up">▲ 4,8 %</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">1,0589 $</span><span class="d dn">▼ 0,08 %</span></div>
+  </div>
+  <p class="cote-note">Seul le CAC 40 est donné en clôture, avancée ce jour en début d'après-midi. Airbus : 11 h 35 (Boursorama), contre 209,55 € mercredi ; la clôture n'a pu être relevée. Or : 16 h 02 (BullionVault) ; en hausse, mais les sources divergent sur l'ampleur. Brent : cours de séance, heure non précisée, échéance de mars (Market Intel Labs) ; il ne se compare pas aux 87,03 $ de mercredi, dernier règlement de l'échéance de février. Bitcoin : 18 h 13, sur vingt-quatre heures (CoinGlass). Euro : début de matinée (Reuters) ; un relevé isolé le donne à 1,0552 $ en fin d'après-midi. Heures de Paris.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <span class="t" id="met">Le temps de demain à Grenade</span>
+  <p>Jour de l'An bouché dès l'aube : pluies éparses le matin, plus continues l'après-midi, sans éclaircie à espérer. Sept degrés environ au plus bas, onze au mieux. Le vent sera l'affaire du jour ; les prévisionnistes s'accordent mal sur sa force, de 55 à 90 kilomètres à l'heure en rafales vers la mi-journée.</p>
+  <p>Soleil : lever vers 8 h 28, coucher vers 17 h 28.</p>
+  <p class="vig">Vigilance jaune « vents violents » en Haute-Garonne vendredi, de 15 heures à minuit, selon <i>La Semaine des Pyrénées</i>. Prévisions de Région-Nord (Grenade) et de Meteo.zone (Toulouse) ; l'API Open-Meteo est injoignable. La carte officielle reste à consulter avant de prendre la route.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>La tempête Éric place 63 départements en vigilance orange pour le jour de l'An ; aucun train ne circulera en Bretagne ni en Normandie.</li>
+    <li>Les deux budgets pour 2027 ont paru ce matin au <i>Journal officiel</i> : l'État se passera, cette année, de loi spéciale.</li>
+    <li>L'Assemblée nationale a porté plainte et admet que des données de visiteurs ont pu être dérobées.</li>
+    <li>M. Trump pèse de nouvelles frappes contre l'Iran, qui se dit prêt à riposter ; le pétrole bondit.</li>
+    <li>La trêve du Nouvel An paraît tenir pour l'essentiel en Ukraine, nonobstant des accusations croisées.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">Le Temps · Tempête Éric, suite</div>
+  <h2>Soixante-trois départements en orange</h2>
+  <p class="decks"><span>Cinquante-six ce matin, soixante-trois à 16 heures</span><span>Bretagne et Normandie sans trains vendredi</span><span>Le Sud-Ouest sous la pluie</span></p>
+  <div class="text">
+    <p>Heure après heure, l'alerte a crû. Météo-France avait retenu 56 départements dans son bulletin de 10 heures ; celui de 16 heures en porte le nombre à 63 pour la journée de vendredi. Cinquante-deux le sont pour le vent, de la pointe bretonne à l'Alsace ; six pour le risque de pluie et d'inondation, à savoir la Gironde, les Landes, la Dordogne, le Lot-et-Garonne, la Corrèze et le Cantal ; cinq pour la neige et le verglas. On attend des rafales de 80 à 90 km/h dans les terres, parfois de 90 à 110, et des pointes de 120 à 130 près des côtes de Bretagne et de la Manche. L'établissement y voit pourtant une tempête hivernale « classique ».</p>
+    <p>Le chemin de fer en pâtit le premier. SNCF Réseau, qui comptait d'abord arrêter les trains bretons à midi, a résolu de les suspendre toute la journée ; la reprise est envisagée samedi matin. La Normandie est logée à la même enseigne, et le trafic est fortement réduit dans les Pays de la Loire, où les TGV entre Nantes et Paris cesseront à 10 h 30. En Île-de-France, les RER C et D seront interrompus une partie de la journée. Les ponts de Normandie et de Tancarville pourraient fermer.</p>
+  </div>
+  <div class="chiffres"><span>En orange pour le vent : <b>52</b></span><span>Pour la pluie : <b>6</b></span><span>Pour la neige et le verglas : <b>5</b></span></div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Et la Haute-Garonne ?</summary><div class="ans">
+      <p>Elle demeure en deçà de l'orange. Le jaune y est signalé pour le vent, de 15 heures à minuit. Le péril est plus proche à l'ouest : le Lot-et-Garonne et les Landes comptent parmi les six départements en orange pour la pluie. Qui rentre du réveillon par ces routes gagnera à consulter la carte de vigilance, laquelle a changé plusieurs fois aujourd'hui.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">Les Finances publiques · Suite</div>
+  <h2>Les budgets promulgués, sans loi spéciale</h2>
+  <p class="decks"><span>Deux lois au <i>Journal officiel</i> du 31 décembre</span><span>L'indicateur carbone des carburants écarté</span></p>
+  <div class="text">
+    <p>L'encre de la décision était à peine sèche. Au lendemain du verdict du Conseil constitutionnel, la loi de finances et la loi de financement de la Sécurité sociale, datées du 30 décembre, ont paru ce jeudi au <i>Journal officiel</i> sous les numéros 2026-1330 et 2026-1331. Elles entrent en vigueur demain. Pour la première fois depuis deux ans, l'État aborde janvier avec un budget en bonne et due forme, partant sans l'expédient d'une loi spéciale.</p>
+    <p>Le détail des censures se précise. Des onze dispositions écartées, huit appartiennent à la loi de finances, la plupart pour un motif de procédure : ces « cavaliers » n'y avaient pas leur place. Parmi elles figure l'Iricc, dispositif relatif à l'intensité carbone des carburants. En revanche, la hausse de la somme laissée à la charge des salariés qui mobilisent leur compte personnel de formation subsiste ; les Sages ne se sont pas expressément prononcés sur sa conformité.</p>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">Le Palais-Bourbon · Piratage, suite</div>
+  <h2>L'Assemblée porte plainte et concède une fuite possible</h2>
+  <p class="decks"><span>Des données de visiteurs peut-être compromises</span><span>Les outils des députés épargnés, assure l'institution</span></p>
+  <div class="text">
+    <p>L'Assemblée nationale sort de sa réserve. Elle a déposé plainte ce jeudi et reconnaît que certaines données personnelles, dont celles de visiteurs du Palais-Bourbon, ont pu être compromises. Elle ne dit pas combien de personnes sont concernées. L'essentiel des informations extraites, fait-elle valoir, était déjà public, à l'instar des votes des députés ; son système d'information et les outils du travail parlementaire n'auraient pas été atteints.</p>
+    <p>L'écart demeure donc entier avec le pirate, qui revendique quelque 35 millions de données. L'enquête du parquet de Paris suit son cours, confiée aux policiers de l'Office anti-cybercriminalité. Aux dernières nouvelles que nous ayons pu consulter, le site de l'Assemblée et celui des élections législatives affichaient toujours un avis de maintenance.</p>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Washington &amp; Téhéran</div>
+  <h2>M. Trump songe à frapper derechef l'Iran</h2>
+  <p class="decks"><span>Une réunion mercredi soir, aucune décision</span><span>M. Araghchi dit ses forces prêtes</span><span>L'armée israélienne en alerte</span></p>
+  <div class="text">
+    <p>Le site Axios et le <i>New York Times</i> rapportent que M. Donald Trump a réuni mercredi soir ses conseillers pour examiner une reprise des frappes. Rien n'est arrêté, ni le principe, ni la date, ni l'ampleur. Des responsables américains disent leur lassitude devant les attaques de navires près d'Ormuz et le silence de Téhéran sur les négociations ; il s'agirait de contraindre l'Iran à traiter. L'entourage présidentiel est partagé, d'aucuns doutant que des bombes mettent fin aux attaques en mer. La Maison-Blanche soutient que ses buts militaires sont atteints et que la pression économique affaiblit l'Iran.</p>
+    <p>La réplique est venue de Minab, dans le sud du pays. Le ministre iranien des Affaires étrangères, M. Abbas Araghchi, y a déclaré que ses forces étaient prêtes à affronter toute nouvelle « agression » ; il avertit qu'une action d'envergure mettrait la région en péril et ruinerait la diplomatie. Selon la presse américaine, l'armée israélienne est en état d'alerte élevé. Le calendrier politique pèse aussi : les démocrates prennent dimanche la majorité dans les deux chambres du Congrès.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Pourquoi le pétrole s'enflamme-t-il aujourd'hui, et non hier ?</summary><div class="ans">
+      <p>Hier, une hausse imprévue des stocks américains l'avait emporté sur les attaques des Houthis, dont l'effet sur l'offre restait incertain. Une reprise de la guerre avec l'Iran serait d'un autre ordre, puisqu'elle menacerait le trafic d'Ormuz. L'échéance de mars du Brent, qui valait environ 84,30 dollars mercredi, en gagnait de 4 à 6 % selon l'heure du relevé. Les stocks abondants ont quelque peu borné la hausse.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Le Front de l'Est · Suite</div>
+  <h2>Une trêve imparfaite, mais une trêve</h2>
+  <p class="decks"><span>Moscou dénombre 420 violations</span><span>Un conducteur tué à Kharkiv</span><span>L'échange de prisonniers mené à son terme</span></p>
+  <div class="text">
+    <p>Le canon s'est assourdi sans se taire. Le ministère russe de la Défense impute à l'Ukraine 420 violations depuis l'entrée en vigueur du cessez-le-feu, pour l'essentiel des tirs d'artillerie et de drones ; il convient toutefois d'une moindre intensité des feux sur toute la ligne. Côté ukrainien, on déplore la mort d'un conducteur, tué à Kharkiv par un drone russe. Kiev assure respecter la trêve et se réserve de répondre à ses infractions. Ces bilans n'ont pas été vérifiés de source indépendante.</p>
+    <p>Le second volet de l'échange s'est accompli en Biélorussie : 350 prisonniers rendus par chaque camp, ce qui porte à 1 400 le nombre des libérés de la semaine, avec l'entremise des États-Unis et des Émirats arabes unis. Un nouvel échange, de quelque 500 hommes par camp, est envisagé vers le 7 janvier, pendant la troisième trêve, celle du Noël orthodoxe.</p>
+  </div>
+</article>
+
+<section class="breves" aria-label="Brèves">
+  <ul>
+    <li><b>Cuba.</b> M. Trump a notifié par écrit au Congrès la frappe du 28 décembre sur La Havane, qu'il dit « limitée » et « mesurée », ainsi que le requiert la loi de 1973 sur les pouvoirs de guerre. La Havane maintient qu'aucune négociation n'est en cours.</li>
+    <li><b>Lycées.</b> Le parquet de Paris a ouvert trois enquêtes après des menaces de mort répétées et des dégradations visant M. Nathanaël Combary, figure du mouvement lycéen.</li>
+    <li><b>Serbie.</b> L'explosion de l'usine de Baric, le 12 décembre, a fait une vingt et unième victime. Belgrade n'écarte pas le sabotage ; Moscou dément toute implication.</li>
+    <li><b>Toulouse.</b> Le préfet interdit les rassemblements revendicatifs non déclarés au centre-ville pour le réveillon, signale France 3 Occitanie.</li>
+  </ul>
+</section>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>L'année s'achève sur un faux pas</h2>
+  <div class="text">
+    <p>Six séances de hausse, puis un repli pour solde de tout compte : le CAC 40 a cédé 0,32 % lors d'une séance écourtée, à 8 377,92 points, dans des volumes à l'étiage. Les commentateurs incriminent le pétrole, ravivé par la perspective de frappes en Iran, et avec lui la crainte d'une inflation tenace et de nouvelles hausses des taux américains. Sur l'année, l'indice gagne 2,80 %, ou 6,15 % dividendes bruts réinvestis. La récolte est maigre au regard des voisins : plus de 11 % pour le Stoxx 600, environ 15 % à Milan, 8,55 % pour le DAX, lequel intègre les dividendes. Vingt-six valeurs sur quarante finissent pourtant en hausse. STMicroelectronics s'adjuge quelque 86 % et Stellantis en perd 69 ; le luxe a lesté la cote, Hermès et LVMH abandonnant chacun plus de 40 %. BFM Bourse ajoute l'incertitude politique aux causes de ce retard. Wall Street, ouverte jusqu'à 22 heures, a débuté en léger recul, – 0,32 % pour le Dow Jones et – 0,19 % pour le S&amp;P 500, avant d'accentuer ses pertes : un relevé ultérieur donnait – 0,50 % et – 0,44 %, d'autres davantage. Le rendement américain à dix ans évolue entre 5,1 et 5,2 %. Nous n'avons trouvé de chiffre sûr ni pour la clôture de Londres, ni pour les taux français et allemand. Paris rouvrira lundi 4 janvier.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Ce soir et demain, vendredi 1<sup>er</sup> janvier</h2>
+  <ul>
+    <li><b>Ce soir, 20 h · Élysée.</b> Derniers vœux de M. Emmanuel Macron ; ils seront prononcés après notre bouclage.</li>
+    <li><b>Journée · France.</b> Passage de la tempête Éric ; 63 départements en vigilance orange.</li>
+    <li><b>Journée · Union européenne.</b> La Lituanie succède à l'Irlande à la présidence du Conseil, jusqu'au 30 juin.</li>
+    <li><b>Journée · États-Unis.</b> Entrée en vigueur annoncée d'un droit de douane de 15 % sur le cuivre raffiné, porté à 30 % un an plus tard.</li>
+    <li><b>10 h · Grône (Suisse).</b> Hommage officiel aux 41 morts de l'incendie de Crans-Montana, survenu il y a un an.</li>
+    <li><b>11 h 15 · Vienne.</b> Concert du Nouvel An, sur France 2 et France Musique, dirigé pour la première fois par M. Tugan Sokhiev, naguère directeur musical du Capitole de Toulouse.</li>
+    <li><b>22 h · Ukraine.</b> Terme prévu de la trêve de quarante-huit heures.</li>
+    <li><b>Journée · Marchés.</b> Toutes les grandes places sont closes.</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>Tempête : <a href="https://www.france24.com/fr/france/20261231-temp%C3%AAte-eric-56-d%C3%A9partements-en-vigilance-orange-les-transports-perturb%C3%A9s">France 24</a>, <a href="https://www.ici.fr/infos/meteo/tempete-eric-63-departements-en-vigilance-orange-ce-vendredi-4626200">ICI</a>, <a href="https://www.franceinfo.fr/economie/transports/sncf/tempete-eric-la-circulation-des-trains-interrompue-en-normandie-vendredi-et-le-trafic-perturbe-dans-d-autres-regions_8350259.html">franceinfo</a> et <a href="https://france3-regions.franceinfo.fr/pays-de-la-loire/vendee/ile-d-yeu/tempete-eric-vigilance-orange-trains-supprimes-parcs-et-jardins-fermes-on-fait-le-point-en-pays-de-la-loire-3473648.html">France 3 Pays de la Loire</a> (service public), Ouest-France (centre ; <a href="https://www.ouest-france.fr/meteo/tempete/pas-de-solution-de-substitution-avec-le-passage-de-la-tempete-eric-la-plupart-des-trains-supprimes-en-bretagne-le-1er-janvier-2027-49f0e5fe-0470-11f2-9efb-48a3d252f214">Bretagne</a>, <a href="https://www.ouest-france.fr/meteo/tempete/tempete-eric-en-normandie-la-manche-placee-en-vigilance-orange-pour-le-vent-le-1er-janvier-les-autres-departements-en-vigilance-jaune-81041ee4-04f2-11f2-a857-f1736a6d7287">Normandie</a>), <a href="https://www.europe1.fr/societe/tempete-eric-63-departements-en-vigilance-orange-pour-le-1er-janvier-1266514">Europe 1</a> et <a href="https://www.cnews.fr/france/2026-12-31/tempete-eric-en-france-63-departements-places-en-vigilance-orange-demain-1981510">CNews</a> (droite).</li>
+    <li>Budgets : <a href="https://www.conseil-constitutionnel.fr/actualites/communique/decision-n-2026-919-dc-du-30-decembre-2026-communique-de-presse">Conseil constitutionnel</a> (officiel), <a href="https://www.ouest-france.fr/economie/budget-collectivites-etat/loi-de-finances-2027-publiee-au-journal-officiel-la-france-aura-un-budget-au-1er-janvier-pour-la-premiere-fois-depuis-deux-ans-99f94a7a-04e1-11f2-9efb-48a3d252f214">Ouest-France</a> (centre), <a href="https://www.legifiscal.fr/actualites-fiscales/4820-loi-finances-2027-promulguee.html">LégiFiscal</a> et <a href="https://blog.landot-avocats.net/2026/12/31/198629/">Landot</a> (juristes), <a href="https://actu-environnement.com/ae/news/conseil-constitutionnel-iricc-contrats-photovoltaique-2027-48974.php4">Actu-Environnement</a> et <a href="https://cpformation.com/cpf-2027-conseil-constitutionnel-majoration-reste-a-charge/">CPFormation</a> (spécialisés), <a href="https://rtenfrancais.tv/france/141634-budget-2027-france-dispose">RT en français</a> (Russie, média d'État ; numéro de la loi de financement).</li>
+    <li>Assemblée nationale : <a href="https://lcp.fr/actualites/piratage-du-site-de-l-assemblee-nationale-l-institution-porte-plainte-une-enquete">LCP</a> (chaîne parlementaire), <a href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-enquete-ouverte-apres-le-piratage-des-sites-de-l-assemblee-nationale-et-des-elections-legislatives_8349896.html">franceinfo</a> (service public), <a href="https://www.cyberattaque.org/cyberattaque-assemblee-nationale-et-le-site-des-legislatives-a-leur-tour-pirates/">Cyberattaque.org</a> (spécialisé).</li>
+    <li>Iran : <a href="https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team">Axios</a> (États-Unis, centre), <a href="https://brecorder.com/news/40456186/trump-mulling-new-attacks-on-iran-axios-and-nyt">Business Recorder</a> (Pakistan ; reprend le <i>New York Times</i>), <a href="https://www.iranintl.com/en/202612311624">Iran International</a> (Royaume-Uni, opposé au régime iranien), <a href="https://www.the-star.co.ke/news/world/2026-12-31-iran-warns-it-is-locked-and-loaded-as-trump-reportedly-weighs-major-us-strikes">The Star</a> (Kenya), <a href="https://www.washingtonexaminer.com/news/world/4848689/iran-ready-for-war-trump-new-strikes/">Washington Examiner</a> (États-Unis, droite), <a href="https://www.business-standard.com/amp/world-news/trump-weighs-fresh-major-strikes-on-iran-amid-stalled-diplomatic-efforts-126123100112_1.html">Business Standard</a> (Inde).</li>
+    <li>Ukraine et Russie : <a href="https://www.themoscowtimes.com/2026/12/31/russian-army-accuses-ukraine-of-violating-new-years-ceasefire-as-prisoner-swap-a812647">The Moscow Times</a> (russe indépendant, Pays-Bas), <a href="https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners">Al Jazeera</a> (Qatar, financement public), Reuters via <a href="https://www.internazionale.it/ultime-notizie-reuters/2026/12/31/russia-accuses-ukraine-of-violating-new-year-truce-as-700-pows-are-exchanged">Internazionale</a> (Italie), <a href="https://ici.radio-canada.ca/article/info/2310501/ukraine-russie-echange-prisonniers-treve-nouvel-an">Radio-Canada</a> (Canada, service public), <a href="https://www.24heures.ch/ukraine-la-treve-de-nouvel-an-est-globalement-respectee-684901399287">24 heures</a> (Suisse).</li>
+    <li>Brèves : <a href="https://www.washingtonpost.com/politics/2026/12/31/trump-notifies-congress-cuba-strikes-says-attack-was-limited-planned/">Washington Post</a> (États-Unis, centre-gauche) et <a href="https://www.pbs.org/newshour/politics/trump-calls-cuba-strikes-limited-measured-planned-in-formal-notification-to-congress">PBS</a> (États-Unis, service public) ; <a href="https://www.franceinfo.fr/societe/education/blocage-des-lycees/des-enquetes-ouvertes-apres-des-menaces-de-mort-contre-un-leader-du-mouvement-lyceen_8351570.html">franceinfo</a> ; <a href="https://www.euronews.com/2026/12/31/death-toll-from-serbia-munitions-factory-blasts-climbs-to-21-interior-minister-says">Euronews</a> (Europe) et <a href="https://tass.com/world/2243765">TASS</a> (Russie, agence d'État) ; <a href="https://france3-regions.franceinfo.fr/occitanie/haute-garonne/toulouse">France 3 Occitanie</a> (service public).</li>
+    <li>Cote et Corbeille : <a href="https://www.moneyvox.fr/bourse/actualites/111948/cac-40-en-baisse-ce-qui-est-attendu-en-2027-le-journal-de-la-bourse-du-jeudi-31-decembre-2026">Moneyvox</a>, <a href="https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-freine-par-la-chute-du-luxe-et-l-incertitude-politique-le-cac-40-a-gagne-280-en-2026-une-performance-qui-fait-pale-figure-face-a-wall-street-et-aux-autres-places-europeennes-1176431.html">BFM Bourse</a>, <a href="https://www.xtb.com/fr/analyses-marches/cac-40-lanterne-rouge-europe-2026">XTB</a>, <a href="https://www.leconseilpatrimoine.fr/actualites/cac-40-bilan-2026-classement-40-valeurs/">Le Conseil Patrimoine</a>, Boursorama (<a href="https://www.boursorama.com/cours/1rPAIR/">Airbus</a>, <a href="https://www.boursorama.com/bourse/actualites/wall-street-ouvre-en-baisse-sa-derniere-seance-de-l-annee-ac78727cf0ef1255a0b76c51887c6824">Wall Street</a>), <a href="https://aroundprague.cz/en/news/us/stock-market-today-dow-falls-251-points-s-p-500-and-nasdaq-slip-as-iran-worries">Around Prague</a> (Tchéquie ; Wall Street en séance), <a href="https://www.bullionvault.com/gold-price-chart.do">BullionVault</a> (or), <a href="https://marketintellabs.com/research/brent-jumps-6-to-89-42-after-report-trump-weighs-iran-strikes">Market Intel Labs</a>, <a href="https://piqmarkets.com/story/brent-crude-rises-4-23-to-87-89-on-reports-trump-weighs-new-iran-strikes">PiQ</a> et <a href="https://qz.com/oil-prices-jump-trump-weighs-iran-strikes-123126">Quartz</a> (Brent), <a href="https://www.coinglass.com/currencies/BTC">CoinGlass</a> (bitcoin).</li>
+    <li>Agenda : <a href="https://www.ouest-france.fr/politique/emmanuel-macron/emmanuel-macron-presentera-ses-derniers-vux-aux-francais-en-tant-que-president-jeudi-31-decembre-mais-que-pourrait-il-annoncer-a7898c52-0286-11f2-a58a-82dd8596aa49">Ouest-France</a> (vœux), <a href="https://www.consilium.europa.eu/en/council-eu/presidency-council-eu/">Conseil de l'Union européenne</a> (officiel), Reuters via <a href="https://www.yahoo.com/news/world/articles/latest-news-bulletin-december-31st-060032936.html">Yahoo</a> (cuivre), <a href="https://www.rts.ch/info/regions/valais/2026/article/crans-montana-deux-lieux-de-recueillement-un-an-apres-l-incendie-29397087.html">RTS</a> (Suisse, service public), <a href="https://www.tv.fr/actualites/concert-du-nouvel-an-2027-vienne-heure-chaine-france-2-2026-12-21">TV.fr</a> (concert).</li>
+    <li>Météo : <a href="https://meteo.region-nord.com/meteo-grenade-31330">Région-Nord</a> (Grenade), <a href="https://www.meteo.zone/Midi_-_Pyr%C3%A9n%C3%A9es/Meteo_Toulouse_-_Haute-Garonne/7-jours">Meteo.zone</a> (Toulouse), <a href="https://www.lasemainedespyrenees.fr/alerte-meteo-vigilance-aux-vents-violents-et-pluie-inondation-vendredi-1er-janvier-2027-dans-les-hautes-pyrenees-les-pyrenees-atlantiques-le-gers-la-haute-garonne-les-landes-le-tarn-le-tarn-et">La Semaine des Pyrénées</a> (vigilance).</li>
+  </ul>
+  <p>Les pages n'ont pu être ouvertes directement : les faits ont été établis d'après les extraits et résumés d'un moteur de recherche, recoupés autant que possible. Aucune lettre d'information des quotidiens du panel n'est parvenue depuis vingt-quatre heures ; <i>Le Figaro</i>, <i>Les Échos</i>, <i>L'Opinion</i>, <i>Le JDD</i>, <i>Le Monde</i>, <i>Libération</i>, <i>La Croix</i>, <i>L'Infiltré</i>, Ground News et les revues de presse des radios n'ont pas été lus. Rédigé par Claude, modèle d'Anthropic, le jeudi 31 décembre 2026, vers 18 h 49, heure de Paris.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
