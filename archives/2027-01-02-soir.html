@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Novabene">
+<meta name="theme-color" content="#EEEAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.nb-nav{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:10px 0 2px;font-family:"Old Standard TT","Didot",Georgia,serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nb-nav a{color:var(--gray,#5E584D);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.nb-nav a[aria-current="page"]{color:var(--ink,#1B1915);border-bottom-color:var(--ink,#1B1915)}
+.nb-nav a:focus-visible{outline:2px solid var(--red,#7A2418);outline-offset:3px}
+</style>
+<title>Novabene du soir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout : quotidien du matin début de siècle — manchette à oreilles, filets doubles, titres centrés à sous-titres en cascade, texte justifié en colonnes sur grand écran, « suites » dépliables */
+:root{
+  --paper:#EEEAE0; --ink:#1B1915; --gray:#5E584D; --rule:#1B1915; --hair:#BDB5A4;
+  --red:#7A2418; --fold:#E4DFD2;
+  --mast:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+  --head:"Old Standard TT","Didot",Georgia,serif;
+  --body:"Libre Caslon Text","Caslon",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#17150F; --ink:#E9E3D3; --gray:#A49C8A; --rule:#E9E3D3; --hair:#4A4436;
+  --red:#D98A74; --fold:#211E16; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:860px;margin:0 auto;padding-block:22px 60px;display:flex;flex-direction:column;gap:34px}
+
+/* Manchette */
+.mast{display:flex;flex-direction:column;gap:8px}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.ear{border:1px solid var(--rule);padding:6px 8px;font-family:var(--head);font-size:11px;line-height:1.35;text-align:center;max-width:130px}
+.ear b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ear.r{justify-self:end}
+.mast h1{font-family:var(--mast);font-weight:900;font-size:clamp(30px,9vw,82px);line-height:.95;margin:0;text-align:center;letter-spacing:.005em;white-space:nowrap}
+.motto{text-align:center;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px;margin:0}
+.dateline{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:5px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;
+  font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:560px){.mast-row{grid-template-columns:1fr}.ear{display:none}}
+
+/* Cote du matin */
+.cote{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch;border-bottom:1px solid var(--rule);font-family:var(--head);font-variant-numeric:lining-nums tabular-nums}
+.cote .t{display:flex;align-items:center;padding:6px 12px 6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border-right:1px solid var(--rule)}
+.cote div.v{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border-right:1px solid var(--hair);text-align:center;gap:1px}
+.cote div.v:last-child{border-right:0}
+.cote .n{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.cote .p{font-size:15px;font-weight:700}
+.cote .d{font-size:12px}
+.cote .up{color:var(--ink)}
+.cote .dn{color:var(--red)}
+.cote-note{font-family:var(--head);font-size:11px;font-style:italic;color:var(--gray);text-align:center;margin:-2px 0 0}
+@media (max-width:560px){.cote{grid-template-columns:repeat(2,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(3){border-right:0}.cote div.v:nth-child(2),.cote div.v:nth-child(3){border-bottom:1px solid var(--hair)}}
+
+.howto{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;font-family:var(--head);font-size:13px;color:var(--gray);font-style:italic}
+button.toggle{font-family:var(--head);font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);
+  border:1px solid var(--rule);padding:6px 14px;cursor:pointer}
+button.toggle:hover{background:var(--fold)}
+button.toggle:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Sommaire */
+.sommaire{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:16px 20px;margin:4px}
+.sommaire h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.sommaire li::marker{font-family:var(--head);font-weight:700}
+
+/* Articles */
+article{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.rubric{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--red)}
+article h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,5vw,36px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.decks{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:15px;margin:0;text-wrap:balance}
+.decks span+span::before{content:" — "}
+.text{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.text p{margin:0 0 .7em;text-indent:1.4em}
+.text p:first-child{text-indent:0}
+@media (min-width:760px){.text{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.lead .text p:first-child::first-letter{font-family:var(--mast);font-weight:900;float:left;font-size:3.6em;line-height:.82;padding:4px 6px 0 0}
+.chiffres{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-family:var(--head);font-size:13.5px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:6px 0;font-variant-numeric:lining-nums tabular-nums}
+.chiffres b{font-weight:700}
+
+.suites{display:flex;flex-direction:column}
+.suites > .label{font-family:var(--head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:var(--gray);padding:4px 0 2px}
+details{border-bottom:1px dotted var(--gray)}
+summary{list-style:none;cursor:pointer;padding:10px 30px 10px 0;position:relative;font-family:var(--head);font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"☞ ";color:var(--red)}
+summary::after{content:"Lire";position:absolute;right:0;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+details[open] summary::after{content:"Clore"}
+summary:hover{color:var(--red)}
+.ans{padding:2px 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;background:linear-gradient(var(--fold),var(--fold)) no-repeat left/3px 100%;padding-left:14px}
+.ans p{margin:0 0 .6em}
+.ans p:last-child{margin:0}
+
+.breves ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px}
+.breves li{font-size:15px;text-align:justify}
+.breves li b{font-family:var(--head);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* Planches : cartes et graphiques en noir et blanc */
+.planche{margin:4px 0;display:flex;flex-direction:column;gap:6px}
+.planche svg{width:100%;height:auto;max-width:100%;display:block}
+.planche text{font-family:var(--head);fill:var(--ink)}
+.planche .country{font-size:15px;letter-spacing:.25em}
+.planche .small{font-size:11px}
+.planche .sea{font-style:italic;font-size:13px;fill:var(--gray)}
+.planche .place{font-size:11px}
+.planche .strait{font-size:12px;font-style:italic;fill:var(--red)}
+.planche .scale text{font-size:10px}
+.planche figcaption{font-family:var(--head);font-size:13px;font-style:italic;color:var(--gray);text-align:center;text-wrap:balance}
+.planche figcaption b{font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:var(--ink)}
+.epigraphe{margin:-10px auto 0;max-width:600px;padding:12px 8px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center;font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;line-height:1.45}
+.epigraphe p{margin:0 0 6px}
+.epigraphe cite{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--gray)}
+.epigraphe cite i{font-style:italic;letter-spacing:0}
+.fleuron{text-align:center;font-size:18px;color:var(--gray);letter-spacing:.6em;margin:-14px 0}
+
+footer{border-top:3px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--gray)}
+footer h2{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin:0;text-align:center}
+footer ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:3px}
+footer a{color:var(--ink);text-decoration-color:var(--hair);word-break:break-word}
+footer p{margin:0;font-style:italic;text-align:center}
+
+/* Le temps qu'il fera, agenda, éphéméride, mot du jour */
+.meteo{border-bottom:1px solid var(--rule);padding:4px 0 8px;font-family:var(--head);font-size:13.5px;line-height:1.5;text-align:center}
+.meteo .t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.meteo p{margin:0}
+.meteo .vig{font-style:italic;color:var(--gray);font-size:12.5px}
+.agenda{border:1px solid var(--hair);padding:12px 16px}
+.agenda h2,.ephemeride h2,.mot h2{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 8px}
+.agenda ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14.5px}
+.agenda li{display:grid;grid-template-columns:7.2em 1fr;gap:10px;border-bottom:1px dotted var(--hair);padding-bottom:4px}
+.agenda li:last-child{border-bottom:0}
+.agenda .h{font-family:var(--head);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.agenda .note{font-family:var(--head);font-style:italic;font-size:12.5px;color:var(--gray);margin:8px 0 0;text-align:center}
+.ephemeride,.mot{border-top:1px solid var(--rule);padding-top:14px}
+.ephemeride ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;text-align:justify}
+.ephemeride li b{font-family:var(--head);font-size:15px;margin-right:6px}
+.mot .vedette{text-align:center;margin:0}
+.mot .vedette b{font-family:var(--mast);font-weight:900;font-size:clamp(26px,6vw,38px);letter-spacing:.02em}
+.mot .nature{display:block;font-family:var(--head);font-style:italic;color:var(--gray);font-size:14px}
+.mot p{margin:0 0 .5em;text-align:justify}
+.mot .ex{font-style:italic;text-align:center}
+@media (max-width:560px){.agenda li{grid-template-columns:5.6em 1fr}}
+/* Feuilleton : « rez-de-chaussée » du journal, séparé par un double filet, texte un peu plus petit */
+.feuilleton{border-top:4px double var(--rule);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.feuilleton .rubric{color:var(--ink)}
+.feuilleton h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vw,30px);line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.feuilleton .fe-meta{font-family:var(--head);font-style:italic;text-align:center;color:var(--gray);font-size:14px;margin:0}
+.feuilleton .fe-resume{font-family:var(--head);font-size:14.5px;font-style:italic;color:var(--gray);border:1px solid var(--hair);padding:8px 12px;margin:0;text-align:justify}
+.feuilleton .fe-texte{font-size:15.5px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.feuilleton .fe-texte p{margin:0 0 .65em;text-indent:1.4em}
+.feuilleton .fe-texte .fe-chap{font-family:var(--head);font-weight:700;text-align:center;text-indent:0;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:1em 0 .2em}
+.feuilleton .fe-texte .fe-titre{font-family:var(--head);text-align:center;text-indent:0;font-size:15px;margin:0 0 .5em}
+.feuilleton .fe-texte .fe-sommaire{font-family:var(--head);font-style:italic;font-size:13.5px;color:var(--gray);text-indent:0;margin:0 0 .8em}
+@media (min-width:760px){.feuilleton .fe-texte{columns:2;column-gap:30px;column-rule:1px solid var(--hair)}}
+.feuilleton .fe-suite{font-family:var(--head);font-style:italic;text-align:right;margin:0}
+
+/* Cote du soir : six valeurs */
+.meteo p+p{margin-top:4px}
+@media (min-width:761px){.cote{grid-template-columns:auto repeat(6,1fr)}}
+@media (min-width:561px) and (max-width:760px){.cote{grid-template-columns:repeat(3,1fr)}.cote .t{grid-column:1/-1;justify-content:center;border-right:0;border-bottom:1px solid var(--hair);padding:5px 0}.cote div.v:nth-child(4){border-right:0}}
+@media (max-width:560px){.cote div.v:nth-child(odd){border-right:0}.cote div.v:nth-child(4),.cote div.v:nth-child(5){border-bottom:1px solid var(--hair)}}
+</style>
+
+
+</head>
+<body>
+<nav class="nb-nav" aria-label="Éditions"><a href="../index.html">Le matin</a><a href="../soir.html" aria-current="page">Le soir</a><a href="../archives/">Archives</a></nav>
+<div class="sheet">
+<header class="mast">
+  <div class="mast-row">
+    <div class="ear"><b>Édition du soir</b>Paris &amp; Province</div>
+    <h1>Novabene</h1>
+    <div class="ear r"><b>N° 51</b>Lecture : dix minutes</div>
+  </div>
+  <p class="motto">Le bilan de la journée &amp; ce que réserve demain</p>
+  <div class="dateline"><span>Samedi 2 janvier 2027</span><span>Saints Basile et Grégoire</span><span>Parution de dix-neuf heures</span></div>
+  <div class="cote" aria-label="Cote du soir">
+    <span class="t">Cote du soir</span>
+    <div class="v"><span class="n">CAC 40</span><span class="p">8 377,92</span><span class="d dn">▼ 0,32 %</span></div>
+    <div class="v"><span class="n">Airbus</span><span class="p">209,45 €</span><span class="d dn">▼ 0,05 %</span></div>
+    <div class="v"><span class="n">Or (once)</span><span class="p">3 597 $</span><span class="d up">▲ 1,8 %</span></div>
+    <div class="v"><span class="n">Brent</span><span class="p">90,33 $</span><span class="d up">▲ 7,1 %</span></div>
+    <div class="v"><span class="n">Bitcoin</span><span class="p">46 982 $</span><span class="d dn">▼ ≈ 4,6 %</span></div>
+    <div class="v"><span class="n">Euro/dollar</span><span class="p">1,0545 $</span><span class="d">var. n. c.</span></div>
+  </div>
+  <p class="cote-note">Marchés clos ce samedi : hormis le bitcoin, les cours et variations sont ceux de la séance du jeudi 31 décembre, antérieurs aux frappes sur l'Iran, et repris de nos éditions précédentes. Bitcoin : relevé de 14 h 04, heure de Paris (The Company Chronicle) ; variation sur vingt-quatre heures d'après CoinCodex, d'autres relevés du jour allant jusqu'à – 5,3 %.</p>
+</header>
+
+<section class="meteo" aria-labelledby="met">
+  <span class="t" id="met">Le temps de demain à Grenade</span>
+  <p>Dimanche frais et venteux, entre nuages et passages ensoleillés. De trois à cinq degrés à l'aube, huit à neuf au mieux ; rafales d'ouest à nord-ouest d'au moins quarante kilomètres à l'heure. Le risque d'averse demeure, faible. Soleil : lever à 8 h 27, coucher à 17 h 29.</p>
+  <p class="vig">La Haute-Garonne figure dimanche en vigilance jaune « neige-verglas » (Météo-France, cité par CNews). Prévisions établies pour Toulouse et Grenade (Meteoactu, Meteo.zone, Sencrop), qui divergent sur la pluie et le vent ; l'API Open-Meteo est injoignable.</p>
+</section>
+
+<div class="howto">Les « suites » s'ouvrent au gré du lecteur. <button class="toggle" id="toggleAll" type="button">Ouvrir toutes les suites</button></div>
+
+<section class="sommaire" aria-labelledby="som">
+  <h2 id="som">Ce qu'il faut retenir de la journée</h2>
+  <ol>
+    <li>M. Trump affirme que le Guide suprême iranien, M. Mojtaba Khamenei, est mort ; Téhéran soutient le contraire.</li>
+    <li>M. Macron demande à Washington et à Jérusalem de cesser leurs frappes « au plus vite » et réunit dimanche un conseil de défense.</li>
+    <li>Un homme s'est noyé en Lot-et-Garonne et un automobiliste est porté disparu après les pluies de la tempête Éric.</li>
+    <li>La guerre rallumée a fait plus de deux cents morts au Moyen-Orient en une journée, selon un décompte de Reuters.</li>
+    <li>L'Iran interdit aux pétroliers les terminaux du Golfe ; l'Irak suspend ses exportations du Sud.</li>
+  </ol>
+</section>
+
+<!-- 1 -->
+<article class="lead">
+  <div class="rubric">Paris · La France et la guerre</div>
+  <h2>M. Macron demande l'arrêt des frappes</h2>
+  <p class="decks"><span>Un conseil de défense dimanche</span><span>Le Quai d'Orsay en réunion de crise dès ce soir</span><span>Critiques de Mme Le Pen à M. Mélenchon</span></p>
+  <div class="text">
+    <p>Nous n'avions trouvé ce matin nulle déclaration officielle française ; elle est venue à la mi-journée. Sur le réseau X, M. Emmanuel Macron juge que les opérations américaines et israéliennes ajoutent à l'instabilité du Moyen-Orient : « Elles doivent cesser au plus vite. » L'injonction vaut aussi pour Téhéran, sommé de ne pas étendre la guerre et d'accepter sur-le-champ une négociation sur son programme nucléaire et ses autres activités jugées dangereuses. Un conseil de défense et de sécurité nationale se tiendra dimanche. Paris dit vouloir protéger ses ressortissants, ses emprises dans la région et ses approvisionnements en énergie. Le ministre des Affaires étrangères, M. Jean-Noël Barrot, a convoqué pour ce samedi soir une réunion de crise avec les ambassades de la région.</p>
+    <p>Dans la classe politique, d'aucuns se rejoignent dans la critique, non dans les motifs. M. Jean-Luc Mélenchon dénonce des « agressions militaires conjointes » auxquelles il ne voit aucune raison militaire. Mme Marine Le Pen parle d'une guerre « inutile » et estime qu'on ne change pas un régime par les bombes, tout en rappelant que l'Iran ne doit jamais posséder l'arme nucléaire et qu'Israël a droit à sa sécurité. Mme Marine Tondelier prête à M. Trump des mobiles de politique intérieure. Nous n'avons pas trouvé, à cette heure, de déclaration datée du jour de MM. Philippe, Glucksmann ou Lisnard.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Peut-on encore s'envoler vers la région ?</summary><div class="ans">
+      <p>Difficilement. Air France a suspendu ses vols de et vers Dubaï, Tel-Aviv et Beyrouth jusqu'au 4 janvier inclus ; Riyad ne sera pas desservie avant la fin de février. L'Irak a fermé son ciel pour vingt-quatre heures, et les Émirats ont partiellement clos le leur, retardant ou annulant des vols à Dubaï. En Israël, une réouverture partielle est annoncée pour dimanche, avec quelques vols commerciaux lundi, selon <i>Haaretz</i>.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 2 -->
+<article>
+  <div class="rubric">Le Temps · Tempête Éric, suite</div>
+  <h2>Le Sud-Ouest compte ses victimes</h2>
+  <p class="decks"><span>Un noyé, un disparu</span><span>Trois cents personnes mises à l'abri en Gironde</span><span>Le courant revient peu à peu</span></p>
+  <div class="text">
+    <p>La vigilance rouge est tombée ce matin à 8 heures ; le bilan, lui, s'est alourdi. À Castelnaud-de-Gratecambe, en Lot-et-Garonne, un homme de soixante-sept ans s'est noyé dans un fossé en crue alors qu'il tentait de dégager une buse, selon la préfecture. À Meilhan-sur-Garonne, on cherche encore l'occupant d'une voiture retrouvée submergée ; une enquête pour disparition inquiétante est ouverte. En Gironde, une femme a été découverte morte à son domicile, mais rien n'établit à ce stade un lien avec les eaux : le parquet de Bordeaux recherche les causes du décès.</p>
+    <p>Il est tombé jusqu'à 130 millimètres sur le département. Les pompiers y ont mené près de neuf cents interventions, et quelque trois cents personnes ont dû quitter leur logis, dont 250 à Latresne, aux portes de Bordeaux, où l'eau dépassait par endroits un mètre dans les maisons. Une maternité et un Ehpad ont été évacués. « L'épisode n'est pas terminé », a prévenu la préfète, Mme Sophie Brocas, qui recensait 47 routes fermées. Le courant, lui, revient : Enedis dénombrait 150 000 foyers privés d'électricité à 17 heures, surtout en Bourgogne-Franche-Comté.</p>
+  </div>
+  <div class="chiffres"><span>Sans courant à 8 h : <b>350 000</b></span><span>À 12 h : <b>290 000</b></span><span>À 17 h : <b>150 000</b></span></div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Que redouter dimanche ?</summary><div class="ans">
+      <p>Le froid, après l'eau. Météo-France place l'Isère, la Savoie et la Haute-Savoie en vigilance orange pour la neige et le verglas, et une cinquantaine de départements en jaune, dont la Haute-Garonne. Le risque d'avalanche reste fort dans les Alpes, où une conductrice a été grièvement blessée par une coulée en Isère. Plusieurs cours d'eau demeuraient en outre sous vigilance orange pour les crues, en Dordogne, en Corrèze et dans le Lot, au dernier état que nous ayons lu.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 3 -->
+<article>
+  <div class="rubric">La guerre d'Iran · Le sort du Guide</div>
+  <h2>M. Trump dit Khamenei mort, Téhéran le dit vivant</h2>
+  <p class="decks"><span>L'armée israélienne se garde de conclure</span><span>Plus de mille cibles frappées</span><span>« Victoire totale » pour seul terme</span></p>
+  <div class="text">
+    <p>Ce matin, le président américain donnait des probabilités ; ce soir, il affirme. Sur son réseau, M. Donald Trump annonce que M. Mojtaba Khamenei est mort, avec nombre de ses généraux, sans dire comment il en a acquis la certitude. L'Iran n'a rien confirmé. Plus tôt, le chef des gardiens de la révolution, M. Ahmad Vahidi, que l'on donnait lui-même pour tué, avait téléphoné à la télévision d'État pour assurer que tous deux étaient en vie. Le ministre des Affaires étrangères, M. Abbas Araghchi, s'est dit confiant sur CNN, en concédant n'avoir pas parlé au Guide. L'armée israélienne confirme l'avoir visé à Machhad, mais jugeait trop tôt pour se prononcer. Nulle image, nul enregistrement n'est venu trancher.</p>
+    <p>À Mar-a-Lago, M. Trump a promis de poursuivre jusqu'à la « victoire totale », soit un Iran à jamais privé de l'arme nucléaire et la destruction de sa machine de guerre ; il n'a esquissé aucune pause. Le général Dan Caine fait état de plus de mille cibles touchées dans les deux premières vagues et prévient que le combat ne fait que commencer. Les gardiens de la révolution accusent Washington d'avoir forgé ses griefs de toutes pièces. Les services d'urgence iraniens comptent au moins 161 morts et 765 blessés, chiffres que Reuters n'a pu vérifier. Téhéran réclame une réunion urgente du Conseil de sécurité. Moscou parle d'une agression non provoquée, Pékin exige l'arrêt des opérations.</p>
+  </div>
+  <div class="suites">
+    <div class="label">Les suites</div>
+    <details><summary>Le précédent du 28 février 2026</summary><div class="ans">
+      <p>La scène a déjà été jouée. Le 28 février 2026, M. Trump avait annoncé la mort d'Ali Khamenei, père de l'actuel Guide ; les médias d'État iraniens ne l'avaient confirmée que le lendemain, après une journée de démentis. Ce précédent interdit de tenir la dénégation de Téhéran pour décisive. Il ne prouve pas davantage l'annonce américaine : cette fois, le chef des gardiens s'est exprimé en personne, alors que son propre décès avait été avancé.</p>
+    </div></details>
+  </div>
+</article>
+
+<!-- 4 -->
+<article>
+  <div class="rubric">Le Golfe et la Mésopotamie</div>
+  <h2>La riposte iranienne atteint tout le Golfe</h2>
+  <p class="decks"><span>Douze morts à Riyad</span><span>Des ambassades américaines touchées</span><span>Quarante-deux morts en Irak</span></p>
+  <div class="text">
+    <p>Missiles et drones iraniens ont visé les six monarchies du Golfe et la Jordanie. Le tribut le plus lourd est saoudien : à Riyad, les débris de deux missiles interceptés ont tué douze personnes et en ont blessé treize, selon la défense civile. Trois Égyptiens ont péri au Koweït, un Indien à Dubaï. Les ambassades des États-Unis à Riyad, Doha et Bagdad ont été attaquées par des drones ; celle de Manama l'aurait été aussi. Au Qatar, naguère principal médiateur, une école pour élèves en difficulté a été atteinte, sans blessé. La Maison-Blanche ne déplore aucune victime américaine. En Israël, on soignait surtout des blessures légères ; un homme de soixante-quatre ans a été gravement atteint par des débris à Jérusalem.</p>
+    <p>L'Irak paie de son côté un prix élevé : 42 morts et 165 blessés dans des attaques contre vingt-cinq sites, selon son commandement militaire, qui n'en désigne pas l'auteur. La coalition chiite au pouvoir accuse les États-Unis et Israël ; le Premier ministre, M. Ali al-Zaidi, dénonce une atteinte à la souveraineté. Au Liban, le président et le chef du gouvernement adjurent leur pays de rester à l'écart. La chef de la diplomatie européenne, Mme Kaja Kallas, condamne les tirs iraniens contre les pays voisins et convoque les ministres des Vingt-Sept dimanche, en visioconférence.</p>
+  </div>
+  <div class="chiffres"><span>Iran : <b>161 morts</b></span><span>Irak : <b>42</b></span><span>Arabie saoudite : <b>12</b></span><span>Koweït : <b>3</b></span><span>Émirats : <b>1</b></span></div>
+</article>
+
+<!-- 5 -->
+<article>
+  <div class="rubric">Le Front de l'Est</div>
+  <h2>La trêve à peine close, les drones reviennent</h2>
+  <p class="decks"><span>Un immeuble touché à Soumy</span><span>Kiev relève à seize morts le bilan de la trêve</span></p>
+  <div class="text">
+    <p>Le répit n'aura pas survécu à la nuit. Sitôt la trêve expirée, la Russie a repris ses attaques aériennes, qui ont fait trois morts selon Kiev. À Soumy, un drone a frappé un immeuble de neuf étages, blessant au moins onze personnes, dont deux enfants ; les secouristes en ont fait sortir cinquante-quatre habitants. L'aviation ukrainienne dit avoir neutralisé 92 des 107 engins lancés dans la nuit.</p>
+    <p>L'état-major ukrainien a par ailleurs revu à la hausse le bilan de ces quarante-huit heures : seize civils tués et quarante-quatre blessés, contre six tués dans le décompte que nous donnions ce matin. Le commandement américain en Europe, qui n'a constaté aucune frappe majeure à longue portée pendant la trêve, y voit nonobstant un pas utile vers la confiance. La prochaine suspension d'armes reste fixée du 6 au 8 janvier.</p>
+  </div>
+</article>
+
+<div class="fleuron" aria-hidden="true">❦ ❦ ❦</div>
+
+<article class="corbeille">
+  <div class="rubric">La Corbeille</div>
+  <h2>Le pétrole frôle cent dollars hors séance</h2>
+  <div class="text">
+    <p>Nulle place n'a coté ce samedi, et les dernières clôtures précèdent les frappes. Les marchés parallèles donnent le ton, avec la prudence qu'appellent leurs faibles volumes : sur la plateforme Hyperliquid, le contrat lié au Brent s'échangeait vers 99 dollars, en hausse d'environ 10 %, contre 90,33 dollars au règlement officiel de jeudi. La cause tient en un ordre : les gardiens de la révolution ont interdit aux pétroliers, depuis 14 h 30 à Paris, d'accoster aux terminaux du Golfe et du golfe d'Oman, sous peine de voir ceux-ci bombardés. QatarEnergy a prié les navires de quitter Ras Laffan et Mesaieed ; le port omanais de Sohar a renvoyé les siens vers les eaux internationales ; l'Irak a suspendu les exportations de ses terminaux du Sud, selon des sources citées par Reuters. Le bitcoin, tombé jusqu'à 46 100 dollars sur Binance, se tenait à la mi-journée autour de 47 000. Partant, les analystes gagent que le baril pourrait ouvrir la semaine aux abords de cent dollars.</p>
+  </div>
+</article>
+
+<section class="agenda sommaire" aria-labelledby="dem">
+  <h2 id="dem">Demain, dimanche 3 janvier</h2>
+  <ul>
+    <li><b>Dans la journée · Paris.</b><span>Conseil de défense et de sécurité nationale autour de M. Macron ; l'heure ne nous est pas connue.</span></li>
+    <li><b>Dans la journée · Europe.</b><span>Réunion extraordinaire des ministres des Affaires étrangères, en visioconférence.</span></li>
+    <li><b>Incertain · Téhéran.</b><span>La venue de cinq ministres de la région était prévue ; nous n'avons lu ni confirmation ni annulation depuis les frappes.</span></li>
+    <li><b>13&nbsp;h 20 et 15&nbsp;h 30 · Les Rousses.</b><span>Ski de fond : poursuites du Tour de Ski, les femmes puis les hommes.</span></li>
+    <li><b>18&nbsp;h · États-Unis.</b><span>Ouverture du 120<sup>e</sup> Congrès et élection du président de la Chambre, où M. Hakeem Jeffries est favori.</span></li>
+    <li><b>20&nbsp;h 45 · Lens.</b><span>Ligue 1 : le Racing reçoit le Paris Saint-Germain (Ligue 1+).</span></li>
+    <li><b>Nuit de dimanche à lundi.</b><span>Reprise des contrats à terme sur le pétrole.</span></li>
+    <li><b>Lundi 4 · Paris.</b><span>Réouverture de la Bourse ; M. Lecornu préside une cellule de crise sur les cyberattaques visant les services publics.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Sources consultées</h2>
+  <ul>
+    <li>France et Iran : <a href="https://x.com/EmmanuelMacron/status/2139330058850300313">M. Macron sur X</a>, <a href="https://www.boursorama.com/actualite-economique/actualites/macron-demande-aux-usa-et-a-israel-de-cesser-au-plus-vite-leurs-frappes-en-iran-d0bb6cccd76489a1785a64ef963d7765">Boursorama</a> (économie), <a href="https://www.franceinfo.fr/monde/iran/guerre-entre-les-etats-unis-israel-et-l-iran/emmanuel-macron-demande-a-l-iran-de-ne-pas-etendre-davantage-la-guerre-et-annonce-un-conseil-de-defense-et-de-securite-nationale-consacre-a-la-situation-demain_8353532.html">franceinfo</a> (service public), <a href="https://fr.hespress.com/502588-emmanuel-macron-appelle-a-la-desescalade-au-moyen-orient-et-annonce-un-conseil-de-defense.html">Hespress</a> (Maroc, d'après l'AFP), <a href="https://www.europe1.fr/international/iran-jean-luc-melenchon-et-marine-tondelier-denoncent-des-frappes-americaines-liees-a-des-questions-de-politique-interieure-1267612">Europe 1</a> (droite), <a href="https://entrevue.fr/politique/on-ne-change-pas-un-regime-a-coups-de-bombardements-marine-le-pen-met">Entrevue</a> (généraliste) ; vols : <a href="https://www.i24news.tv/fr/actu/israel-en-guerre/artc-guerre-contre-l-iran-israel-ferme-son-espace-aerien-air-france-suspend-ses-vols-jusqu-au-4-janvier-inclus">i24NEWS</a> (Israël), <a href="https://fr.euronews.com/2027/01/02/fermetures-despaces-aeriens-au-moyen-orient-et-annulations-massives-de-vols">Euronews</a> (Europe).</li>
+    <li>Tempête : <a href="https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/apres-le-passage-de-la-tempete-eric-une-femme-retrouvee-morte-a-son-domicile-en-gironde-les-causes-exactes-de-son-deces-restent-a-etablir_8353577.html">franceinfo</a>, <a href="https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/l-episode-n-est-pas-termine-un-mort-des-centaines-d-evacues-et-des-routes-coupees-apres-les-inondations-en-gironde-et-dans-le-sud-ouest-3474356.html">France 3</a> et ICI (<a href="https://www.ici.fr/nouvelle-aquitaine/gironde-33/direct-vigilance-rouge-pluie-inondation-en-gironde-plus-de-100-mm-de-pluie-en-24h-200-evacuations-a-latresne-3842989">Gironde</a>, <a href="https://www.ici.fr/infos/meteo/risque-de-crues-dans-le-Sud-Ouest-trois-blesses-graves-dans-les-Alpes-a-cause-de-la-neige-9494263">France</a> ; service public), <a href="https://www.ouest-france.fr/meteo/tempete/tempete-eric-350-000-foyers-restent-toujours-prives-delectricite-ce-samedi-matin-voici-les-regions-les-plus-touchees-fbca9532-068b-11f2-8f3f-4b9fb244b22a">Ouest-France</a> (centre), <a href="https://www.cnews.fr/france/2027-01-02/tempete-eric-un-homme-retrouve-mort-noye-dans-le-lot-et-garonne-annonce-la">CNews</a> (droite), <a href="https://sudradio.fr/societe/tempete-eric-fin-de-vigilance-rouge-transports-et-electricite-encore-perturbes">Sud Radio</a> (droite).</li>
+    <li>Guide suprême et offensive : <a href="https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran/">CBS</a>, <a href="https://www.npr.org/2027/01/02/nx-s1-6099132/trump-iran-attacks-news-conference">NPR</a> et <a href="https://www.pbs.org/newshour/politics/watch-live-trump-speaks-after-new-u-s-israel-strikes-on-iran">PBS</a> (États-Unis, service public pour les deux dernières), <a href="https://thehill.com/policy/defense/6312984-trump-says-iran-supreme-leader-dead-after-us-israeli-strikes/">The Hill</a> (États-Unis, centre), <a href="https://www.timesofisrael.com/israeli-sources-say-mojtaba-khamenei-irgc-chief-killed-in-overnight-strike-iran-denies-it/">The Times of Israel</a> (Israël, centre), <a href="https://www.haaretz.com/israel-news/israel-security/2027-01-02/ty-article-live/.premium/israel-on-alert-for-possible-iran-strike-explosions-reported-in-iran/000001a2-d324-d607-a7ff-fb3d311a0000">Haaretz</a> (Israël, gauche), <a href="https://www.theweek.in/news/middle-east/2027/01/02/mojtaba-khamenei-alive-iran-airstrikes.html">The Week</a> (Inde ; démenti de M. Vahidi), <a href="https://www.aljazeera.com/news/2027/1/2/trump-touts-scale-of-iran-strikes-during-mar-a-lago-press-conference">Al Jazeera</a> (Qatar, financement public), <a href="https://www.rts.ch/info/monde/2027/minute-par-minute/29464299.html">RTS</a> (Suisse, service public), <a href="https://www.iranintl.com/en/202701029075">Iran International</a> (opposition iranienne en exil), <a href="https://www.axios.com/2026/02/28/iran-khamenei-killed-israel?stream=top">Axios</a> (États-Unis ; précédent de 2026).</li>
+    <li>Golfe et Irak : Reuters, via Al-Monitor (<a href="https://www.al-monitor.com/originals/2027/01/factbox-how-many-people-have-been-killed-renewed-iran-war">décompte</a>, <a href="https://www.al-monitor.com/originals/2027/01/iranian-attacks-leave-least-16-dead-gulf-4-us-embassies-hit">Golfe</a>, <a href="https://www.al-monitor.com/originals/2027/01/middle-east-ports-order-vessels-leave-after-iran-threats">ports</a>), <a href="https://saudigazette.com.sa/article/667401/saudi-arabia/12-killed-13-injured-by-debris-from-intercepted-iranian-missiles-in-riyadh">Saudi Gazette</a> (Arabie saoudite), <a href="https://www.thenationalnews.com/news/gulf/2027/01/02/twelve-killed-in-riyadh-as-gulf-again-caught-in-crossfire-of-war/">The National</a> (Émirats), <a href="https://www.stripes.com/theaters/middle_east/2027-01-02/iran-retaliation-strikes-us-forces-23925253.html">Stars and Stripes</a> (États-Unis, presse militaire), <a href="https://thedefensepost.com/2027/01/02/iraq-says-attacks-across-country-killed-42-without-naming-culprit/">The Defense Post</a> (Irak), <a href="https://www.jpost.com/israel-news/article-920098">The Jerusalem Post</a> (Israël, droite), <a href="https://www.brecorder.com/news/40456482/eus-kallas-calls-emergency-foreign-ministers-meeting-on-sunday-over-middle-east-escalation">Business Recorder</a> (Pakistan ; Mme Kallas), <a href="https://www.business-standard.com/world-news/china-condemns-fresh-us-israeli-strikes-on-iran-calls-for-immediate-halt-127010200445_1.html">Business Standard</a> (Inde ; Pékin).</li>
+    <li>Ukraine : <a href="https://www.citizen.co.za/news/news-world/russia-resumes-air-strikes-on-ukraine-after-fragile-truce-ends/">The Citizen</a> (Afrique du Sud), <a href="https://www.kyivpost.com/post/94366">Kyiv Post</a> (Ukraine), <a href="https://thedefensepost.com/2027/01/02/russian-strike-hits-sumy-apartment-building-hours-after-new-year-truce-ends">The Defense Post</a>. Aucune version russe de la nuit n'a été trouvée.</li>
+    <li>Cote et Corbeille : <a href="https://www.coindesk.com/markets/2027/01/02/oil-surges-10-in-weekend-trading-on-hyperliquid-as-u-s-israel-attack-iran">CoinDesk</a>, <a href="https://cryptonews.com/news/bitcoin-falls-46100-lowest-since-december-22-us-israel-strike-iran/">Cryptonews</a>, <a href="https://thecompanychronicle.com/story/crypto-prices-today-january-2-2027">The Company Chronicle</a>, <a href="https://coincodex.com/article/97797/daily-market-update-for-january-02-2027/">CoinCodex</a> et <a href="https://coinacademy.fr/actu/bitcoin/bitcoin-prix-quotidien-2027-01-02/">Coin Academy</a> (spécialisés), <a href="https://oilprice.com/Latest-Energy-News/World-News/Iran-War-Triggers-Widespread-Disruptions-Across-Gulf-Energy-Ports.html">OilPrice</a> et <a href="https://www.zonebourse.com/actualite-bourse/les-gardiens-de-la-revolution-iraniens-interdisent-aux-petroliers-da-accoster-dans-les-terminaux-du-ce7959d9df81f621">Zonebourse</a> (économie).</li>
+    <li>Agenda : <a href="https://wsvn.com/news/us-world/new-congress-swearing-sunday">WSVN</a> (États-Unis ; Congrès), <a href="https://www.dawn.com/news/2055357">Dawn</a> (Pakistan ; Téhéran), <a href="https://www.equipe-france.fr/article/programme-ski-biathlon-31-decembre-2026-3-janvier-2027">Équipe de France</a> (ski), <a href="https://ligue1.com/fr/articles/l1_article_6217-">Ligue 1</a>, <a href="https://lcp.fr/actualites/cyberattaques-agenda-legislatif-presidentielle-les-enjeux-de-la-rentree-politique-447494">LCP</a> (chaîne parlementaire).</li>
+    <li>Météo : <a href="https://www.meteoactu.fr/meteo-demain/">Meteoactu</a>, <a href="https://www.meteo.zone/Midi_-_Pyr%C3%A9n%C3%A9es/Meteo_Toulouse_-_Haute-Garonne/7-jours">Meteo.zone</a>, <a href="https://www.sencrop.com/fr/meteo-agricole/grenade-31330">Sencrop</a>, <a href="https://www.cnews.fr/france/2027-01-02/neige-verglas-voici-les-51-departements-en-vigilance-jaune-ce-dimanche-1982665">CNews</a> (vigilance), <a href="https://www.calendriergratuit.fr/calendrier-pdf/soleil-lune/heure-lever-coucher-soleil-lune-toulouse-2027.pdf">Calendrier gratuit</a> (soleil, à Toulouse).</li>
+  </ul>
+  <p>Ces sources ont été lues à travers les extraits et résumés d'un moteur de recherche, leurs sites étant inaccessibles à notre outil de lecture ; aucune lettre d'information du jour n'a été reçue. Les bilans sont provisoires. Édition rédigée ce samedi vers 18 h 50, heure de Paris.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  btn.addEventListener('click',function(){
+    var open=btn.dataset.state!=='open';
+    document.querySelectorAll('details').forEach(function(d){d.open=open});
+    btn.dataset.state=open?'open':'closed';
+    btn.textContent=open?'Refermer toutes les suites':'Ouvrir toutes les suites';
+  });
+})();
+</script>
+<script>
+(function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+  // En mode application, iOS reprend la page telle qu'on l'a laissée :
+  // on recharge si elle a plus d'une heure, pour afficher la dernière édition.
+  // La pastille de l'icône disparaît dès qu'on ouvre le journal.
+  function effacer(){ if(navigator.clearAppBadge){ navigator.clearAppBadge().catch(function(){}); } }
+  effacer();
+  var loaded=Date.now();
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState!=='visible') return;
+    effacer();
+    if(Date.now()-loaded>3600000){location.reload();}
+  });
+})();
+</script>
+</body>
+</html>
